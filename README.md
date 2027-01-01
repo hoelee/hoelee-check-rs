@@ -9,12 +9,13 @@ recorded inputs and outputs are in [`fixtures/`](fixtures/), and the Rust code i
 field by field. See [`docs/adr/ADR-002-keep-node-as-oracle.md`](docs/adr/ADR-002-keep-node-as-oracle.md);
 deliberate differences live in [`DEVIATIONS.md`](DEVIATIONS.md).
 
-**Status: W5 complete (offline gates)** — workspace, wire contract, golden fixtures, CI, the
-`netguard` connector (W2), all six analysers (W3/W4: 255/255 pure cases, 9 domains × 6 checks
-replaying green with the shared `dns[]`/`http[]`/`tls[]` pools drained) and the axum server (W5):
-single-fallback dispatcher, TTL cache with FIFO eviction, per-IP rate limiter, 33 recorded HTML
-pages rendered byte-for-byte like the oracle (57 golden files), and the `pages`/`router` gates below. Live
-acceptance (G5) is recorded in `w5-live-acceptance.md`.
+**Status: W5 sealed (`w5-sealed`), W6 in progress** — workspace, wire contract, golden fixtures,
+CI, the `netguard` connector (W2), all six analysers (W3/W4: 255/255 pure cases, 9 domains × 6
+checks replaying green with the shared `dns[]`/`http[]`/`tls[]` pools drained) and the axum server
+(W5): single-fallback dispatcher, TTL cache with FIFO eviction, per-IP rate limiter, 33 HTML pages
+(oracle rendering + the W6.0 six-check copy table, 57 golden files), and the `pages`/`router` gates
+below. W6.0 cleared the `who-holds` copy and regenerated `og.png` (`tools/make-og.py`);
+`w5-live-acceptance.md` keeps the W5 live run (G5).
 
 ## Workspace
 
@@ -26,8 +27,8 @@ acceptance (G5) is recorded in `w5-live-acceptance.md`.
 | `crates/check-server` | `hoelee-check-server` — axum server, same routes, headers, pages, cache and rate limits as Node | W5 (landed) |
 
 v1 ships **six** checks — `mail-auth`, `mail-transport`, `tls`, `http`, `host-shape`, `hardening`.
-`who-holds` (RDAP/WHOIS registrar prose) is deferred to Phase 2 and stays in the Node oracle's
-recorded set only where a fixture already includes it (it does not; the recorder calls six checks).
+`who-holds` (RDAP/WHOIS registrar prose) is deferred to Phase 2; the pages no longer advertise it
+(W6.0, DEVIATIONS #10 resolved).
 
 ## Wire contract
 
@@ -51,7 +52,8 @@ fixtures/
                             <name>.html (indexable pages, error pages, reports, synthetics),
                             inputs/<name>.json (exact report inputs fed to the fake runner),
                             http-extras/<domain>.json (oracle preview/redirects per live domain),
-                            assets/ (style.css, og.png) and meta.json (bad-input message)
+                            assets/ (style.css oracle copy, og.png from tools/make-og.py) and
+                            meta.json (bad-input message)
   pure/<module>/<fn>/NNN.json   255 pure-function calls (args + oracle output), 31 functions
   node-source.sha256       sha256 of the oracle source at capture time (drift detection)
 ```
@@ -63,7 +65,13 @@ not — it renders recorded data at the frozen clock):
 HOELEE_CHECK_NODE=~/src/hoelee-check node tools/record-fixtures.mjs
 node tools/record-fixtures.mjs --pure-only     # pure cases against the existing live captures
 HOELEE_CHECK_NODE=~/src/hoelee-check node tools/record-pages.mjs   # W5 HTML golden (offline)
+python tools/make-og.py                                             # W6.0 1200×630 og.png
 ```
+
+Every `.html` golden is oracle rendering passed through `tools/v1-copy.mjs` (`applyV1Copy`), the
+counted W6.0 six-check copy table: each rule states its expected hit count and throws on a miss, so
+the oracle stays the structural anchor for tags, escaping and classes while the v1 copy is an
+explicit, auditable diff.
 
 Notes baked into the fixtures:
 
@@ -145,8 +153,9 @@ PORT=8080 HOST=127.0.0.1 APP_VERSION=1.0.0 APP_COMMIT=$(git rev-parse --short HE
   finish; `durationMs` starts after the permit is acquired). No singleflight, like the oracle.
 - **Rate limiting** is `perMinute=10`, `perDay=100` per `X-Forwarded-For` first hop (else socket IP,
   else `unknown`), relative windows, 10-minute sweep — `lib/ratelimit.mjs` line for line.
-- **Pages** are literal transcriptions of `pages.mjs`/`lib/html.mjs`; `who-holds` copy is kept
-  verbatim for the HTML golden and listed as a public-launch blocker (DEVIATIONS #10).
+- **Pages** are literal transcriptions of `pages.mjs`/`lib/html.mjs` with the W6.0 six-check copy
+  diff (no `who-holds` card/section, six-check hero/CTA/report meta). HTML golden = oracle rendering
+  + `tools/v1-copy.mjs` (DEVIATIONS #10 resolved).
 - Route/header details and the W5 caveats are in [`docs/WEBUI.md`](docs/WEBUI.md).
 
 ## Dev

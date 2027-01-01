@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://www.hoelee.com/check/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hoelee domain check: certificate, email records, WhatsApp card, www and registry in one pass">
+<meta property="og:image:alt" content="Hoelee domain check: certificate, email records, mail transport, link preview, www and page hardening in one pass">
 <meta name="twitter:card" content="summary_large_image">
 
 </head>
@@ -42,8 +42,8 @@ what happens when you press the button, and gives you a way to test the central 
   page requests (the page itself, capped at 2 MB and ten seconds, plus five HEAD hops following your
   redirects); one second page fetch to read compression, cookie flags and the server banner; one
   policy file for MTA-STS; one HEAD for the preview image your page declares; three requests to
-  compare your address with and without www; and two for the registry record behind the expiry
-  date. That is under twenty-five requests in the worst case, none of which downloads a second page
+  compare your address with and without www. That is under twenty-five requests in the worst case,
+  none of which downloads a second page
   body beyond the two named above. The certificate is read from the socket the request already
   opened, so checking the padlock never creates a second visit.</li>
   <li>The result is rendered and cached for an hour; results with a warning or a firewall block are
@@ -60,8 +60,8 @@ on WhatsApp is not re-fetched every time somebody opens it. Nothing is written t
 <h2>How to prove it</h2>
 <p>Point the checker at a host you control and watch its log. One run shows at most: one request for
 the page, up to five HEAD hops if you redirect, one HEAD for the image your page declares as
-<code>og:image</code>, three requests comparing your address with and without www, and two to the
-domain registry — all carrying the user agent
+<code>og:image</code>, three requests comparing your address with and without www — all carrying the
+user agent
 <span class="mono">HoeleeCheck/1.0 (+https://www.hoelee.com/check/about/)</span>, and nothing else.
 If you see more, or from somewhere unexpected, that is a bug worth reporting.</p>
 

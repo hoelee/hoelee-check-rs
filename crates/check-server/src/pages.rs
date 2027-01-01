@@ -111,7 +111,7 @@ pub fn layout(l: Layout<'_>) -> String {
 <meta property="og:image" content="{og_image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hoelee domain check: certificate, email records, WhatsApp card, www and registry in one pass">
+<meta property="og:image:alt" content="Hoelee domain check: certificate, email records, mail transport, link preview, www and page hardening in one pass">
 <meta name="twitter:card" content="summary_large_image">
 {extra_head}
 </head>
@@ -289,12 +289,12 @@ pub fn hub_page() -> String {
     let body = format!(
         r#"
 <h1>Check your domain the way a customer meets it</h1>
-<p class="lede">Seven things decide whether a Malaysian business looks real online: the padlock that
+<p class="lede">Six things decide whether a Malaysian business looks real online: the padlock that
 expires without warning, the email settings that let anyone spoof your address, the records that
 stop mail being downgraded on the way, the link preview your customer sees when you send them a
-WhatsApp, whether the address works both with and without www, who actually holds the domain, the
-mail and the hosting, and whether the page is served with compression, cookie flags and a version
-banner. This service reads all seven from the public internet, in a few seconds.</p>
+WhatsApp, whether the address works both with and without www, and whether the page is served with
+compression, cookie flags and a version banner. This service reads all six from the public
+internet, in a few seconds.</p>
 
 {form}
 <p class="faint">Enter the domain you send email from and put on your name card. Nothing is installed,
@@ -302,10 +302,10 @@ nothing is uploaded, and no account is needed.</p>
 
 <h2>What a customer&rsquo;s phone settles before it trusts your link</h2>
 <div class="trust-flow">
-  <div class="node"><span class="step">01</span><h3>Registry</h3><p>The domain is registered, paid for and not on hold.</p></div>
-  <div class="node"><span class="step">02</span><h3>Redirects</h3><p>With and without www both land on the same live page.</p></div>
+  <div class="node"><span class="step">01</span><h3>DNS &amp; mail</h3><p>The SPF, DKIM and DMARC records that say who may send as you.</p></div>
+  <div class="node"><span class="step">02</span><h3>Redirects &amp; www</h3><p>With and without www both land on the same live page.</p></div>
   <div class="node"><span class="step">03</span><h3>HTTPS &amp; SSL</h3><p>The certificate is valid at the address a visitor actually reaches.</p></div>
-  <div class="node"><span class="step">04</span><h3>Mail &amp; preview</h3><p>Mail records hold, and the chat card shows your real image and title.</p></div>
+  <div class="node"><span class="step">04</span><h3>Preview &amp; hardening</h3><p>The chat card shows your real image and title, and the page is served carefully.</p></div>
 </div>
 <p class="faint">All four are public records and public responses. That is why this needs no login, installs
 nothing, and can be re-run by anyone you send the report to.</p>
@@ -342,24 +342,18 @@ nothing, and can be re-run by anyone you send the report to.</p>
     which authorities may issue a certificate, whether cookies are locked down, and whether the
     server is advertising its own version.</p>
   </div>
-  <div class="card">
-    <h3>Who holds the keys</h3>
-    <p class="muted">Registrar and expiry date from the registry, who runs your mail, where the site
-    sits and how many nameservers hold it up — the facts a business owner is usually paying somebody
-    else to remember.</p>
-  </div>
 </div>
 
 <h2>What this is not</h2>
 <p>It is not a security audit, not a penetration test, and not a guarantee about where your email
-lands. It answers seven narrow questions with evidence you can see, and it says
+lands. It answers six narrow questions with evidence you can see, and it says
 <strong>skipped</strong> — not <strong>broken</strong> — when a site's firewall refuses to talk to a
 machine. <a href="{prefix}/about/">Exactly what it queries is written down here.</a></p>
 
 <p class="faint">More browser-based utilities that never upload your data — CSV, WhatsApp links, email
 headers: <a href="https://tools.hoelee.com/">tools.hoelee.com</a>.</p>
 "#,
-        form = form("/", "", "Domain name", "Run all seven checks"),
+        form = form("/", "", "Domain name", "Run all six checks"),
         prefix = esc(PREFIX),
     );
     layout(Layout {
@@ -591,8 +585,8 @@ what happens when you press the button, and gives you a way to test the central 
   page requests (the page itself, capped at 2 MB and ten seconds, plus five HEAD hops following your
   redirects); one second page fetch to read compression, cookie flags and the server banner; one
   policy file for MTA-STS; one HEAD for the preview image your page declares; three requests to
-  compare your address with and without www; and two for the registry record behind the expiry
-  date. That is under twenty-five requests in the worst case, none of which downloads a second page
+  compare your address with and without www. That is under twenty-five requests in the worst case,
+  none of which downloads a second page
   body beyond the two named above. The certificate is read from the socket the request already
   opened, so checking the padlock never creates a second visit.</li>
   <li>The result is rendered and cached for an hour; results with a warning or a firewall block are
@@ -609,8 +603,8 @@ on WhatsApp is not re-fetched every time somebody opens it. Nothing is written t
 <h2>How to prove it</h2>
 <p>Point the checker at a host you control and watch its log. One run shows at most: one request for
 the page, up to five HEAD hops if you redirect, one HEAD for the image your page declares as
-<code>og:image</code>, three requests comparing your address with and without www, and two to the
-domain registry — all carrying the user agent
+<code>og:image</code>, three requests comparing your address with and without www — all carrying the
+user agent
 <span class="mono">HoeleeCheck/1.0 (+https://www.hoelee.com/check/about/)</span>, and nothing else.
 If you see more, or from somewhere unexpected, that is a bug worth reporting.</p>
 
@@ -808,8 +802,6 @@ pub fn report_page(
         )
     };
 
-    // v1 runs six checks; `who-holds` is deferred, so this section is always empty for now.
-    let who_holds = section("who-holds", "Who holds the keys", None, "");
     let tls_section = section("tls", "Certificate & HTTPS", tls_result, &tls_note);
     let mail_section = section(
         "mail",
@@ -866,7 +858,6 @@ pub fn report_page(
 
 {preview_section}
 
-{who_holds}
 {tls_section}
 {mail_section}
 {transport_section}
@@ -890,7 +881,6 @@ can already see, once, from one machine in Malaysia.
         checked = checked,
         stale_suffix = stale_suffix,
         preview_section = preview_section,
-        who_holds = who_holds,
         tls_section = tls_section,
         mail_section = mail_section,
         transport_section = transport_section,
@@ -900,10 +890,9 @@ can already see, once, from one machine in Malaysia.
         cta = cta,
     );
 
-    let title =
-        format!("{host} — certificate, email, link preview, www and domain ownership report");
+    let title = format!("{host} — certificate, email, link preview, www and page hardening report");
     let description = format!(
-        "Certificate, email authentication, link preview, www consistency and domain ownership for {host}."
+        "Certificate, email authentication, link preview, www consistency and page hardening for {host}."
     );
     let canonical = abs(&format!("/report/{host}"));
     layout(Layout {

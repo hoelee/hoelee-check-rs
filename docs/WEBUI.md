@@ -116,7 +116,7 @@ x-robots-tag: noindex, nofollow
 
 See `DEVIATIONS.md` #10–#14:
 
-- #10 `who-holds` copy is kept verbatim on the shared pages (HTML golden) but the check is absent
+- #10 `who-holds` copy was cleared in W6.0 (hero/trust-flow/cards/CTA, about budget, report meta, `og.png`); the check itself stays deferred
   and `/api/health.checks` lists the six real ids — **must change before public launch**.
 - #11 `preview`/`redirects` travel in `HttpExtras`; `CheckResult` / `docs/contract.schema.json`
   unchanged.
@@ -127,6 +127,6 @@ See `DEVIATIONS.md` #10–#14:
 ## Offline tests
 
 - `cargo test -p check-server` — unit tests (clock, cache, rate limit, strict decode, config).
-- `crates/check-server/tests/pages_golden.rs` — 33 HTML pages byte-equal to `fixtures/pages/*.html`.
+- `crates/check-server/tests/pages_golden.rs` — 33 HTML pages byte-equal to `fixtures/pages/*.html` (oracle rendering + `tools/v1-copy.mjs` six-check copy table).
 - `crates/check-server/tests/routes_offline.rs` — 23 route/behaviour tests through
   `tower::ServiceExt::oneshot` with a fake runner and the fixture clock.

@@ -17,12 +17,16 @@
  *   fixtures/pages/meta.json                sample bad input and its oracle message, used by the
  *                                           route tests for the 400 page
  *
+ * Every `.html` page is oracle rendering passed through `applyV1Copy` (tools/v1-copy.mjs), the
+ * counted W6.0 six-check copy table. `pages_golden.rs` asserts Rust == these bytes.
+ *
  * Usage:
  *   HOELEE_CHECK_NODE=~/src/hoelee-check node tools/record-pages.mjs
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { applyV1Copy } from './v1-copy.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -40,8 +44,11 @@ await fs.mkdir(INPUTS_DIR, { recursive: true });
 await fs.mkdir(EXTRAS_DIR, { recursive: true });
 
 const write = async (file, text) => {
-  await fs.writeFile(file, text, 'utf8');
-  return `${path.relative(ROOT, file).replace(/\\/g, '/')} (${Buffer.byteLength(text)} B)`;
+  // v1 ships six checks; the oracle still renders seven-check copy, so every HTML page passes
+  // through the explicit, counted `applyV1Copy` table (tools/v1-copy.mjs) before it is saved.
+  const finalText = file.endsWith('.html') ? applyV1Copy(text, path.basename(file)) : text;
+  await fs.writeFile(file, finalText, 'utf8');
+  return `${path.relative(ROOT, file).replace(/\\/g, '/')} (${Buffer.byteLength(finalText)} B)`;
 };
 
 const written = [];

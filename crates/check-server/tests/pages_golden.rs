@@ -250,3 +250,74 @@ fn preview_card_is_present_exactly_when_the_http_entry_has_one() {
         );
     }
 }
+
+#[test]
+fn six_check_copy_is_clean_across_every_page_and_report() {
+    // W6.0 closed DEVIATIONS #10: no page or report may advertise who-holds, the registry step or
+    // seven checks (the SSL page's "seven days" reminder is unrelated and stays).
+    let forbidden = [
+        "Who holds the keys",
+        "who holds the domain",
+        "who-holds",
+        "domain ownership",
+        "Seven things",
+        "seven narrow",
+        "Run all seven",
+        "FIVE CHECKS",
+        "<h3>Registry</h3>",
+    ];
+    let mut pages = vec![
+        ("hub.html".to_owned(), pages::hub_page()),
+        ("ssl.html".to_owned(), pages::ssl_page()),
+        ("email-auth.html".to_owned(), pages::email_auth_page()),
+        ("headers.html".to_owned(), pages::headers_page()),
+        ("about.html".to_owned(), pages::about_page()),
+        (
+            "error-not-here.html".to_owned(),
+            pages::error_page("Not here", "This service lives under /check/.", 404).html,
+        ),
+    ];
+    for domain in DOMAINS {
+        pages.push((
+            format!("report-{domain}.html"),
+            render_report(&format!("report-{domain}.json"), false),
+        ));
+    }
+    for (name, html) in &pages {
+        for needle in forbidden {
+            assert!(
+                !html.contains(needle),
+                "{name} still contains forbidden copy {needle:?}"
+            );
+        }
+        assert!(
+            html.contains("mail transport, link preview, www and page hardening in one pass"),
+            "{name} missing the six-check og:image:alt"
+        );
+    }
+    let hub = pages::hub_page();
+    for expected in [
+        "Six things decide whether a Malaysian business looks real online",
+        "This service reads all six from the public",
+        "<h3>DNS &amp; mail</h3>",
+        "<h3>Redirects &amp; www</h3>",
+        "<h3>HTTPS &amp; SSL</h3>",
+        "<h3>Preview &amp; hardening</h3>",
+        "All four are public records and public responses.",
+        "It answers six narrow questions with evidence you can see",
+        "Run all six checks",
+    ] {
+        assert!(hub.contains(expected), "hub missing {expected:?}");
+    }
+    let about = pages::about_page();
+    assert!(!about.contains("domain registry"));
+    assert!(!about.contains("registry record"));
+    let report = render_report("report-hoelee.com.json", false);
+    assert!(
+        report.contains(
+            "hoelee.com — certificate, email, link preview, www and page hardening report"
+        )
+    );
+    assert!(report
+        .contains("Certificate, email authentication, link preview, www consistency and page hardening for hoelee.com."));
+}

@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://www.hoelee.com/check/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hoelee domain check: certificate, email records, WhatsApp card, www and registry in one pass">
+<meta property="og:image:alt" content="Hoelee domain check: certificate, email records, mail transport, link preview, www and page hardening in one pass">
 <meta name="twitter:card" content="summary_large_image">
 
 </head>
@@ -27,28 +27,28 @@
 <main><div class="wrap">
 
 <h1>Check your domain the way a customer meets it</h1>
-<p class="lede">Seven things decide whether a Malaysian business looks real online: the padlock that
+<p class="lede">Six things decide whether a Malaysian business looks real online: the padlock that
 expires without warning, the email settings that let anyone spoof your address, the records that
 stop mail being downgraded on the way, the link preview your customer sees when you send them a
-WhatsApp, whether the address works both with and without www, who actually holds the domain, the
-mail and the hosting, and whether the page is served with compression, cookie flags and a version
-banner. This service reads all seven from the public internet, in a few seconds.</p>
+WhatsApp, whether the address works both with and without www, and whether the page is served with
+compression, cookie flags and a version banner. This service reads all six from the public
+internet, in a few seconds.</p>
 
 <form class="check" method="get" action="/check/">
   <label class="sr" for="d" hidden>Domain name</label>
   <input id="d" name="d" type="text" inputmode="url" autocomplete="off" spellcheck="false"
          placeholder="yourbusiness.com.my" value="" required>
-  <button type="submit">Run all seven checks</button>
+  <button type="submit">Run all six checks</button>
 </form>
 <p class="faint">Enter the domain you send email from and put on your name card. Nothing is installed,
 nothing is uploaded, and no account is needed.</p>
 
 <h2>What a customer&rsquo;s phone settles before it trusts your link</h2>
 <div class="trust-flow">
-  <div class="node"><span class="step">01</span><h3>Registry</h3><p>The domain is registered, paid for and not on hold.</p></div>
-  <div class="node"><span class="step">02</span><h3>Redirects</h3><p>With and without www both land on the same live page.</p></div>
+  <div class="node"><span class="step">01</span><h3>DNS &amp; mail</h3><p>The SPF, DKIM and DMARC records that say who may send as you.</p></div>
+  <div class="node"><span class="step">02</span><h3>Redirects &amp; www</h3><p>With and without www both land on the same live page.</p></div>
   <div class="node"><span class="step">03</span><h3>HTTPS &amp; SSL</h3><p>The certificate is valid at the address a visitor actually reaches.</p></div>
-  <div class="node"><span class="step">04</span><h3>Mail &amp; preview</h3><p>Mail records hold, and the chat card shows your real image and title.</p></div>
+  <div class="node"><span class="step">04</span><h3>Preview &amp; hardening</h3><p>The chat card shows your real image and title, and the page is served carefully.</p></div>
 </div>
 <p class="faint">All four are public records and public responses. That is why this needs no login, installs
 nothing, and can be re-run by anyone you send the report to.</p>
@@ -85,17 +85,11 @@ nothing, and can be re-run by anyone you send the report to.</p>
     which authorities may issue a certificate, whether cookies are locked down, and whether the
     server is advertising its own version.</p>
   </div>
-  <div class="card">
-    <h3>Who holds the keys</h3>
-    <p class="muted">Registrar and expiry date from the registry, who runs your mail, where the site
-    sits and how many nameservers hold it up — the facts a business owner is usually paying somebody
-    else to remember.</p>
-  </div>
 </div>
 
 <h2>What this is not</h2>
 <p>It is not a security audit, not a penetration test, and not a guarantee about where your email
-lands. It answers seven narrow questions with evidence you can see, and it says
+lands. It answers six narrow questions with evidence you can see, and it says
 <strong>skipped</strong> — not <strong>broken</strong> — when a site's firewall refuses to talk to a
 machine. <a href="/check/about/">Exactly what it queries is written down here.</a></p>
 
