@@ -276,6 +276,26 @@ impl NameValue {
     }
 }
 
+impl NameValue {
+    /// Fold a second value for the same attribute type into this one.
+    fn append(&mut self, other: &NameValue) {
+        match self {
+            NameValue::One(first) => {
+                let mut values = vec![std::mem::take(first)];
+                match other {
+                    NameValue::One(value) => values.push(value.clone()),
+                    NameValue::Many(more) => values.extend(more.iter().cloned()),
+                }
+                *self = NameValue::Many(values);
+            }
+            NameValue::Many(values) => match other {
+                NameValue::One(value) => values.push(value.clone()),
+                NameValue::Many(more) => values.extend(more.iter().cloned()),
+            },
+        }
+    }
+}
+
 impl From<String> for NameValue {
     fn from(value: String) -> Self {
         NameValue::One(value)
@@ -300,12 +320,24 @@ impl NameAttributes {
             })
     }
 
-    /// `String(name[key])` — a repeated attribute joins with `,`.
+    /// `String(name[key])` — a repeated attribute (pushed as several entries, or already a
+    /// `Many`) joins with `,`, like JS string coercion of the array Node hands over.
     pub fn get_joined(&self, key: &str) -> Option<String> {
-        self.0
-            .iter()
-            .find(|(candidate, _)| candidate == key)
-            .map(|(_, value)| value.joined())
+        let mut values: Vec<String> = Vec::new();
+        for (candidate, value) in &self.0 {
+            if candidate != key {
+                continue;
+            }
+            match value {
+                NameValue::One(text) => values.push(text.clone()),
+                NameValue::Many(more) => values.extend(more.iter().cloned()),
+            }
+        }
+        if values.is_empty() {
+            None
+        } else {
+            Some(values.join(","))
+        }
     }
 
     pub fn is_empty(&self) -> bool {
@@ -320,8 +352,18 @@ impl NameAttributes {
 impl Serialize for NameAttributes {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         use serde::ser::SerializeMap;
-        let mut map = serializer.serialize_map(Some(self.0.len()))?;
+        // The tuple field is public, so a caller could push a key twice. A JSON object cannot:
+        // serialise the way a repeated attribute is meant to look — one key whose value is the
+        // array of values, in first-seen order.
+        let mut merged: Vec<(&str, NameValue)> = Vec::with_capacity(self.0.len());
         for (key, value) in &self.0 {
+            match merged.iter_mut().find(|(candidate, _)| *candidate == key) {
+                Some((_, slot)) => slot.append(value),
+                None => merged.push((key.as_str(), value.clone())),
+            }
+        }
+        let mut map = serializer.serialize_map(Some(merged.len()))?;
+        for (key, value) in &merged {
             map.serialize_entry(key, value)?;
         }
         map.end()
@@ -872,5 +914,24 @@ mod tests {
         assert_eq!(value["bodyBytes"], 0);
         let back: HttpResponse = serde_json::from_value(value).unwrap();
         assert_eq!(back, response);
+    }
+
+    #[test]
+    fn duplicate_attribute_keys_serialise_as_one_array() {
+        let attrs = NameAttributes(vec![
+            ("OU".into(), "Domain Control Validated".into()),
+            ("CN".into(), "*.example.com".into()),
+            ("OU".into(), "PositiveSSL Wildcard".into()),
+        ]);
+        let text = serde_json::to_string(&attrs).unwrap();
+        assert_eq!(
+            text,
+            r#"{"OU":["Domain Control Validated","PositiveSSL Wildcard"],"CN":"*.example.com"}"#
+        );
+        assert_eq!(attrs.get("OU"), Some("Domain Control Validated"));
+        assert_eq!(
+            attrs.get_joined("OU").as_deref(),
+            Some("Domain Control Validated,PositiveSSL Wildcard")
+        );
     }
 }

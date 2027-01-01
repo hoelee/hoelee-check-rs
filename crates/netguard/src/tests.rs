@@ -1314,3 +1314,22 @@ fn default_constants_match_the_oracle() {
         "HoeleeCheck/1.0 (+https://www.hoelee.com/check/about/)"
     );
 }
+
+#[test]
+fn openssl_dates_pad_single_digit_days_with_a_space() {
+    // Node hands OpenSSL's `ASN1_TIME_print` straight through: "Jan  1 00:00:00 2027 GMT".
+    // Every certificate in the recorded fixtures happens to start on a two-digit day, so this
+    // locks the padding in: `{:2}` after a literal space, never zero-padded.
+    assert_eq!(
+        crate::tls::openssl_date(1_798_761_600),
+        "Jan  1 00:00:00 2027 GMT"
+    );
+    assert_eq!(
+        crate::tls::openssl_date(1_797_734_903),
+        "Dec 20 02:48:23 2026 GMT"
+    );
+    assert_eq!(
+        crate::tls::openssl_date(951_868_799),
+        "Feb 29 23:59:59 2000 GMT"
+    );
+}

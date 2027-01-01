@@ -119,7 +119,7 @@ pub fn serial_hex(serial: &[u8]) -> String {
 
 /// OpenSSL's `ASN1_TIME_print` shape Node hands to JS: `"Dec 20 02:48:23 2026 GMT"` (the day is
 /// space-padded, never zero-padded). `tls.mjs parseCertDate()` reads exactly this string.
-fn openssl_date(timestamp_secs: i64) -> String {
+pub(crate) fn openssl_date(timestamp_secs: i64) -> String {
     const MONTHS: [&str; 12] = [
         "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
     ];
