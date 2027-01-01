@@ -12,6 +12,7 @@ use std::path::{Path, PathBuf};
 use check_core::checks::host_shape as hs;
 use check_core::checks::http as ht;
 use check_core::checks::mail_auth as ma;
+use check_core::checks::mail_transport as mt;
 use check_core::checks::tls as tl;
 use check_core::ports::{MxRecord, TlsInfo};
 use serde_json::Value;
@@ -383,4 +384,82 @@ fn pure_http_matches_the_oracle() {
         "unhandled http pure functions: {skipped:#?}"
     );
     assert!(ran >= 3, "expected at least 3 http cases, ran {ran}");
+}
+
+fn txt_records(args: &Value) -> Vec<String> {
+    args.get(0)
+        .and_then(Value::as_array)
+        .map(|records| {
+            records
+                .iter()
+                .map(|record| record.as_str().unwrap_or("").to_owned())
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+fn run_mail_transport(function: &str, args: &Value) -> Option<Value> {
+    match function {
+        "parseTags" => {
+            let record = args.get(0).and_then(Value::as_str).unwrap_or("");
+            Some(serde_json::to_value(mt::parse_tags(record)).unwrap())
+        }
+        "parseMtaStsTxt" => {
+            Some(serde_json::to_value(mt::parse_mta_sts_txt(&txt_records(args))).unwrap())
+        }
+        "parseMtaStsPolicy" => {
+            let text = args.get(0).and_then(Value::as_str).unwrap_or("");
+            Some(serde_json::to_value(mt::parse_mta_sts_policy(text)).unwrap())
+        }
+        "parseTlsRptTxt" => {
+            Some(serde_json::to_value(mt::parse_tls_rpt_txt(&txt_records(args))).unwrap())
+        }
+        "parseBimiTxt" => {
+            Some(serde_json::to_value(mt::parse_bimi_txt(&txt_records(args))).unwrap())
+        }
+        "policyUrl" => {
+            let domain = args.get(0).and_then(Value::as_str).unwrap_or("");
+            Some(Value::String(mt::policy_url(domain)))
+        }
+        _ => None,
+    }
+}
+
+#[test]
+fn pure_mail_transport_matches_the_oracle() {
+    let fixtures = pure_fixtures("mail-transport");
+    assert!(
+        !fixtures.is_empty(),
+        "no mail-transport pure fixtures found"
+    );
+
+    let mut ran = 0usize;
+    let mut skipped: Vec<String> = Vec::new();
+    for (relative, fixture, _) in &fixtures {
+        let module = fixture["module"].as_str().expect("module");
+        assert_eq!(module, "mail-transport", "{relative}: module");
+        let function = fixture["fn"].as_str().expect("fn");
+        let args = fixture.get("args").cloned().unwrap_or(Value::Null);
+        let expected = &fixture["expected"];
+        match run_mail_transport(function, &args) {
+            Some(actual) => {
+                check(
+                    &format!("{relative} ({}: {})", function, fixture["note"]),
+                    expected,
+                    actual,
+                );
+                ran += 1;
+            }
+            None => skipped.push(format!("{relative}: fn {function}")),
+        }
+    }
+
+    assert!(
+        skipped.is_empty(),
+        "unhandled mail-transport pure functions: {skipped:#?}"
+    );
+    assert!(
+        ran >= 24,
+        "expected at least 24 mail-transport cases, ran {ran}"
+    );
 }

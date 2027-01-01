@@ -3,4 +3,5 @@
 pub mod host_shape;
 pub mod http;
 pub mod mail_auth;
+pub mod mail_transport;
 pub mod tls;
