@@ -60,8 +60,15 @@ pub struct CaaRecord {
     pub iodef: Option<String>,
 }
 
-/// The failure codes `netguard::NetGuardError` can carry, in snake_case exactly as Node emits them.
-#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+/// The failure codes `netguard::NetGuardError` can carry, in snake_case exactly as Node emits
+/// them, plus [`HttpError::Raw`] for codes the oracle only passes through.
+///
+/// The oracle's code set is **not closed**: `resolvePublic()` never runs a lookup error through
+/// `translateError()`, so a missing name surfaces as `ENOTFOUND` / `EAI_AGAIN` and ends up in a
+/// summary verbatim (`…could not be read from here (enotfound)` in `mail-transport`). Keeping
+/// those codes as [`HttpError::Raw`] preserves that path; folding them into `request_failed`
+/// would change `sifumail.com`'s recorded findings.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, thiserror::Error)]
 pub enum HttpError {
     #[error("bad_input")]
     BadInput,
@@ -71,6 +78,9 @@ pub enum HttpError {
     BadScheme,
     #[error("dns_nxdomain")]
     DnsNxDomain,
+    /// `resolvePublic()`'s own timer (`withTimeout(..., 'dns_timeout')`).
+    #[error("dns_timeout")]
+    DnsTimeout,
     #[error("ip_literal")]
     IpLiteral,
     #[error("private_address")]
@@ -89,16 +99,20 @@ pub enum HttpError {
     TlsInvalid,
     #[error("too_many_redirects")]
     TooManyRedirects,
+    /// Any other code, kept verbatim and case-preserved (`ENOTFOUND`, `EAI_AGAIN`, …).
+    #[error("{0}")]
+    Raw(String),
 }
 
 impl HttpError {
-    /// The `code` string the Node `NetGuardError` carries.
-    pub const fn code(&self) -> &'static str {
+    /// The `code` string the Node `NetGuardError` carries (or the raw string for `Raw`).
+    pub fn code(&self) -> &str {
         match self {
             HttpError::BadInput => "bad_input",
             HttpError::BadPort => "bad_port",
             HttpError::BadScheme => "bad_scheme",
             HttpError::DnsNxDomain => "dns_nxdomain",
+            HttpError::DnsTimeout => "dns_timeout",
             HttpError::IpLiteral => "ip_literal",
             HttpError::PrivateAddress => "private_address",
             HttpError::PrivateHost => "private_host",
@@ -108,17 +122,19 @@ impl HttpError {
             HttpError::TlsExpired => "tls_expired",
             HttpError::TlsInvalid => "tls_invalid",
             HttpError::TooManyRedirects => "too_many_redirects",
+            HttpError::Raw(other) => other,
         }
     }
 
-    /// Map a raw Node `NetGuardError.code` back onto the enum. `None` for codes we do not know,
-    /// which W2 treats as `RequestFailed` (the oracle's catch-all).
-    pub fn from_code(code: &str) -> Option<Self> {
-        Some(match code {
+    /// Map a raw Node `NetGuardError.code` onto the enum. Unknown codes become
+    /// [`HttpError::Raw`] — never `request_failed`, which is a code of its own.
+    pub fn from_code(code: &str) -> Self {
+        match code {
             "bad_input" => HttpError::BadInput,
             "bad_port" => HttpError::BadPort,
             "bad_scheme" => HttpError::BadScheme,
             "dns_nxdomain" => HttpError::DnsNxDomain,
+            "dns_timeout" => HttpError::DnsTimeout,
             "ip_literal" => HttpError::IpLiteral,
             "private_address" => HttpError::PrivateAddress,
             "private_host" => HttpError::PrivateHost,
@@ -128,8 +144,21 @@ impl HttpError {
             "tls_expired" => HttpError::TlsExpired,
             "tls_invalid" => HttpError::TlsInvalid,
             "too_many_redirects" => HttpError::TooManyRedirects,
-            _ => return None,
-        })
+            other => HttpError::Raw(other.to_owned()),
+        }
+    }
+}
+
+impl Serialize for HttpError {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_str(self.code())
+    }
+}
+
+impl<'de> Deserialize<'de> for HttpError {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let code = String::deserialize(deserializer)?;
+        Ok(HttpError::from_code(&code))
     }
 }
 
@@ -156,7 +185,7 @@ pub struct HttpResponse {
     pub family: u8,
     pub truncated: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub tls: Option<TlsHandshake>,
+    pub tls: Option<PeerCertificate>,
     /// Wall-clock timing from the probe. Present on the wire, never part of a golden comparison.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub timing_ms: Option<u64>,
@@ -195,26 +224,57 @@ impl HttpResponse {
     }
 }
 
-/// What a TLS handshake observation carries. W1 keeps the minimum the `tls` check needs to be
-/// replayable (`chain_der` is the only input the Rust audit uses); W3 grows it if the oracle
-/// needs more.
+/// Ordered distinguished-name attributes (`"C"`, `"O"`, `"CN"`, … → value) in certificate order.
+/// The order is kept because Node compares names with `JSON.stringify(subject) === JSON.stringify(issuer)`.
+pub type NameAttributes = Vec<(String, String)>;
+
+/// One entry of `readCertificate().chain` (the `issuerCertificate` walk: `chain[0]` is the leaf).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct TlsHandshake {
-    pub host: String,
-    pub address: String,
+pub struct ChainCertificate {
+    pub subject: NameAttributes,
+    pub issuer: NameAttributes,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub protocol: Option<String>,
+    pub valid_from_ms: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub cipher: Option<String>,
+    pub valid_to_ms: Option<i64>,
+    /// `None` on every live path: Node's `getPeerCertificate()` has no `sigalg` field, so the
+    /// oracle's own `signatureAlgorithm` is always `null` (see ADR-003).
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub alpn: Option<String>,
+    pub signature_algorithm: Option<String>,
+    pub fingerprint256: String,
+    pub self_signed: bool,
+}
+
+/// Node `readCertificate(socket)` — the flat peer-certificate object. This is what `requestOnce()`
+/// puts on `response.tls` (`HttpResponse::tls`), and what `inspectTls()` returns as `cert`.
+///
+/// It replaces W1's `TlsHandshake`, which matched neither real shape (no issuer, no validity, no
+/// chain entries) and could not feed `hardening`'s CAA issuer comparison or the `tls` check's
+/// redirect probe.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct PeerCertificate {
+    pub subject: NameAttributes,
+    pub issuer: NameAttributes,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub valid_from_ms: Option<i64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub valid_to_ms: Option<i64>,
+    /// `subjectAltName` split on `","` — entries keep OpenSSL's spelling (`"DNS:example.com"`,
+    /// `"IP Address:192.0.2.1"`), exactly what `parseSanList()` sees in the oracle.
+    #[serde(default)]
+    pub subject_alt_name: Vec<String>,
+    pub serial_number: String,
+    pub fingerprint256: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub signature_algorithm: Option<String>,
     pub authorized: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub authorization_error: Option<String>,
-    /// Leaf-first certificate chain, DER base64. Captured by the verifier during the handshake.
-    #[serde(default)]
-    pub chain_der: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub protocol: Option<String>,
+    pub chain: Vec<ChainCertificate>,
 }
 
 #[cfg(test)]
@@ -237,6 +297,7 @@ mod tests {
             "bad_port",
             "bad_scheme",
             "dns_nxdomain",
+            "dns_timeout",
             "ip_literal",
             "private_address",
             "private_host",
@@ -248,11 +309,70 @@ mod tests {
             "too_many_redirects",
         ];
         for code in codes {
-            let err = HttpError::from_code(code).expect("known code");
+            let err = HttpError::from_code(code);
+            assert!(
+                !matches!(err, HttpError::Raw(_)),
+                "{code} must be a named variant"
+            );
             assert_eq!(err.code(), code);
             assert_eq!(err.to_string(), code);
+            let json = serde_json::to_value(&err).unwrap();
+            assert_eq!(json, serde_json::json!(code));
+            assert_eq!(serde_json::from_value::<HttpError>(json).unwrap(), err);
         }
-        assert_eq!(HttpError::from_code("nope"), None);
+    }
+
+    #[test]
+    fn unknown_codes_stay_raw_and_case_preserved() {
+        // resolvePublic() lets lookup errors through untranslated: ENOTFOUND reaches a summary
+        // verbatim ("could not be read from here (enotfound)").
+        for code in ["ENOTFOUND", "EAI_AGAIN", "nope"] {
+            let err = HttpError::from_code(code);
+            assert_eq!(err, HttpError::Raw(code.to_owned()));
+            assert_eq!(err.code(), code);
+            assert_eq!(err.to_string(), code);
+            let json = serde_json::to_value(&err).unwrap();
+            assert_eq!(json, serde_json::json!(code));
+            assert_eq!(serde_json::from_value::<HttpError>(json).unwrap(), err);
+        }
+    }
+
+    #[test]
+    fn peer_certificate_round_trips_through_json() {
+        let cert = PeerCertificate {
+            subject: vec![("CN".into(), "hoelee.com".into())],
+            issuer: vec![
+                ("C".into(), "US".into()),
+                ("O".into(), "Google Trust Services".into()),
+                ("CN".into(), "WE6".into()),
+            ],
+            valid_from_ms: Some(1_767_225_600_000),
+            valid_to_ms: Some(1_769_817_600_000),
+            subject_alt_name: vec!["DNS:hoelee.com".into(), "DNS:www.hoelee.com".into()],
+            serial_number: "00A1B2".into(),
+            fingerprint256: "AA:BB".into(),
+            signature_algorithm: None,
+            authorized: true,
+            authorization_error: None,
+            protocol: Some("TLSv1.3".into()),
+            chain: vec![ChainCertificate {
+                subject: vec![("CN".into(), "hoelee.com".into())],
+                issuer: vec![("CN".into(), "WE6".into())],
+                valid_from_ms: Some(1_767_225_600_000),
+                valid_to_ms: Some(1_769_817_600_000),
+                signature_algorithm: None,
+                fingerprint256: "AA:BB".into(),
+                self_signed: false,
+            }],
+        };
+        let value = serde_json::to_value(&cert).unwrap();
+        assert!(value.get("signatureAlgorithm").is_none());
+        assert!(value.get("authorizationError").is_none());
+        assert_eq!(value["subjectAltName"][0], "DNS:hoelee.com");
+        assert_eq!(
+            serde_json::from_value::<PeerCertificate>(value).unwrap(),
+            cert
+        );
     }
 
     #[test]
