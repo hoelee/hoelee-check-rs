@@ -4,7 +4,7 @@
 use std::sync::{Arc, OnceLock};
 use std::time::Duration;
 
-use check_core::ports::{ChainCertificate, HttpError, PeerCertificate};
+use check_core::ports::{ChainCertificate, HttpError, NameAttributes, PeerCertificate};
 pub use check_core::ports::{CipherInfo, TlsInfo};
 use rustls::client::WebPkiServerVerifier;
 use rustls::client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier};
@@ -66,22 +66,24 @@ const OID_SHORT_NAMES: [(&str, &str); 16] = [
 /// Ordered attributes: `[("C","US"),("O","Google Trust Services"),("CN","WE6")]`.
 /// Duplicates stay in place (`OU` twice is two entries) — Node turns them into an array under the
 /// first occurrence's position, which iterates the same way.
-pub fn name_attributes(name: &X509Name<'_>) -> Vec<(String, String)> {
-    name.iter_attributes()
-        .map(|attr| {
-            let oid = attr.attr_type().to_id_string();
-            let short = OID_SHORT_NAMES
-                .iter()
-                .find(|(candidate, _)| *candidate == oid)
-                .map(|(_, short)| (*short).to_string())
-                .unwrap_or(oid);
-            let value = match attr.as_str() {
-                Ok(text) => text.to_string(),
-                Err(_) => String::from_utf8_lossy(attr.as_slice()).into_owned(),
-            };
-            (short, value)
-        })
-        .collect()
+pub fn name_attributes(name: &X509Name<'_>) -> NameAttributes {
+    NameAttributes(
+        name.iter_attributes()
+            .map(|attr| {
+                let oid = attr.attr_type().to_id_string();
+                let short = OID_SHORT_NAMES
+                    .iter()
+                    .find(|(candidate, _)| *candidate == oid)
+                    .map(|(_, short)| (*short).to_string())
+                    .unwrap_or(oid);
+                let value = match attr.as_str() {
+                    Ok(text) => text.to_string(),
+                    Err(_) => String::from_utf8_lossy(attr.as_slice()).into_owned(),
+                };
+                (short, value)
+            })
+            .collect(),
+    )
 }
 
 /// `AA:BB:…` over the SHA-256 of the DER — Node `fingerprint256`.
@@ -105,6 +107,50 @@ pub fn serial_hex(serial: &[u8]) -> String {
         return "0".to_string();
     }
     bytes.iter().map(|byte| format!("{byte:02X}")).collect()
+}
+
+/// OpenSSL's `ASN1_TIME_print` shape Node hands to JS: `"Dec 20 02:48:23 2026 GMT"` (the day is
+/// space-padded, never zero-padded). `tls.mjs parseCertDate()` reads exactly this string.
+fn openssl_date(timestamp_secs: i64) -> String {
+    const MONTHS: [&str; 12] = [
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+    ];
+    let days = timestamp_secs.div_euclid(86_400);
+    let seconds_of_day = timestamp_secs.rem_euclid(86_400);
+    // Howard Hinnant's civil_from_days: days since 1970-01-01 → (year, month, day).
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let day_of_era = z.rem_euclid(146_097);
+    let year_of_era =
+        (day_of_era - day_of_era / 1_460 + day_of_era / 36_524 - day_of_era / 146_096) / 365;
+    let mut year = year_of_era + era * 400;
+    let day_of_year = day_of_era - (365 * year_of_era + year_of_era / 4 - year_of_era / 100);
+    let month_index = (5 * day_of_year + 2) / 153;
+    let day = day_of_year - (153 * month_index + 2) / 5 + 1;
+    let month = if month_index < 10 {
+        month_index + 3
+    } else {
+        month_index - 9
+    };
+    if month <= 2 {
+        year += 1;
+    }
+    let hour = seconds_of_day / 3_600;
+    let minute = (seconds_of_day % 3_600) / 60;
+    let second = seconds_of_day % 60;
+    format!(
+        "{} {:2} {:02}:{:02}:{:02} {} GMT",
+        MONTHS[(month - 1) as usize],
+        day,
+        hour,
+        minute,
+        second,
+        year
+    )
+}
+
+fn san_string(cert: &X509Certificate<'_>) -> String {
+    san_entries(cert).join(", ")
 }
 
 fn san_entries(cert: &X509Certificate<'_>) -> Vec<String> {
@@ -147,8 +193,8 @@ fn chain_certificate(der: &[u8]) -> Option<ChainCertificate> {
         self_signed: subject == issuer,
         subject,
         issuer,
-        valid_from_ms: Some(cert.validity().not_before.timestamp() * 1000),
-        valid_to_ms: Some(cert.validity().not_after.timestamp() * 1000),
+        valid_from: Some(openssl_date(cert.validity().not_before.timestamp())),
+        valid_to: Some(openssl_date(cert.validity().not_after.timestamp())),
         // Faithful to the oracle: Node's getPeerCertificate() has no `sigalg`, so the recorded
         // `signatureAlgorithm` is always null (ADR-003). x509-parser could fill it; we do not.
         signature_algorithm: None,
@@ -168,9 +214,9 @@ pub(crate) fn peer_certificate(
     Some(PeerCertificate {
         subject: name_attributes(cert.subject()),
         issuer: name_attributes(cert.issuer()),
-        valid_from_ms: Some(cert.validity().not_before.timestamp() * 1000),
-        valid_to_ms: Some(cert.validity().not_after.timestamp() * 1000),
-        subject_alt_name: san_entries(&cert),
+        valid_from: Some(openssl_date(cert.validity().not_before.timestamp())),
+        valid_to: Some(openssl_date(cert.validity().not_after.timestamp())),
+        subject_alt_name: san_string(&cert),
         serial_number: serial_hex(cert.raw_serial()),
         fingerprint256: fingerprint256(leaf),
         signature_algorithm: None,

@@ -3,10 +3,20 @@
   "fn": "summariseTls",
   "note": "two days minus one second floors to 1",
   "args": [
-    [
-      {
-        "host": "example.com",
-        "cert": {
+    {
+      "host": "example.com",
+      "cert": {
+        "validTo": "Jan  3 11:59:59 2027 GMT",
+        "subjectAltName": "DNS:example.com",
+        "issuer": {
+          "O": "Example CA",
+          "CN": "Example R1"
+        },
+        "signatureAlgorithm": "sha256WithRSAEncryption",
+        "validToMs": 1798977599000
+      },
+      "chain": [
+        {
           "validTo": "Jan  3 11:59:59 2027 GMT",
           "subjectAltName": "DNS:example.com",
           "issuer": {
@@ -15,48 +25,70 @@
           },
           "signatureAlgorithm": "sha256WithRSAEncryption",
           "validToMs": 1798977599000
-        },
-        "chain": [
-          {
-            "validTo": "Jan  3 11:59:59 2027 GMT",
-            "subjectAltName": "DNS:example.com",
-            "issuer": {
-              "O": "Example CA",
-              "CN": "Example R1"
-            },
-            "signatureAlgorithm": "sha256WithRSAEncryption",
-            "validToMs": 1798977599000
-          }
-        ]
-      },
-      {
-        "host": "example.com",
-        "now": 1798804800000
-      }
-    ]
+        }
+      ]
+    },
+    {
+      "host": "example.com",
+      "now": 1798804800000
+    }
   ],
   "expected": {
-    "state": "ok",
-    "summary": "The certificate for this site is valid.",
+    "state": "warn",
+    "summary": "The certificate expires in 1 day — renew it now, before browsers start blocking the site.",
     "findings": [
       {
-        "level": "info",
-        "code": "tls_expiry_unknown",
-        "message": "The certificate expiry date could not be read, so the time left on it is unknown."
+        "level": "warn",
+        "code": "tls_expiring_soon",
+        "message": "The certificate expires in 1 day — renew it now, before browsers start blocking the site.",
+        "fix": "Renew, or turn on automatic renewal (Let’s Encrypt or the host’s free SSL)."
+      },
+      {
+        "level": "ok",
+        "code": "tls_name_match",
+        "message": "The certificate covers example.com."
+      },
+      {
+        "level": "warn",
+        "code": "tls_chain_short",
+        "message": "The server sends only its own certificate and not the intermediate that proves it, so some phones and older browsers fail to load the site.",
+        "fix": "Serve the full chain (site certificate + intermediate) from the web server."
       }
     ],
     "evidence": [
+      {
+        "label": "chain",
+        "value": "1 certificate, site certificate first"
+      },
       {
         "label": "issued to",
         "value": "unknown"
       },
       {
         "label": "issued by",
-        "value": "unknown"
+        "value": "Example R1, Example CA"
+      },
+      {
+        "label": "valid until",
+        "value": "2027-01-03T11:59:59.000Z"
+      },
+      {
+        "label": "days left",
+        "value": "1"
+      },
+      {
+        "label": "names on certificate",
+        "value": "example.com"
+      },
+      {
+        "label": "signature",
+        "value": "sha256WithRSAEncryption"
       }
     ],
-    "daysToExpiry": null,
-    "san": [],
-    "chainLength": 0
+    "daysToExpiry": 1,
+    "san": [
+      "example.com"
+    ],
+    "chainLength": 1
   }
 }

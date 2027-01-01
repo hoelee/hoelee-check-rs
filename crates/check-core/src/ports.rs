@@ -248,22 +248,87 @@ impl HttpResponse {
 }
 
 /// Ordered distinguished-name attributes (`"C"`, `"O"`, `"CN"`, … → value) in certificate order.
-/// The order is kept because Node compares names with `JSON.stringify(subject) === JSON.stringify(issuer)`.
-pub type NameAttributes = Vec<(String, String)>;
+///
+/// Node sees an ordered object from OpenSSL and compares names with
+/// `JSON.stringify(subject) === JSON.stringify(issuer)` — key order included — so this keeps
+/// insertion order and serialises as a JSON **object** (not an array of pairs).
+#[derive(Debug, Clone, Default, PartialEq, Eq, JsonSchema)]
+pub struct NameAttributes(pub Vec<(String, String)>);
+
+impl NameAttributes {
+    /// The first value for `key` (`CN`, `O`, …), like JS `name.CN`.
+    pub fn get(&self, key: &str) -> Option<&str> {
+        self.0
+            .iter()
+            .find(|(candidate, _)| candidate == key)
+            .map(|(_, value)| value.as_str())
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.0.is_empty()
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = (&str, &str)> {
+        self.0
+            .iter()
+            .map(|(key, value)| (key.as_str(), value.as_str()))
+    }
+}
+
+impl Serialize for NameAttributes {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.0.len()))?;
+        for (key, value) in &self.0 {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+
+impl<'de> Deserialize<'de> for NameAttributes {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        struct AttributesVisitor;
+
+        impl<'de> serde::de::Visitor<'de> for AttributesVisitor {
+            type Value = NameAttributes;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("an object of distinguished-name attributes")
+            }
+
+            fn visit_map<A: serde::de::MapAccess<'de>>(
+                self,
+                mut access: A,
+            ) -> Result<NameAttributes, A::Error> {
+                let mut attributes = Vec::new();
+                while let Some((key, value)) = access.next_entry::<String, String>()? {
+                    attributes.push((key, value));
+                }
+                Ok(NameAttributes(attributes))
+            }
+        }
+
+        deserializer.deserialize_map(AttributesVisitor)
+    }
+}
 
 /// One entry of `readCertificate().chain` (the `issuerCertificate` walk: `chain[0]` is the leaf).
+///
+/// Shapes are the oracle's, not OpenSSL's: `validFrom`/`validTo` are the strings Node hands over
+/// (`"Dec 20 02:48:23 2026 GMT"`) because `tls.mjs` parses them with `parseCertDate()`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ChainCertificate {
     pub subject: NameAttributes,
     pub issuer: NameAttributes,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub valid_from_ms: Option<i64>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub valid_to_ms: Option<i64>,
+    #[serde(default)]
+    pub valid_from: Option<String>,
+    #[serde(default)]
+    pub valid_to: Option<String>,
     /// `None` on every live path: Node's `getPeerCertificate()` has no `sigalg` field, so the
-    /// oracle's own `signatureAlgorithm` is always `null` (see ADR-003).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    /// oracle's own `signatureAlgorithm` is always `null` (see ADR-003). Emitted as `null`.
+    #[serde(default)]
     pub signature_algorithm: Option<String>,
     pub fingerprint256: String,
     pub self_signed: bool,
@@ -272,31 +337,31 @@ pub struct ChainCertificate {
 /// Node `readCertificate(socket)` — the flat peer-certificate object. This is what `requestOnce()`
 /// puts on `response.tls` (`HttpResponse::tls`), and what `inspectTls()` returns as `cert`.
 ///
-/// It replaces W1's `TlsHandshake`, which matched neither real shape (no issuer, no validity, no
-/// chain entries) and could not feed `hardening`'s CAA issuer comparison or the `tls` check's
-/// redirect probe.
+/// Field-for-field the oracle's JSON: string dates (`validFrom`/`validTo`), the raw
+/// `subjectAltName` string OpenSSL prints (`"DNS:a, DNS:*.a"`), and explicit `null` for the
+/// optional members (the oracle always emits the key).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct PeerCertificate {
     pub subject: NameAttributes,
     pub issuer: NameAttributes,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub valid_from_ms: Option<i64>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub valid_to_ms: Option<i64>,
-    /// `subjectAltName` split on `","` — entries keep OpenSSL's spelling (`"DNS:example.com"`,
-    /// `"IP Address:192.0.2.1"`), exactly what `parseSanList()` sees in the oracle.
     #[serde(default)]
-    pub subject_alt_name: Vec<String>,
+    pub valid_from: Option<String>,
+    #[serde(default)]
+    pub valid_to: Option<String>,
+    #[serde(default)]
+    pub subject_alt_name: String,
+    #[serde(default)]
     pub serial_number: String,
     pub fingerprint256: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
     pub signature_algorithm: Option<String>,
     pub authorized: bool,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
     pub authorization_error: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
     pub protocol: Option<String>,
+    #[serde(default)]
     pub chain: Vec<ChainCertificate>,
 }
 
@@ -628,15 +693,15 @@ mod tests {
     #[test]
     fn peer_certificate_round_trips_through_json() {
         let cert = PeerCertificate {
-            subject: vec![("CN".into(), "hoelee.com".into())],
-            issuer: vec![
+            subject: NameAttributes(vec![("CN".into(), "hoelee.com".into())]),
+            issuer: NameAttributes(vec![
                 ("C".into(), "US".into()),
                 ("O".into(), "Google Trust Services".into()),
                 ("CN".into(), "WE6".into()),
-            ],
-            valid_from_ms: Some(1_767_225_600_000),
-            valid_to_ms: Some(1_769_817_600_000),
-            subject_alt_name: vec!["DNS:hoelee.com".into(), "DNS:www.hoelee.com".into()],
+            ]),
+            valid_from: Some("Dec 20 02:48:23 2026 GMT".into()),
+            valid_to: Some("Feb 18 01:47:02 2027 GMT".into()),
+            subject_alt_name: "DNS:hoelee.com, DNS:www.hoelee.com".into(),
             serial_number: "00A1B2".into(),
             fingerprint256: "AA:BB".into(),
             signature_algorithm: None,
@@ -644,21 +709,43 @@ mod tests {
             authorization_error: None,
             protocol: Some("TLSv1.3".into()),
             chain: vec![ChainCertificate {
-                subject: vec![("CN".into(), "hoelee.com".into())],
-                issuer: vec![("CN".into(), "WE6".into())],
-                valid_from_ms: Some(1_767_225_600_000),
-                valid_to_ms: Some(1_769_817_600_000),
+                subject: NameAttributes(vec![("CN".into(), "hoelee.com".into())]),
+                issuer: NameAttributes(vec![("CN".into(), "WE6".into())]),
+                valid_from: Some("Dec 20 02:48:23 2026 GMT".into()),
+                valid_to: Some("Feb 18 01:47:02 2027 GMT".into()),
                 signature_algorithm: None,
                 fingerprint256: "AA:BB".into(),
                 self_signed: false,
             }],
         };
         let value = serde_json::to_value(&cert).unwrap();
-        assert!(value.get("signatureAlgorithm").is_none());
-        assert!(value.get("authorizationError").is_none());
-        assert_eq!(value["subjectAltName"][0], "DNS:hoelee.com");
+        // The oracle's JSON: an object for names, explicit null for absent optionals, a string SAN.
         assert_eq!(
-            serde_json::from_value::<PeerCertificate>(value).unwrap(),
+            value["subject"],
+            serde_json::json!({ "CN": "hoelee.com" }),
+            "names serialise as objects"
+        );
+        // serde_json::Value sorts object keys; the wire text keeps insertion order, which is
+        // what Node's JSON.stringify comparison depends on.
+        let text = serde_json::to_string(&cert).unwrap();
+        let at = |needle: &str| text.find(needle).expect(needle);
+        assert!(
+            at("\"C\":\"US\"") < at("\"O\":\"Google")
+                && at("\"O\":\"Google") < at("\"CN\":\"WE6\""),
+            "attribute order is kept: {text}"
+        );
+        assert!(value["signatureAlgorithm"].is_null());
+        assert!(value["authorizationError"].is_null());
+        assert_eq!(
+            value["subjectAltName"],
+            "DNS:hoelee.com, DNS:www.hoelee.com"
+        );
+        // Round-trip through the *text*, not through Value: a Value sorts object keys and would
+        // lose the attribute order. `from_str` walks the document in order, which is what the
+        // replay harness uses.
+        let text = serde_json::to_string(&cert).unwrap();
+        assert_eq!(
+            serde_json::from_str::<PeerCertificate>(&text).unwrap(),
             cert
         );
     }

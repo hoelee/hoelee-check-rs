@@ -334,9 +334,9 @@ async fn resolve_public_times_out_with_dns_timeout() {
 
 // --- fixture parity (offline) ---------------------------------------------------------------
 
-fn group(attrs: &[(String, String)]) -> BTreeMap<String, Vec<String>> {
+fn group(attrs: &check_core::ports::NameAttributes) -> BTreeMap<String, Vec<String>> {
     let mut out: BTreeMap<String, Vec<String>> = BTreeMap::new();
-    for (name, value) in attrs {
+    for (name, value) in &attrs.0 {
         out.entry(name.clone()).or_default().push(value.clone());
     }
     out
@@ -454,13 +454,19 @@ fn certificate_parsing_matches_recorded_live_fixtures() {
                 path.display()
             );
             assert_eq!(
-                cert.valid_to_ms,
-                recorded.get("validToMs").and_then(|v| v.as_i64()),
+                cert.valid_to.as_deref(),
+                recorded.get("validTo").and_then(|v| v.as_str()),
                 "{}",
                 path.display()
             );
             assert_eq!(
-                cert.subject_alt_name.join(", "),
+                cert.valid_from.as_deref(),
+                recorded.get("validFrom").and_then(|v| v.as_str()),
+                "{}",
+                path.display()
+            );
+            assert_eq!(
+                cert.subject_alt_name,
                 recorded
                     .get("subjectAltName")
                     .and_then(|v| v.as_str())
@@ -504,14 +510,14 @@ fn compare_chain_cert(ours: &ChainCertificate, theirs: &serde_json::Value, path:
         path.display()
     );
     assert_eq!(
-        ours.valid_from_ms,
-        theirs.get("validFromMs").and_then(|v| v.as_i64()),
+        ours.valid_from.as_deref(),
+        theirs.get("validFrom").and_then(|v| v.as_str()),
         "{}",
         path.display()
     );
     assert_eq!(
-        ours.valid_to_ms,
-        theirs.get("validToMs").and_then(|v| v.as_i64()),
+        ours.valid_to.as_deref(),
+        theirs.get("validTo").and_then(|v| v.as_str()),
         "{}",
         path.display()
     );

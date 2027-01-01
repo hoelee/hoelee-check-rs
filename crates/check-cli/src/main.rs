@@ -124,8 +124,8 @@ async fn dial(url: &str) -> Result<(), netguard::NetGuardError> {
             println!("  issuer   {issuer}");
             println!(
                 "  valid    {} .. {}",
-                cert.valid_from_ms.unwrap_or_default(),
-                cert.valid_to_ms.unwrap_or_default()
+                cert.valid_from.as_deref().unwrap_or("?"),
+                cert.valid_to.as_deref().unwrap_or("?")
             );
             println!(
                 "  verdict  authorized={} {}{}",

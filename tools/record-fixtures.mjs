@@ -614,7 +614,9 @@ function tlsExpirySynthetic(now) {
     const cert = leaf(validTo);
     return { host: 'example.com', cert, chain: [{ ...cert }] };
   };
-  const at = (validTo) => [[info(validTo), { host: 'example.com', now }]];
+  // summariseTls(tlsInfo, options) takes TWO arguments: the case arguments are [info, options].
+  // (The first recording wrapped them in an extra array, so the oracle only ever saw the wrapper.)
+  const at = (validTo) => [info(validTo), { host: 'example.com', now }];
   return [
     ['tls', 'summariseTls', at('Jan  1 11:59:59 2027 GMT'), 'floor not trunc: one second past expiry is -1 day, not 0'],
     ['tls', 'summariseTls', at('Jan  1 12:00:01 2027 GMT'), 'one second left floors to 0 days'],
