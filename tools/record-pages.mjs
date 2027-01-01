@@ -21,7 +21,7 @@
  * counted W6.0 six-check copy table. `pages_golden.rs` asserts Rust == these bytes.
  *
  * Usage:
- *   HOELEE_CHECK_NODE=~/src/hoelee-check node tools/record-pages.mjs
+ *   HOELEE_CHECK_NODE=/path/to/hoelee-check node tools/record-pages.mjs
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';

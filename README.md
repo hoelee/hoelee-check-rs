@@ -9,13 +9,13 @@ recorded inputs and outputs are in [`fixtures/`](fixtures/), and the Rust code i
 field by field. See [`docs/adr/ADR-002-keep-node-as-oracle.md`](docs/adr/ADR-002-keep-node-as-oracle.md);
 deliberate differences live in [`DEVIATIONS.md`](DEVIATIONS.md).
 
-**Status: W5 sealed (`w5-sealed`), W6 in progress** — workspace, wire contract, golden fixtures,
+**Status: W6 complete — public-release candidate** (W5 sealed at `w5-sealed`) — workspace, wire contract, golden fixtures,
 CI, the `netguard` connector (W2), all six analysers (W3/W4: 255/255 pure cases, 9 domains × 6
 checks replaying green with the shared `dns[]`/`http[]`/`tls[]` pools drained) and the axum server
 (W5): single-fallback dispatcher, TTL cache with FIFO eviction, per-IP rate limiter, 33 HTML pages
 (oracle rendering + the W6.0 six-check copy table, 57 golden files), and the `pages`/`router` gates
 below. W6.0 cleared the `who-holds` copy and regenerated `og.png` (`tools/make-og.py`);
-`w5-live-acceptance.md` keeps the W5 live run (G5).
+The W5 live acceptance run (G5) is recorded in the private review archive.
 
 ## Workspace
 
@@ -62,9 +62,9 @@ Re-record (the oracle repo is only read; `record-fixtures` needs the network, `r
 not — it renders recorded data at the frozen clock):
 
 ```bash
-HOELEE_CHECK_NODE=~/src/hoelee-check node tools/record-fixtures.mjs
+HOELEE_CHECK_NODE=/path/to/hoelee-check node tools/record-fixtures.mjs
 node tools/record-fixtures.mjs --pure-only     # pure cases against the existing live captures
-HOELEE_CHECK_NODE=~/src/hoelee-check node tools/record-pages.mjs   # W5 HTML golden (offline)
+HOELEE_CHECK_NODE=/path/to/hoelee-check node tools/record-pages.mjs   # W6 HTML golden (offline)
 python tools/make-og.py                                             # W6.0 1200×630 og.png
 ```
 
@@ -134,7 +134,7 @@ implementations, and the tests drive recorded fakes.
 `lib/cache.mjs` and `lib/ratelimit.mjs`:
 
 ```bash
-cargo run --locked --offline -p check-server          # http://0.0.0.0:8080/check/
+PORT=8080 cargo run --locked --offline -p check-server   # http://127.0.0.1:8080/check/
 PORT=8080 HOST=127.0.0.1 APP_VERSION=1.0.0 APP_COMMIT=$(git rev-parse --short HEAD) \
   CHECK_TIMEOUT_MS=25000 MAX_CONCURRENT_REPORTS=8 cargo run --offline -p check-server
 ```
@@ -157,6 +157,8 @@ PORT=8080 HOST=127.0.0.1 APP_VERSION=1.0.0 APP_COMMIT=$(git rev-parse --short HE
   diff (no `who-holds` card/section, six-check hero/CTA/report meta). HTML golden = oracle rendering
   + `tools/v1-copy.mjs` (DEVIATIONS #10 resolved).
 - Route/header details and the W5 caveats are in [`docs/WEBUI.md`](docs/WEBUI.md).
+- Release binary/memory/latency measurements and reproduction commands are in
+  [`docs/benchmarks.md`](docs/benchmarks.md).
 
 ## Dev
 
@@ -176,3 +178,11 @@ secret `CLONEHOST`, so the workflow file carries no LAN address.
 ## Licence
 
 MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`).
+
+Third-party dependencies are checked by `cargo deny check` against `deny.toml`. The allowed licence
+expressions are MIT, Apache-2.0, Apache-2.0 WITH LLVM-exception, BSD-2-Clause, BSD-3-Clause, ISC,
+Unicode-3.0 and Zlib. One per-crate exception allows CDLA-Permissive-2.0 for `webpki-roots` (it
+embeds Mozilla's root store). Notable cases: `ring` is `Apache-2.0 AND ISC`; the `url` → `idna` →
+ICU and `unicode-ident` chain carries Unicode-3.0; `rustls`/`rustls-webpki` are ISC/MIT/Apache-2.0.
+The lockfile pins 244 packages at W6; `cargo deny check` passes advisories, bans, licences and
+sources.

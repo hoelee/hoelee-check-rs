@@ -20,7 +20,7 @@
  * reproduces checkHttp's own three lines and records the raw fetchFollowing result too.
  *
  * Usage:
- *   HOELEE_CHECK_NODE=~/src/hoelee-check node tools/record-fixtures.mjs
+ *   HOELEE_CHECK_NODE=/path/to/hoelee-check node tools/record-fixtures.mjs
  *   HOELEE_CHECK_NODE=... HOELEE_DOMAINS=hoelee.com,example.com node tools/record-fixtures.mjs
  *   node tools/record-fixtures.mjs --pure-only      (re-run the pure cases against existing live captures)
  */

@@ -819,11 +819,7 @@ async fn fetch_following_walks_a_redirect_chain() {
 
 #[tokio::test]
 async fn fetch_following_refuses_a_redirect_to_a_private_address() {
-    let first = raw_response(
-        "301 Moved",
-        &[("location", "http://10.0.0.6/admin")],
-        b"",
-    );
+    let first = raw_response("301 Moved", &[("location", "http://10.0.0.6/admin")], b"");
     let (port, _task) = http_server(vec![first]).await;
     let lookup = FakeLookup::new(&["127.0.0.1"]);
     let opts = follow_options(&lookup, port, 5);
