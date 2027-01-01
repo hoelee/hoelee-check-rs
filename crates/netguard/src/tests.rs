@@ -884,6 +884,49 @@ async fn fetch_following_treats_an_unreadable_location_as_final() {
 }
 
 #[tokio::test]
+async fn request_once_sends_a_bare_host_header_like_the_oracle() {
+    let listener = TcpListener::bind("127.0.0.1:0").await.expect("bind");
+    let port = listener.local_addr().expect("addr").port();
+    let task = tokio::spawn(async move {
+        if let Ok((mut socket, _)) = listener.accept().await {
+            let mut seen = Vec::new();
+            let mut buf = [0u8; 4096];
+            while let Ok(read) = socket.read(&mut buf).await {
+                if read == 0 {
+                    break;
+                }
+                seen.extend_from_slice(&buf[..read]);
+                if seen.windows(4).any(|window| window == b"\r\n\r\n") {
+                    break;
+                }
+            }
+            let response = raw_response("200 OK", &[], &seen);
+            let _ = socket.write_all(&response).await;
+            let _ = socket.shutdown().await;
+        }
+    });
+    let lookup = FakeLookup::new(&["127.0.0.1"]);
+    let opts = loopback_options(&lookup, 3000);
+    let url = format!("http://loopback.test:{port}/page?x=1");
+    let res = request_once_with(&url, &opts, &loopback(port, false))
+        .await
+        .expect("request");
+    let head = res.body.to_ascii_lowercase();
+    assert!(head.starts_with("get /page?x=1 http/1.1\r\n"), "{head}");
+    assert!(head.contains("\r\nhost: loopback.test\r\n"), "{head}");
+    assert!(
+        head.contains("\r\naccept-language: en-my,en;q=0.9\r\n"),
+        "{head}"
+    );
+    assert!(head.contains("\r\nconnection: close\r\n"), "{head}");
+    assert!(
+        !head.contains("\r\ncontent-length:"),
+        "GET carries no body headers: {head}"
+    );
+    task.abort();
+}
+
+#[tokio::test]
 async fn request_once_times_out_on_a_slow_drip() {
     // 1 byte every 50 ms keeps the idle timer happy; only the outer deadline can stop it.
     let listener = TcpListener::bind("127.0.0.1:0").await.expect("bind");
