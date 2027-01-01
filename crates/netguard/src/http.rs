@@ -70,7 +70,8 @@ pub struct Hop {
     pub url: String,
     pub status: u16,
     pub location: Option<String>,
-    /// Milliseconds since the first hop started.
+    /// How long this hop took, in milliseconds — the oracle's `res.timing.totalMs`, not time since
+    /// the first hop started.
     pub total_ms: u64,
 }
 
@@ -504,7 +505,7 @@ pub(crate) async fn fetch_following_with(
         };
         let response = request_pinned(&pinned, &parsed, &hop_opts, use_tls, &budget).await?;
 
-        let total_ms = started.elapsed().as_millis() as u64;
+        let total_ms = response.timing_ms.unwrap_or_default();
         let location = response.header_joined("location");
         hops.push(Hop {
             url: response.url.clone(),

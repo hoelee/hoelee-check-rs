@@ -66,7 +66,13 @@ pub(crate) fn map_io_error(err: &std::io::Error) -> NetGuardError {
     NetGuardError::new(HttpError::RequestFailed, err.to_string())
 }
 
-/// rustls handshake errors → the oracle's codes.
+/// rustls handshake errors → the oracle's `translateError()` codes.
+///
+/// The oracle's list is exact: `CERT_HAS_EXPIRED` → `tls_expired`; `DEPTH_ZERO_SELF_SIGNED_CERT`,
+/// `SELF_SIGNED_CERT_IN_CHAIN`, `UNABLE_TO_VERIFY_LEAF_SIGNATURE` and `ERR_TLS_CERT_ALTNAME_INVALID`
+/// → `tls_invalid`; **everything else** → `request_failed`. In particular a not-yet-valid
+/// certificate is `request_failed` in the oracle, not `tls_invalid`, so rustls'
+/// `NotValidYet` must not be folded into `tls_invalid` here.
 pub(crate) fn map_tls_error(err: &rustls::Error) -> NetGuardError {
     if let rustls::Error::InvalidCertificate(cert) = err {
         return match cert {
@@ -76,10 +82,13 @@ pub(crate) fn map_tls_error(err: &rustls::Error) -> NetGuardError {
                     "The certificate on that site has expired.",
                 )
             }
-            _ => NetGuardError::new(
+            rustls::CertificateError::UnknownIssuer
+            | rustls::CertificateError::NotValidForName
+            | rustls::CertificateError::NotValidForNameContext { .. } => NetGuardError::new(
                 HttpError::TlsInvalid,
                 "The certificate on that site could not be verified.",
             ),
+            _ => NetGuardError::new(HttpError::RequestFailed, err.to_string()),
         };
     }
     NetGuardError::new(HttpError::RequestFailed, err.to_string())

@@ -927,6 +927,73 @@ async fn request_once_sends_a_bare_host_header_like_the_oracle() {
 }
 
 #[tokio::test]
+async fn fetch_following_treats_a_blank_location_as_no_location() {
+    // HTTP strips optional whitespace around a header value before anyone sees it (hyper and
+    // Node's parser agree), so a blank `Location:` arrives empty — the oracle's truthiness test
+    // treats it as "no Location" and returns the 3xx as the final response.
+    let response = raw_response("302 Found", &[("location", "   ")], b"");
+    let (port, _task) = http_server(vec![response]).await;
+    let lookup = FakeLookup::new(&["127.0.0.1"]);
+    let opts = follow_options(&lookup, port, 1);
+    let url = format!("http://loopback.test:{port}/start");
+
+    let result = fetch_following_with(&url, &opts, &loopback(port, false))
+        .await
+        .expect("blank location is not a redirect");
+    assert_eq!(result.hops.len(), 1);
+    assert_eq!(result.response.status, 302);
+    assert!(
+        matches!(result.hops[0].location.as_deref(), None | Some("")),
+        "location was {:?}",
+        result.hops[0].location
+    );
+}
+
+#[tokio::test]
+async fn fetch_following_refuses_a_non_http_redirect_scheme() {
+    let response = raw_response("302 Found", &[("location", "file:///etc/passwd")], b"");
+    let (port, _task) = http_server(vec![response]).await;
+    let lookup = FakeLookup::new(&["127.0.0.1"]);
+    let opts = follow_options(&lookup, port, 5);
+    let url = format!("http://loopback.test:{port}/start");
+
+    let err = fetch_following_with(&url, &opts, &loopback(port, false))
+        .await
+        .expect_err("scheme refused");
+    assert_eq!(err.code, HttpError::BadScheme);
+    assert_eq!(err.hops().len(), 1);
+    assert_eq!(err.final_response().expect("partial response").status, 302);
+}
+
+#[tokio::test]
+async fn request_once_leaves_a_truncated_gzip_body_undecoded() {
+    // The oracle only decodes when the stream was not cut at maxBytes: a truncated gzip body is
+    // returned raw (lossy) with decodedBytes null, never a half-inflated string.
+    let compressed = gzip(&vec![b'y'; 4096]);
+    let half = compressed.len() / 2;
+    let response = raw_response(
+        "200 OK",
+        &[("content-encoding", "gzip")],
+        &compressed[..half],
+    );
+    let (port, _task) = http_server(vec![response]).await;
+    let lookup = FakeLookup::new(&["127.0.0.1"]);
+    let opts = RequestOptions {
+        max_bytes: half - 4,
+        accept_encoding: "gzip",
+        ..loopback_options(&lookup, 3000)
+    };
+    let url = format!("http://loopback.test:{port}/");
+    let res = request_once_with(&url, &opts, &loopback(port, false))
+        .await
+        .expect("request");
+    assert!(res.truncated);
+    assert_eq!(res.decoded_bytes, None);
+    assert_eq!(res.content_encoding.as_deref(), Some("gzip"));
+    assert!(res.body_bytes <= half - 4);
+}
+
+#[tokio::test]
 async fn request_once_times_out_on_a_slow_drip() {
     // 1 byte every 50 ms keeps the idle timer happy; only the outer deadline can stop it.
     let listener = TcpListener::bind("127.0.0.1:0").await.expect("bind");
@@ -990,14 +1057,21 @@ fn self_signed_cert(
 }
 
 #[allow(deprecated)]
-fn tls_acceptor(cert: CertificateDer<'static>, key: PrivateKeyDer<'static>) -> TlsAcceptor {
+fn tls_acceptor(
+    cert: CertificateDer<'static>,
+    key: PrivateKeyDer<'static>,
+    alpn: Option<&[u8]>,
+) -> TlsAcceptor {
     let provider = std::sync::Arc::new(rustls::crypto::ring::default_provider());
-    let config = rustls::ServerConfig::builder_with_provider(provider)
+    let mut config = rustls::ServerConfig::builder_with_provider(provider)
         .with_safe_default_protocol_versions()
         .expect("versions")
         .with_no_client_auth()
         .with_single_cert(vec![cert], key)
         .expect("server cert");
+    if let Some(protocol) = alpn {
+        config.alpn_protocols = vec![protocol.to_vec()];
+    }
     TlsAcceptor::from(std::sync::Arc::new(config))
 }
 
@@ -1030,7 +1104,8 @@ async fn tls_server(acceptor: TlsAcceptor) -> (u16, tokio::task::JoinHandle<()>)
 #[tokio::test]
 async fn inspect_tls_reports_a_self_signed_leaf_offline_verdict() {
     let (cert, key) = self_signed_cert((2020, 1, 1), (2035, 1, 1));
-    let (port, _task) = tls_server(tls_acceptor(cert, key)).await;
+    // The diagnostic handshake offers ALPN ["http/1.1"] (inspectTls does); the server answers it.
+    let (port, _task) = tls_server(tls_acceptor(cert, key, Some(b"http/1.1"))).await;
     let lookup = FakeLookup::new(&["127.0.0.1"]);
     let opts = InspectOptions {
         port,
@@ -1044,7 +1119,7 @@ async fn inspect_tls_reports_a_self_signed_leaf_offline_verdict() {
     assert_eq!(info.host, "loopback.test");
     assert_eq!(info.port, port);
     assert_eq!(info.address, "127.0.0.1");
-    assert_eq!(info.alpn, None);
+    assert_eq!(info.alpn.as_deref(), Some("http/1.1"));
     let cert = info.cert.expect("certificate");
     assert!(!cert.authorized);
     assert_eq!(
@@ -1068,7 +1143,7 @@ async fn inspect_tls_reports_a_self_signed_leaf_offline_verdict() {
 #[tokio::test]
 async fn inspect_tls_reports_an_expired_certificate() {
     let (cert, key) = self_signed_cert((2015, 1, 1), (2015, 2, 1));
-    let (port, _task) = tls_server(tls_acceptor(cert, key)).await;
+    let (port, _task) = tls_server(tls_acceptor(cert, key, None)).await;
     let lookup = FakeLookup::new(&["127.0.0.1"]);
     let opts = InspectOptions {
         port,
@@ -1090,7 +1165,7 @@ async fn inspect_tls_reports_an_expired_certificate() {
 #[tokio::test]
 async fn request_once_strict_tls_refuses_a_self_signed_certificate() {
     let (cert, key) = self_signed_cert((2020, 1, 1), (2035, 1, 1));
-    let (port, _task) = tls_server(tls_acceptor(cert, key)).await;
+    let (port, _task) = tls_server(tls_acceptor(cert, key, None)).await;
     let lookup = FakeLookup::new(&["127.0.0.1"]);
     let opts = loopback_options(&lookup, 3000);
     let url = format!("https://loopback.test:{port}/");
