@@ -60,6 +60,9 @@ Notes baked into the fixtures:
 - `httpPage` (what `checkHttp` fetched via `fetchFollowing`, which is not injectable) stores the body
   once at the top level, not a second time inside `final`.
 - `timing` is dropped; `checkedAt` is not stored in `results` (the oracle mixes frozen and wall clock).
+- The frozen clock is `now` = 1798804800000 = `2027-01-01T12:00:00.000Z` (asserted in `golden.rs`).
+- Days-to-expiry is `Math.floor((validToMs - now) / 86_400_000)`. In Rust use `div_euclid`:
+  a truncating `/` would report one second past expiry as `0` days instead of `-1`.
 
 ## Dev
 

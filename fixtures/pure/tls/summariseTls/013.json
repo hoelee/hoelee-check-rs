@@ -1,13 +1,13 @@
 {
   "module": "tls",
   "fn": "summariseTls",
-  "note": "two days expired is -2",
+  "note": "two days minus one second floors to 1",
   "args": [
     [
       {
         "host": "example.com",
         "cert": {
-          "validTo": "Dec 30 12:00:00 2026 GMT",
+          "validTo": "Jan  3 11:59:59 2027 GMT",
           "subjectAltName": "DNS:example.com",
           "issuer": {
             "O": "Example CA",
@@ -17,7 +17,7 @@
         },
         "chain": [
           {
-            "validTo": "Dec 30 12:00:00 2026 GMT",
+            "validTo": "Jan  3 11:59:59 2027 GMT",
             "subjectAltName": "DNS:example.com",
             "issuer": {
               "O": "Example CA",

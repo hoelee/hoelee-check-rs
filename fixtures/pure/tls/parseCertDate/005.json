@@ -1,9 +1,9 @@
 {
   "module": "tls",
   "fn": "parseCertDate",
-  "note": "live http.badssl.com",
+  "note": "live hoelee.com",
   "args": [
-    "Mar  1 20:02:52 2027 GMT"
+    "Mar 31 14:38:29 2027 GMT"
   ],
-  "expected": 1803931372000
+  "expected": 1806503909000
 }

@@ -1,0 +1,9 @@
+{
+  "module": "hardening",
+  "fn": "describeIssuer",
+  "note": "no issuer",
+  "args": [
+    null
+  ],
+  "expected": null
+}

@@ -1,60 +1,141 @@
 {
   "module": "tls",
   "fn": "summariseTls",
-  "note": "floor not trunc: one second past expiry is -1 day, not 0",
+  "note": "live inspect sifumail.com",
   "args": [
-    [
-      {
-        "host": "example.com",
-        "cert": {
-          "validTo": "Jan  1 11:59:59 2027 GMT",
-          "subjectAltName": "DNS:example.com",
-          "issuer": {
-            "O": "Example CA",
-            "CN": "Example R1"
-          },
-          "signatureAlgorithm": "sha256WithRSAEncryption"
+    {
+      "host": "sifumail.com",
+      "port": 443,
+      "address": "41.216.187.102",
+      "alpn": "http/1.1",
+      "cipher": {
+        "name": "TLS_AES_128_GCM_SHA256",
+        "standardName": "TLS_AES_128_GCM_SHA256",
+        "version": "TLSv1.3"
+      },
+      "cert": {
+        "subject": {
+          "CN": "TRAEFIK DEFAULT CERT"
         },
+        "issuer": {
+          "CN": "TRAEFIK DEFAULT CERT"
+        },
+        "validFrom": "Dec 22 00:13:15 2026 GMT",
+        "validTo": "Dec 22 00:13:15 2027 GMT",
+        "subjectAltName": "DNS:6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default",
+        "serialNumber": "2B85A8BED1E92E41F3C398D2F79DAA1D",
+        "fingerprint256": "7F:53:E6:D4:06:16:C8:EF:A7:B0:1E:04:F6:9F:38:B1:1F:25:36:3D:64:45:EC:CE:75:E9:B2:F4:55:D3:CE:2E",
+        "signatureAlgorithm": null,
+        "authorized": false,
+        "authorizationError": "DEPTH_ZERO_SELF_SIGNED_CERT",
+        "protocol": "TLSv1.3",
         "chain": [
           {
-            "validTo": "Jan  1 11:59:59 2027 GMT",
-            "subjectAltName": "DNS:example.com",
-            "issuer": {
-              "O": "Example CA",
-              "CN": "Example R1"
+            "subject": {
+              "CN": "TRAEFIK DEFAULT CERT"
             },
-            "signatureAlgorithm": "sha256WithRSAEncryption"
+            "issuer": {
+              "CN": "TRAEFIK DEFAULT CERT"
+            },
+            "validFrom": "Dec 22 00:13:15 2026 GMT",
+            "validTo": "Dec 22 00:13:15 2027 GMT",
+            "signatureAlgorithm": null,
+            "fingerprint256": "7F:53:E6:D4:06:16:C8:EF:A7:B0:1E:04:F6:9F:38:B1:1F:25:36:3D:64:45:EC:CE:75:E9:B2:F4:55:D3:CE:2E",
+            "selfSigned": true
           }
         ]
       },
-      {
-        "host": "example.com",
-        "now": 1798804800000
-      }
-    ]
+      "chain": [
+        {
+          "subject": {
+            "CN": "TRAEFIK DEFAULT CERT"
+          },
+          "issuer": {
+            "CN": "TRAEFIK DEFAULT CERT"
+          },
+          "validFrom": "Dec 22 00:13:15 2026 GMT",
+          "validTo": "Dec 22 00:13:15 2027 GMT",
+          "signatureAlgorithm": null,
+          "fingerprint256": "7F:53:E6:D4:06:16:C8:EF:A7:B0:1E:04:F6:9F:38:B1:1F:25:36:3D:64:45:EC:CE:75:E9:B2:F4:55:D3:CE:2E",
+          "selfSigned": true
+        }
+      ]
+    },
+    {
+      "host": "sifumail.com",
+      "now": 1798804800000
+    }
   ],
   "expected": {
-    "state": "ok",
-    "summary": "The certificate for this site is valid.",
+    "state": "fail",
+    "summary": "The certificate is issued for 6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default, not sifumail.com — visitors see a security warning.",
     "findings": [
       {
-        "level": "info",
-        "code": "tls_expiry_unknown",
-        "message": "The certificate expiry date could not be read, so the time left on it is unknown."
+        "level": "ok",
+        "code": "tls_valid",
+        "message": "The certificate is valid and expires in 354 days."
+      },
+      {
+        "level": "fail",
+        "code": "tls_name_mismatch",
+        "message": "The certificate is issued for 6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default, not sifumail.com — visitors see a security warning.",
+        "fix": "Reissue the certificate to include this hostname. A wildcard covers one label only."
+      },
+      {
+        "level": "fail",
+        "code": "tls_self_signed_leaf",
+        "message": "The site is using a self-signed certificate, so no browser can confirm it belongs to the business — visitors get a warning page.",
+        "fix": "Install a certificate from a public certificate authority. Free ones exist."
+      },
+      {
+        "level": "fail",
+        "code": "tls_untrusted_chain",
+        "message": "Browsers cannot verify the certificate chain: the intermediate certificate that proves the site certificate is not being sent.",
+        "fix": "Serve the complete chain from a public certificate authority and make sure the hostname is on the certificate."
       }
     ],
     "evidence": [
       {
+        "label": "chain",
+        "value": "1 certificate, site certificate first"
+      },
+      {
         "label": "issued to",
-        "value": "unknown"
+        "value": "TRAEFIK DEFAULT CERT"
       },
       {
         "label": "issued by",
-        "value": "unknown"
+        "value": "TRAEFIK DEFAULT CERT"
+      },
+      {
+        "label": "valid until",
+        "value": "2027-12-22T00:13:15.000Z"
+      },
+      {
+        "label": "days left",
+        "value": "354"
+      },
+      {
+        "label": "names on certificate",
+        "value": "6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default"
+      },
+      {
+        "label": "protocol",
+        "value": "TLSv1.3"
+      },
+      {
+        "label": "cipher",
+        "value": "TLS_AES_128_GCM_SHA256"
+      },
+      {
+        "label": "address",
+        "value": "41.216.187.102"
       }
     ],
-    "daysToExpiry": null,
-    "san": [],
-    "chainLength": 0
+    "daysToExpiry": 354,
+    "san": [
+      "6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default"
+    ],
+    "chainLength": 1
   }
 }

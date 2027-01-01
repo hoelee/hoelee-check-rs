@@ -1,15 +1,13 @@
 {
   "module": "hardening",
   "fn": "describeIssuer",
-  "note": "live self-signed.badssl.com",
+  "note": "live microsoft.com",
   "args": [
     {
       "C": "US",
-      "ST": "California",
-      "L": "San Francisco",
-      "O": "BadSSL",
-      "CN": "*.badssl.com"
+      "O": "Microsoft Corporation",
+      "CN": "Microsoft TLS G2 RSA CA OCSP 10"
     }
   ],
-  "expected": "BadSSL (*.badssl.com)"
+  "expected": "Microsoft Corporation (Microsoft TLS G2 RSA CA OCSP 10)"
 }

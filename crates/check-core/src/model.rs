@@ -53,6 +53,8 @@ impl State {
     /// `fail` > `warn` > `not-evaluated` > `ok`. This is a different thing from `worst_of()`
     /// (which ranks finding levels) and it does not mean `not-evaluated` is a fault: the site is
     /// not blamed, the report is just cached for less time. Lower wins.
+    ///
+    /// TTL bucket only — never a UI aggregate, a diagnostic verdict or a CLI exit code.
     pub const fn cache_precedence(self) -> u8 {
         match self {
             State::Fail => 0,
@@ -63,8 +65,9 @@ impl State {
     }
 }
 
-/// Mirrors `server.mjs` `worst(results)`: the state of the whole report, for the cache TTL only.
-/// Empty input is `Ok`, exactly like the Node fallback.
+/// Mirrors `server.mjs` `worst(results)`: the state of the whole report, **for the cache TTL
+/// bucket only** — never a UI aggregate, a diagnostic verdict or a CLI exit code. Empty input is
+/// `Ok`, exactly like the Node fallback.
 pub fn cache_bucket(states: impl IntoIterator<Item = State>) -> State {
     states
         .into_iter()

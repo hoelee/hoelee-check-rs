@@ -1,9 +1,9 @@
 {
   "module": "tls",
   "fn": "parseCertDate",
-  "note": "live sifumail.com",
+  "note": "live self-signed.badssl.com",
   "args": [
-    "Dec 22 00:13:15 2027 GMT"
+    "Dec 28 21:00:24 2028 GMT"
   ],
-  "expected": 1829434395000
+  "expected": 1861650024000
 }

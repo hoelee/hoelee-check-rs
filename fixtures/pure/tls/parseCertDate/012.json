@@ -1,9 +1,9 @@
 {
   "module": "tls",
   "fn": "parseCertDate",
-  "note": "garbage",
+  "note": "ISO date",
   "args": [
-    "not a date"
+    "2026-01-08T00:00:00.000Z"
   ],
-  "expected": null
+  "expected": 1767830400000
 }

@@ -1,13 +1,13 @@
 {
   "module": "hardening",
   "fn": "describeIssuer",
-  "note": "live http.badssl.com",
+  "note": "live google.com",
   "args": [
     {
       "C": "US",
-      "O": "Let's Encrypt",
-      "CN": "YR2"
+      "O": "Google Trust Services",
+      "CN": "WR2"
     }
   ],
-  "expected": "Let's Encrypt (YR2)"
+  "expected": "Google Trust Services (WR2)"
 }

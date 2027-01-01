@@ -1,13 +1,13 @@
 {
   "module": "hardening",
   "fn": "describeIssuer",
-  "note": "live microsoft.com",
+  "note": "live http.badssl.com",
   "args": [
     {
       "C": "US",
-      "O": "Microsoft Corporation",
-      "CN": "Microsoft TLS G2 RSA CA OCSP 10"
+      "O": "Let's Encrypt",
+      "CN": "YR2"
     }
   ],
-  "expected": "Microsoft Corporation (Microsoft TLS G2 RSA CA OCSP 10)"
+  "expected": "Let's Encrypt (YR2)"
 }

@@ -1,13 +1,15 @@
 {
   "module": "hardening",
   "fn": "describeIssuer",
-  "note": "live google.com",
+  "note": "live expired.badssl.com",
   "args": [
     {
-      "C": "US",
-      "O": "Google Trust Services",
-      "CN": "WR2"
+      "C": "GB",
+      "ST": "Greater Manchester",
+      "L": "Salford",
+      "O": "COMODO CA Limited",
+      "CN": "COMODO RSA Domain Validation Secure Server CA"
     }
   ],
-  "expected": "Google Trust Services (WR2)"
+  "expected": "COMODO CA Limited (COMODO RSA Domain Validation Secure Server CA)"
 }

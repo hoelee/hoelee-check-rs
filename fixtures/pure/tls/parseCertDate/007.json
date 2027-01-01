@@ -1,9 +1,9 @@
 {
   "module": "tls",
   "fn": "parseCertDate",
-  "note": "live self-signed.badssl.com",
+  "note": "live microsoft.com",
   "args": [
-    "Dec 28 21:00:24 2028 GMT"
+    "Mar 17 09:37:14 2027 GMT"
   ],
-  "expected": 1861650024000
+  "expected": 1805276234000
 }

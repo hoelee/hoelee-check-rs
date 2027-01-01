@@ -1,12 +1,11 @@
 {
   "module": "hardening",
   "fn": "describeIssuer",
-  "note": "O + CN",
+  "note": "live sifumail.com",
   "args": [
     {
-      "O": "Let's Encrypt",
-      "CN": "R3"
+      "CN": "TRAEFIK DEFAULT CERT"
     }
   ],
-  "expected": "Let's Encrypt (R3)"
+  "expected": "TRAEFIK DEFAULT CERT"
 }

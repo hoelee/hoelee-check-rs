@@ -1,9 +1,9 @@
 {
   "module": "tls",
   "fn": "parseCertDate",
-  "note": "single-digit day",
+  "note": "OpenSSL date with double space",
   "args": [
-    "Jan  8 00:00:00 2026 GMT"
+    "Mar  1 12:00:00 2027 GMT"
   ],
-  "expected": 1767830400000
+  "expected": 1803902400000
 }

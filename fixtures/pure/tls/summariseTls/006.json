@@ -1,112 +1,101 @@
 {
   "module": "tls",
   "fn": "summariseTls",
-  "note": "live inspect microsoft.com",
+  "note": "live inspect http.badssl.com",
   "args": [
     {
-      "host": "microsoft.com",
+      "host": "http.badssl.com",
       "port": 443,
-      "address": "150.171.110.102",
+      "address": "104.154.89.105",
       "alpn": "http/1.1",
       "cipher": {
-        "name": "TLS_AES_256_GCM_SHA384",
-        "standardName": "TLS_AES_256_GCM_SHA384",
-        "version": "TLSv1.3"
+        "name": "ECDHE-RSA-AES128-GCM-SHA256",
+        "standardName": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+        "version": "TLSv1.2"
       },
       "cert": {
         "subject": {
-          "C": "US",
-          "ST": "WA",
-          "L": "Redmond",
-          "O": "Microsoft Corporation",
-          "CN": "microsoft.com"
+          "CN": "*.badssl.com"
         },
         "issuer": {
           "C": "US",
-          "O": "Microsoft Corporation",
-          "CN": "Microsoft TLS G2 RSA CA OCSP 10"
+          "O": "Let's Encrypt",
+          "CN": "YR2"
         },
-        "validFrom": "Dec  7 10:37:14 2026 GMT",
-        "validTo": "Mar 17 09:37:14 2027 GMT",
-        "subjectAltName": "DNS:microsoft.com, DNS:s.microsoft.com, DNS:ga.microsoft.com, DNS:aep.microsoft.com, DNS:aer.microsoft.com, DNS:grv.microsoft.com, DNS:hup.microsoft.com, DNS:mac.microsoft.com, DNS:mkb.microsoft.com, DNS:pme.microsoft.com, DNS:pmi.microsoft.com, DNS:rss.microsoft.com, DNS:sar.microsoft.com, DNS:tco.microsoft.com, DNS:fuse.microsoft.com, DNS:ieak.microsoft.com, DNS:mac2.microsoft.com, DNS:mcsp.microsoft.com, DNS:open.microsoft.com, DNS:shop.microsoft.com, DNS:spur.microsoft.com, DNS:itpro.microsoft.com, DNS:mango.microsoft.com, DNS:music.microsoft.com, DNS:pymes.microsoft.com, DNS:store.microsoft.com, DNS:aether.microsoft.com, DNS:alerts.microsoft.com, DNS:design.microsoft.com, DNS:garage.microsoft.com, DNS:gigjam.microsoft.com, DNS:msctec.microsoft.com, DNS:online.microsoft.com, DNS:stream.microsoft.com, DNS:afflink.microsoft.com, DNS:connect.microsoft.com, DNS:develop.microsoft.com, DNS:domains.microsoft.com, DNS:example.microsoft.com, DNS:madeira.microsoft.com, DNS:msdnisv.microsoft.com, DNS:mspress.microsoft.com, DNS:www.aep.microsoft.com, DNS:www.aer.microsoft.com, DNS:wwwbeta.microsoft.com, DNS:business.microsoft.com, DNS:empresas.microsoft.com, DNS:learning.microsoft.com, DNS:msdnwiki.microsoft.com, DNS:openness.microsoft.com, DNS:pinpoint.microsoft.com, DNS:snackbox.microsoft.com, DNS:sponsors.microsoft.com, DNS:stationq.microsoft.com, DNS:aistories.microsoft.com, DNS:community.microsoft.com, DNS:crawlmsdn.microsoft.com, DNS:iotschool.microsoft.com, DNS:messenger.microsoft.com, DNS:backoffice.microsoft.com, DNS:enterprise.microsoft.com, DNS:iotcentral.microsoft.com, DNS:pinunblock.microsoft.com, DNS:reroute443.microsoft.com, DNS:communities.microsoft.com, DNS:explore-smb.microsoft.com, DNS:expressions.microsoft.com, DNS:ondernemers.microsoft.com, DNS:techacademy.microsoft.com, DNS:terraserver.microsoft.com, DNS:communities2.microsoft.com, DNS:connectevent.microsoft.com, DNS:dataplatform.microsoft.com, DNS:entrepreneur.microsoft.com, DNS:hxd.research.microsoft.com, DNS:mspartnerira.microsoft.com, DNS:mydatahealth.microsoft.com, DNS:oemcommunity.microsoft.com, DNS:real-stories.microsoft.com, DNS:futuredecoded.microsoft.com, DNS:upgradecenter.microsoft.com, DNS:learnanalytics.microsoft.com, DNS:onlinelearning.microsoft.com, DNS:businesscentral.microsoft.com, DNS:cloud-immersion.microsoft.com, DNS:studentpartners.microsoft.com, DNS:analyticspartner.microsoft.com, DNS:businessplatform.microsoft.com, DNS:explore-security.microsoft.com, DNS:kleinunternehmen.microsoft.com, DNS:partnercommunity.microsoft.com, DNS:explore-marketing.microsoft.com, DNS:innovationcontest.microsoft.com, DNS:partnerincentives.microsoft.com, DNS:phoenixcataloguat.microsoft.com, DNS:szkolyprzyszlosci.microsoft.com, DNS:www.powerautomate.microsoft.com, DNS:successionplanning.microsoft.com, DNS:lumiaconversationsuk.microsoft.com, DNS:successionplanninguat.microsoft.com, DNS:businessmobilitycenter.microsoft.com, DNS:skypeandteams.fasttrack.microsoft.com, DNS:www.microsoftdlapartnerow.microsoft.com, DNS:commercialappcertification.microsoft.com, DNS:www.skypeandteams.fasttrack.microsoft.com, DNS:ceoconnections.event.microsoft.com, DNS:cashback.microsoft.com, DNS:www.cashback.microsoft.com, DNS:visio.microsoft.com, DNS:insidemsr.microsoft.com, DNS:developervelocityassessment.com, DNS:www.developervelocityassessment.com, DNS:gears5.com, DNS:www.gears5.com, DNS:www.gearstactics.com, DNS:gearstactics.com, DNS:m12.microsoft.com, DNS:seeingai.com, DNS:yourchoice.microsoft.com, DNS:mvtd.events.microsoft.com, DNS:imagine.microsoft.com, DNS:microsoft.com.au, DNS:www.microsoft.com.au, DNS:dynamics.microsoft.com, DNS:powerplatform.microsoft.com, DNS:powerapps.microsoft.com, DNS:powerautomate.microsoft.com, DNS:powervirtualagents.microsoft.com, DNS:powerpages.microsoft.com, DNS:test.ideas.fabric.microsoft.com, DNS:sds.microsoft.com, DNS:ppe.sds.microsoft.com, DNS:www.microsoft365copilot.com, DNS:techinnovatorsspotlight.com, DNS:www.techinnovatorsspotlight.com, DNS:copilot.ai, DNS:getlicensingready.com, DNS:www.getlicensingready.com, DNS:jpn.delve.office.com, DNS:aus.delve.office.com, DNS:ind.delve.office.com, DNS:kor.delve.office.com, DNS:cobra.me.microsoft.com, DNS:www.businesscentral.com, DNS:businesscentral.com, DNS:msaidatastudio.officeppe.net, DNS:ideas.fabric.microsoft.com, DNS:www.cpt.link, DNS:cpt.link, DNS:yarp.dot.net, DNS:microsoftstream.com, DNS:www.microsoftstream.com, DNS:web.microsoftstream.com, DNS:discover.copilot.ai, DNS:discover.copilot.com, DNS:researchforum.microsoft.com, DNS:cdn.techcommunity.microsoft.com",
-        "serialNumber": "49018A1E6F84EF911BE4FA729E0000018A1E6F",
-        "fingerprint256": "D9:F6:F3:86:AC:F7:C9:35:93:B5:1B:98:F2:B7:05:31:66:D7:BF:48:E9:11:64:50:2B:17:97:02:36:D5:39:51",
+        "validFrom": "Dec  1 20:02:53 2026 GMT",
+        "validTo": "Mar  1 20:02:52 2027 GMT",
+        "subjectAltName": "DNS:*.badssl.com, DNS:badssl.com",
+        "serialNumber": "05EB5F277C58B60954389C081E5E57AA34FA",
+        "fingerprint256": "8D:EA:B5:2F:11:B0:C1:4F:BB:23:E1:69:1A:DB:30:D6:ED:63:C0:FE:C5:07:1C:90:3B:92:C9:9F:E4:AD:71:38",
         "signatureAlgorithm": null,
         "authorized": true,
         "authorizationError": null,
-        "protocol": "TLSv1.3",
+        "protocol": "TLSv1.2",
         "chain": [
           {
             "subject": {
-              "C": "US",
-              "ST": "WA",
-              "L": "Redmond",
-              "O": "Microsoft Corporation",
-              "CN": "microsoft.com"
+              "CN": "*.badssl.com"
             },
             "issuer": {
               "C": "US",
-              "O": "Microsoft Corporation",
-              "CN": "Microsoft TLS G2 RSA CA OCSP 10"
+              "O": "Let's Encrypt",
+              "CN": "YR2"
             },
-            "validFrom": "Dec  7 10:37:14 2026 GMT",
-            "validTo": "Mar 17 09:37:14 2027 GMT",
+            "validFrom": "Dec  1 20:02:53 2026 GMT",
+            "validTo": "Mar  1 20:02:52 2027 GMT",
             "signatureAlgorithm": null,
-            "fingerprint256": "D9:F6:F3:86:AC:F7:C9:35:93:B5:1B:98:F2:B7:05:31:66:D7:BF:48:E9:11:64:50:2B:17:97:02:36:D5:39:51",
+            "fingerprint256": "8D:EA:B5:2F:11:B0:C1:4F:BB:23:E1:69:1A:DB:30:D6:ED:63:C0:FE:C5:07:1C:90:3B:92:C9:9F:E4:AD:71:38",
             "selfSigned": false
           },
           {
             "subject": {
               "C": "US",
-              "O": "Microsoft Corporation",
-              "CN": "Microsoft TLS G2 RSA CA OCSP 10"
+              "O": "Let's Encrypt",
+              "CN": "YR2"
             },
             "issuer": {
               "C": "US",
-              "O": "Microsoft Corporation",
-              "CN": "Microsoft TLS RSA Root G2"
+              "O": "ISRG",
+              "CN": "Root YR"
             },
-            "validFrom": "Aug  1 20:03:03 2025 GMT",
-            "validTo": "Jun  3 20:03:03 2029 GMT",
+            "validFrom": "Sep  3 00:00:00 2025 GMT",
+            "validTo": "Sep  2 23:59:59 2028 GMT",
             "signatureAlgorithm": null,
-            "fingerprint256": "6E:BF:F9:27:29:7A:5B:3A:AF:5E:AE:67:22:52:C3:6A:51:58:47:3F:A5:BB:F0:E2:95:08:D5:52:83:58:F8:3B",
+            "fingerprint256": "23:8B:85:A0:09:9C:65:B9:70:47:7D:57:24:F1:A1:D4:75:CE:50:58:CF:FE:4E:FA:87:33:89:9B:DB:86:3C:47",
             "selfSigned": false
           },
           {
             "subject": {
               "C": "US",
-              "O": "Microsoft Corporation",
-              "CN": "Microsoft TLS RSA Root G2"
+              "O": "ISRG",
+              "CN": "Root YR"
             },
             "issuer": {
               "C": "US",
-              "O": "DigiCert Inc",
-              "OU": "www.digicert.com",
-              "CN": "DigiCert Global Root G2"
+              "O": "Internet Security Research Group",
+              "CN": "ISRG Root X1"
             },
-            "validFrom": "May 21 00:00:00 2025 GMT",
-            "validTo": "Jun 19 23:59:59 2029 GMT",
+            "validFrom": "May 13 00:00:00 2026 GMT",
+            "validTo": "Sep  2 23:59:59 2032 GMT",
             "signatureAlgorithm": null,
-            "fingerprint256": "DD:CD:1E:8A:20:63:8D:4A:AF:F7:20:1B:B1:D5:64:52:AC:D2:C7:59:F1:68:6B:DC:38:F7:3D:D1:57:32:BD:C2",
+            "fingerprint256": "07:26:39:D0:B1:40:D5:BF:FA:E1:6A:D9:C3:F6:CC:60:86:04:06:21:F5:1E:E6:1A:6D:46:A8:91:5C:07:CF:76",
             "selfSigned": false
           },
           {
             "subject": {
               "C": "US",
-              "O": "DigiCert Inc",
-              "OU": "www.digicert.com",
-              "CN": "DigiCert Global Root G2"
+              "O": "Internet Security Research Group",
+              "CN": "ISRG Root X1"
             },
             "issuer": {
               "C": "US",
-              "O": "DigiCert Inc",
-              "OU": "www.digicert.com",
-              "CN": "DigiCert Global Root G2"
+              "O": "Internet Security Research Group",
+              "CN": "ISRG Root X1"
             },
-            "validFrom": "Aug  1 12:00:00 2013 GMT",
-            "validTo": "Jan 15 12:00:00 2038 GMT",
+            "validFrom": "Jun  4 11:04:38 2015 GMT",
+            "validTo": "Jun  4 11:04:38 2035 GMT",
             "signatureAlgorithm": null,
-            "fingerprint256": "CB:3C:CB:B7:60:31:E5:E0:13:8F:8D:D3:9A:23:F9:DE:47:FF:C3:5E:43:C1:14:4C:EA:27:D4:6A:5A:B1:CB:5F",
+            "fingerprint256": "96:BC:EC:06:26:49:76:F3:74:60:77:9A:CF:28:C5:A7:CF:E8:A3:C0:AA:E1:1A:8F:FC:EE:05:C0:BD:DF:08:C6",
             "selfSigned": true
           }
         ]
@@ -114,97 +103,90 @@
       "chain": [
         {
           "subject": {
-            "C": "US",
-            "ST": "WA",
-            "L": "Redmond",
-            "O": "Microsoft Corporation",
-            "CN": "microsoft.com"
+            "CN": "*.badssl.com"
           },
           "issuer": {
             "C": "US",
-            "O": "Microsoft Corporation",
-            "CN": "Microsoft TLS G2 RSA CA OCSP 10"
+            "O": "Let's Encrypt",
+            "CN": "YR2"
           },
-          "validFrom": "Dec  7 10:37:14 2026 GMT",
-          "validTo": "Mar 17 09:37:14 2027 GMT",
+          "validFrom": "Dec  1 20:02:53 2026 GMT",
+          "validTo": "Mar  1 20:02:52 2027 GMT",
           "signatureAlgorithm": null,
-          "fingerprint256": "D9:F6:F3:86:AC:F7:C9:35:93:B5:1B:98:F2:B7:05:31:66:D7:BF:48:E9:11:64:50:2B:17:97:02:36:D5:39:51",
+          "fingerprint256": "8D:EA:B5:2F:11:B0:C1:4F:BB:23:E1:69:1A:DB:30:D6:ED:63:C0:FE:C5:07:1C:90:3B:92:C9:9F:E4:AD:71:38",
           "selfSigned": false
         },
         {
           "subject": {
             "C": "US",
-            "O": "Microsoft Corporation",
-            "CN": "Microsoft TLS G2 RSA CA OCSP 10"
+            "O": "Let's Encrypt",
+            "CN": "YR2"
           },
           "issuer": {
             "C": "US",
-            "O": "Microsoft Corporation",
-            "CN": "Microsoft TLS RSA Root G2"
+            "O": "ISRG",
+            "CN": "Root YR"
           },
-          "validFrom": "Aug  1 20:03:03 2025 GMT",
-          "validTo": "Jun  3 20:03:03 2029 GMT",
+          "validFrom": "Sep  3 00:00:00 2025 GMT",
+          "validTo": "Sep  2 23:59:59 2028 GMT",
           "signatureAlgorithm": null,
-          "fingerprint256": "6E:BF:F9:27:29:7A:5B:3A:AF:5E:AE:67:22:52:C3:6A:51:58:47:3F:A5:BB:F0:E2:95:08:D5:52:83:58:F8:3B",
+          "fingerprint256": "23:8B:85:A0:09:9C:65:B9:70:47:7D:57:24:F1:A1:D4:75:CE:50:58:CF:FE:4E:FA:87:33:89:9B:DB:86:3C:47",
           "selfSigned": false
         },
         {
           "subject": {
             "C": "US",
-            "O": "Microsoft Corporation",
-            "CN": "Microsoft TLS RSA Root G2"
+            "O": "ISRG",
+            "CN": "Root YR"
           },
           "issuer": {
             "C": "US",
-            "O": "DigiCert Inc",
-            "OU": "www.digicert.com",
-            "CN": "DigiCert Global Root G2"
+            "O": "Internet Security Research Group",
+            "CN": "ISRG Root X1"
           },
-          "validFrom": "May 21 00:00:00 2025 GMT",
-          "validTo": "Jun 19 23:59:59 2029 GMT",
+          "validFrom": "May 13 00:00:00 2026 GMT",
+          "validTo": "Sep  2 23:59:59 2032 GMT",
           "signatureAlgorithm": null,
-          "fingerprint256": "DD:CD:1E:8A:20:63:8D:4A:AF:F7:20:1B:B1:D5:64:52:AC:D2:C7:59:F1:68:6B:DC:38:F7:3D:D1:57:32:BD:C2",
+          "fingerprint256": "07:26:39:D0:B1:40:D5:BF:FA:E1:6A:D9:C3:F6:CC:60:86:04:06:21:F5:1E:E6:1A:6D:46:A8:91:5C:07:CF:76",
           "selfSigned": false
         },
         {
           "subject": {
             "C": "US",
-            "O": "DigiCert Inc",
-            "OU": "www.digicert.com",
-            "CN": "DigiCert Global Root G2"
+            "O": "Internet Security Research Group",
+            "CN": "ISRG Root X1"
           },
           "issuer": {
             "C": "US",
-            "O": "DigiCert Inc",
-            "OU": "www.digicert.com",
-            "CN": "DigiCert Global Root G2"
+            "O": "Internet Security Research Group",
+            "CN": "ISRG Root X1"
           },
-          "validFrom": "Aug  1 12:00:00 2013 GMT",
-          "validTo": "Jan 15 12:00:00 2038 GMT",
+          "validFrom": "Jun  4 11:04:38 2015 GMT",
+          "validTo": "Jun  4 11:04:38 2035 GMT",
           "signatureAlgorithm": null,
-          "fingerprint256": "CB:3C:CB:B7:60:31:E5:E0:13:8F:8D:D3:9A:23:F9:DE:47:FF:C3:5E:43:C1:14:4C:EA:27:D4:6A:5A:B1:CB:5F",
+          "fingerprint256": "96:BC:EC:06:26:49:76:F3:74:60:77:9A:CF:28:C5:A7:CF:E8:A3:C0:AA:E1:1A:8F:FC:EE:05:C0:BD:DF:08:C6",
           "selfSigned": true
         }
       ]
     },
     {
-      "host": "microsoft.com",
+      "host": "http.badssl.com",
       "now": 1798804800000
     }
   ],
   "expected": {
     "state": "ok",
-    "summary": "The certificate for microsoft.com is valid, covers the name, and expires in 74 days.",
+    "summary": "The certificate for http.badssl.com is valid, covers the name, and expires in 59 days.",
     "findings": [
       {
         "level": "ok",
         "code": "tls_valid",
-        "message": "The certificate is valid and expires in 74 days."
+        "message": "The certificate is valid and expires in 59 days."
       },
       {
         "level": "ok",
         "code": "tls_name_match",
-        "message": "The certificate covers microsoft.com."
+        "message": "The certificate covers http.badssl.com."
       }
     ],
     "evidence": [
@@ -214,196 +196,41 @@
       },
       {
         "label": "issued to",
-        "value": "microsoft.com, Microsoft Corporation"
+        "value": "*.badssl.com"
       },
       {
         "label": "issued by",
-        "value": "Microsoft TLS G2 RSA CA OCSP 10, Microsoft Corporation"
+        "value": "YR2, Let's Encrypt"
       },
       {
         "label": "valid until",
-        "value": "2027-03-17T09:37:14.000Z"
+        "value": "2027-03-01T20:02:52.000Z"
       },
       {
         "label": "days left",
-        "value": "74"
+        "value": "59"
       },
       {
         "label": "names on certificate",
-        "value": "microsoft.com, s.microsoft.com, ga.microsoft.com, aep.microsoft.com, aer.microsoft.com, grv.microsoft.com, hup.microsoft.com, mac.microsoft.com, mkb.microsoft.com, pme.microsoft.com, pmi.microsoft.com, rss.microsoft.com, sar.microsoft.com, tco.microsoft.com, fuse.microsoft.com, ieak.microsoft.com, mac2.microsoft.com, mcsp.microsoft.com, open.microsoft.com, shop.microsoft.com, spur.microsoft.com, itpro.microsoft.com, mango.microsoft.com, music.microsoft.com, pymes.microsoft.com, store.microsoft.com, aether.microsoft.com, alerts.microsoft.com, design.microsoft.com, garage.microsoft.com, gigjam.microsoft.com, msctec.microsoft.com, online.microsoft.com, stream.microsoft.com, afflink.microsoft.com, connect.microsoft.com, develop.microsoft.com, domains.microsoft.com, example.microsoft.com, madeira.microsoft.com, msdnisv.microsoft.com, mspress.microsoft.com, www.aep.microsoft.com, www.aer.microsoft.com, wwwbeta.microsoft.com, business.microsoft.com, empresas.microsoft.com, learning.microsoft.com, msdnwiki.microsoft.com, openness.microsoft.com, pinpoint.microsoft.com, snackbox.microsoft.com, sponsors.microsoft.com, stationq.microsoft.com, aistories.microsoft.com, community.microsoft.com, crawlmsdn.microsoft.com, iotschool.microsoft.com, messenger.microsoft.com, backoffice.microsoft.com, enterprise.microsoft.com, iotcentral.microsoft.com, pinunblock.microsoft.com, reroute443.microsoft.com, communities.microsoft.com, explore-smb.microsoft.com, expressions.microsoft.com, ondernemers.microsoft.com, techacademy.microsoft.com, terraserver.microsoft.com, communities2.microsoft.com, connectevent.microsoft.com, dataplatform.microsoft.com, entrepreneur.microsoft.com, hxd.research.microsoft.com, mspartnerira.microsoft.com, mydatahealth.microsoft.com, oemcommunity.microsoft.com, real-stories.microsoft.com, futuredecoded.microsoft.com, upgradecenter.microsoft.com, learnanalytics.microsoft.com, onlinelearning.microsoft.com, businesscentral.microsoft.com, cloud-immersion.microsoft.com, studentpartners.microsoft.com, analyticspartner.microsoft.com, businessplatform.microsoft.com, explore-security.microsoft.com, kleinunternehmen.microsoft.com, partnercommunity.microsoft.com, explore-marketing.microsoft.com, innovationcontest.microsoft.com, partnerincentives.microsoft.com, phoenixcataloguat.microsoft.com, szkolyprzyszlosci.microsoft.com, www.powerautomate.microsoft.com, successionplanning.microsoft.com, lumiaconversationsuk.microsoft.com, successionplanninguat.microsoft.com, businessmobilitycenter.microsoft.com, skypeandteams.fasttrack.microsoft.com, www.microsoftdlapartnerow.microsoft.com, commercialappcertification.microsoft.com, www.skypeandteams.fasttrack.microsoft.com, ceoconnections.event.microsoft.com, cashback.microsoft.com, www.cashback.microsoft.com, visio.microsoft.com, insidemsr.microsoft.com, developervelocityassessment.com, www.developervelocityassessment.com, gears5.com, www.gears5.com, www.gearstactics.com, gearstactics.com, m12.microsoft.com, seeingai.com, yourchoice.microsoft.com, mvtd.events.microsoft.com, imagine.microsoft.com, microsoft.com.au, www.microsoft.com.au, dynamics.microsoft.com, powerplatform.microsoft.com, powerapps.microsoft.com, powerautomate.microsoft.com, powervirtualagents.microsoft.com, powerpages.microsoft.com, test.ideas.fabric.microsoft.com, sds.microsoft.com, ppe.sds.microsoft.com, www.microsoft365copilot.com, techinnovatorsspotlight.com, www.techinnovatorsspotlight.com, copilot.ai, getlicensingready.com, www.getlicensingready.com, jpn.delve.office.com, aus.delve.office.com, ind.delve.office.com, kor.delve.office.com, cobra.me.microsoft.com, www.businesscentral.com, businesscentral.com, msaidatastudio.officeppe.net, ideas.fabric.microsoft.com, www.cpt.link, cpt.link, yarp.dot.net, microsoftstream.com, www.microsoftstream.com, web.microsoftstream.com, discover.copilot.ai, discover.copilot.com, researchforum.microsoft.com, cdn.techcommunity.microsoft.com"
+        "value": "*.badssl.com, badssl.com"
       },
       {
         "label": "protocol",
-        "value": "TLSv1.3"
+        "value": "TLSv1.2"
       },
       {
         "label": "cipher",
-        "value": "TLS_AES_256_GCM_SHA384"
+        "value": "ECDHE-RSA-AES128-GCM-SHA256"
       },
       {
         "label": "address",
-        "value": "150.171.110.102"
+        "value": "104.154.89.105"
       }
     ],
-    "daysToExpiry": 74,
+    "daysToExpiry": 59,
     "san": [
-      "microsoft.com",
-      "s.microsoft.com",
-      "ga.microsoft.com",
-      "aep.microsoft.com",
-      "aer.microsoft.com",
-      "grv.microsoft.com",
-      "hup.microsoft.com",
-      "mac.microsoft.com",
-      "mkb.microsoft.com",
-      "pme.microsoft.com",
-      "pmi.microsoft.com",
-      "rss.microsoft.com",
-      "sar.microsoft.com",
-      "tco.microsoft.com",
-      "fuse.microsoft.com",
-      "ieak.microsoft.com",
-      "mac2.microsoft.com",
-      "mcsp.microsoft.com",
-      "open.microsoft.com",
-      "shop.microsoft.com",
-      "spur.microsoft.com",
-      "itpro.microsoft.com",
-      "mango.microsoft.com",
-      "music.microsoft.com",
-      "pymes.microsoft.com",
-      "store.microsoft.com",
-      "aether.microsoft.com",
-      "alerts.microsoft.com",
-      "design.microsoft.com",
-      "garage.microsoft.com",
-      "gigjam.microsoft.com",
-      "msctec.microsoft.com",
-      "online.microsoft.com",
-      "stream.microsoft.com",
-      "afflink.microsoft.com",
-      "connect.microsoft.com",
-      "develop.microsoft.com",
-      "domains.microsoft.com",
-      "example.microsoft.com",
-      "madeira.microsoft.com",
-      "msdnisv.microsoft.com",
-      "mspress.microsoft.com",
-      "www.aep.microsoft.com",
-      "www.aer.microsoft.com",
-      "wwwbeta.microsoft.com",
-      "business.microsoft.com",
-      "empresas.microsoft.com",
-      "learning.microsoft.com",
-      "msdnwiki.microsoft.com",
-      "openness.microsoft.com",
-      "pinpoint.microsoft.com",
-      "snackbox.microsoft.com",
-      "sponsors.microsoft.com",
-      "stationq.microsoft.com",
-      "aistories.microsoft.com",
-      "community.microsoft.com",
-      "crawlmsdn.microsoft.com",
-      "iotschool.microsoft.com",
-      "messenger.microsoft.com",
-      "backoffice.microsoft.com",
-      "enterprise.microsoft.com",
-      "iotcentral.microsoft.com",
-      "pinunblock.microsoft.com",
-      "reroute443.microsoft.com",
-      "communities.microsoft.com",
-      "explore-smb.microsoft.com",
-      "expressions.microsoft.com",
-      "ondernemers.microsoft.com",
-      "techacademy.microsoft.com",
-      "terraserver.microsoft.com",
-      "communities2.microsoft.com",
-      "connectevent.microsoft.com",
-      "dataplatform.microsoft.com",
-      "entrepreneur.microsoft.com",
-      "hxd.research.microsoft.com",
-      "mspartnerira.microsoft.com",
-      "mydatahealth.microsoft.com",
-      "oemcommunity.microsoft.com",
-      "real-stories.microsoft.com",
-      "futuredecoded.microsoft.com",
-      "upgradecenter.microsoft.com",
-      "learnanalytics.microsoft.com",
-      "onlinelearning.microsoft.com",
-      "businesscentral.microsoft.com",
-      "cloud-immersion.microsoft.com",
-      "studentpartners.microsoft.com",
-      "analyticspartner.microsoft.com",
-      "businessplatform.microsoft.com",
-      "explore-security.microsoft.com",
-      "kleinunternehmen.microsoft.com",
-      "partnercommunity.microsoft.com",
-      "explore-marketing.microsoft.com",
-      "innovationcontest.microsoft.com",
-      "partnerincentives.microsoft.com",
-      "phoenixcataloguat.microsoft.com",
-      "szkolyprzyszlosci.microsoft.com",
-      "www.powerautomate.microsoft.com",
-      "successionplanning.microsoft.com",
-      "lumiaconversationsuk.microsoft.com",
-      "successionplanninguat.microsoft.com",
-      "businessmobilitycenter.microsoft.com",
-      "skypeandteams.fasttrack.microsoft.com",
-      "www.microsoftdlapartnerow.microsoft.com",
-      "commercialappcertification.microsoft.com",
-      "www.skypeandteams.fasttrack.microsoft.com",
-      "ceoconnections.event.microsoft.com",
-      "cashback.microsoft.com",
-      "www.cashback.microsoft.com",
-      "visio.microsoft.com",
-      "insidemsr.microsoft.com",
-      "developervelocityassessment.com",
-      "www.developervelocityassessment.com",
-      "gears5.com",
-      "www.gears5.com",
-      "www.gearstactics.com",
-      "gearstactics.com",
-      "m12.microsoft.com",
-      "seeingai.com",
-      "yourchoice.microsoft.com",
-      "mvtd.events.microsoft.com",
-      "imagine.microsoft.com",
-      "microsoft.com.au",
-      "www.microsoft.com.au",
-      "dynamics.microsoft.com",
-      "powerplatform.microsoft.com",
-      "powerapps.microsoft.com",
-      "powerautomate.microsoft.com",
-      "powervirtualagents.microsoft.com",
-      "powerpages.microsoft.com",
-      "test.ideas.fabric.microsoft.com",
-      "sds.microsoft.com",
-      "ppe.sds.microsoft.com",
-      "www.microsoft365copilot.com",
-      "techinnovatorsspotlight.com",
-      "www.techinnovatorsspotlight.com",
-      "copilot.ai",
-      "getlicensingready.com",
-      "www.getlicensingready.com",
-      "jpn.delve.office.com",
-      "aus.delve.office.com",
-      "ind.delve.office.com",
-      "kor.delve.office.com",
-      "cobra.me.microsoft.com",
-      "www.businesscentral.com",
-      "businesscentral.com",
-      "msaidatastudio.officeppe.net",
-      "ideas.fabric.microsoft.com",
-      "www.cpt.link",
-      "cpt.link",
-      "yarp.dot.net",
-      "microsoftstream.com",
-      "www.microsoftstream.com",
-      "web.microsoftstream.com",
-      "discover.copilot.ai",
-      "discover.copilot.com",
-      "researchforum.microsoft.com",
-      "cdn.techcommunity.microsoft.com"
+      "*.badssl.com",
+      "badssl.com"
     ],
     "chainLength": 4
   }

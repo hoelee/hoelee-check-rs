@@ -55,9 +55,13 @@ fn live_fixtures_cover_every_check_and_every_state() {
 
     for (path, value) in &files {
         let domain = value["domain"].as_str().expect("domain");
-        assert!(
-            value["now"].is_i64() || value["now"].is_u64(),
-            "{domain}: now must be an epoch ms"
+        assert_eq!(
+            value["now"], 1_798_804_800_000i64,
+            "{domain}: the frozen clock is 2027-01-01T12:00:00Z"
+        );
+        assert_eq!(
+            value["nowIso"], "2027-01-01T12:00:00.000Z",
+            "{domain}: nowIso must be the same instant as now"
         );
         assert!(value["capturedAt"].is_string(), "{domain}: capturedAt");
         assert!(value["lookup"].is_object(), "{domain}: lookup map");

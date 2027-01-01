@@ -1,9 +1,9 @@
 {
   "module": "tls",
   "fn": "parseCertDate",
-  "note": "live google.com",
+  "note": "live expired.badssl.com",
   "args": [
-    "Feb 22 08:34:08 2027 GMT"
+    "Apr 12 23:59:59 2015 GMT"
   ],
-  "expected": 1803285248000
+  "expected": 1428883199000
 }

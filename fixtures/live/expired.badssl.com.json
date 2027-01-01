@@ -1,6 +1,6 @@
 {
   "domain": "expired.badssl.com",
-  "capturedAt": "2027-01-01T04:39:02.889Z",
+  "capturedAt": "2027-01-01T04:46:04.734Z",
   "now": 1798804800000,
   "nowIso": "2027-01-01T12:00:00.000Z",
   "lookup": {
@@ -23,14 +23,14 @@
   },
   "dns": [
     {
-      "op": "resolveTxt",
+      "op": "resolveMx",
       "name": "expired.badssl.com",
       "error": {
         "code": "ENODATA"
       }
     },
     {
-      "op": "resolveMx",
+      "op": "resolveTxt",
       "name": "expired.badssl.com",
       "error": {
         "code": "ENODATA"
@@ -52,27 +52,6 @@
     },
     {
       "op": "resolveTxt",
-      "name": "mail._domainkey.expired.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "mandrill._domainkey.expired.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "smtp._domainkey.expired.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
       "name": "google._domainkey.expired.badssl.com",
       "error": {
         "code": "ENODATA"
@@ -80,7 +59,14 @@
     },
     {
       "op": "resolveTxt",
-      "name": "amazonses._domainkey.expired.badssl.com",
+      "name": "selector1._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "selector2._domainkey.expired.badssl.com",
       "error": {
         "code": "ENODATA"
       }
@@ -101,6 +87,13 @@
     },
     {
       "op": "resolveTxt",
+      "name": "k1._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
       "name": "k2._domainkey.expired.badssl.com",
       "error": {
         "code": "ENODATA"
@@ -108,14 +101,14 @@
     },
     {
       "op": "resolveTxt",
-      "name": "selector2._domainkey.expired.badssl.com",
+      "name": "mandrill._domainkey.expired.badssl.com",
       "error": {
         "code": "ENODATA"
       }
     },
     {
       "op": "resolveTxt",
-      "name": "k1._domainkey.expired.badssl.com",
+      "name": "mail._domainkey.expired.badssl.com",
       "error": {
         "code": "ENODATA"
       }
@@ -129,14 +122,14 @@
     },
     {
       "op": "resolveTxt",
-      "name": "selector1._domainkey.expired.badssl.com",
+      "name": "amazonses._domainkey.expired.badssl.com",
       "error": {
         "code": "ENODATA"
       }
     },
     {
       "op": "resolveTxt",
-      "name": "_dmarc.expired.badssl.com",
+      "name": "smtp._domainkey.expired.badssl.com",
       "error": {
         "code": "ENODATA"
       }
@@ -150,6 +143,13 @@
     },
     {
       "op": "resolveTxt",
+      "name": "default._bimi.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
       "name": "_smtp._tls.expired.badssl.com",
       "error": {
         "code": "ENODATA"
@@ -157,7 +157,7 @@
     },
     {
       "op": "resolveTxt",
-      "name": "default._bimi.expired.badssl.com",
+      "name": "_dmarc.expired.badssl.com",
       "error": {
         "code": "ENODATA"
       }
@@ -180,6 +180,20 @@
   "http": [
     {
       "method": "HEAD",
+      "url": "https://expired.badssl.com",
+      "options": {
+        "method": "HEAD",
+        "maxBytes": 32768,
+        "timeoutMs": 3000
+      },
+      "error": {
+        "name": "NetGuardError",
+        "code": "timeout",
+        "message": "The site did not answer in time."
+      }
+    },
+    {
+      "method": "HEAD",
       "url": "https://expired.badssl.com/",
       "options": {
         "method": "HEAD",
@@ -187,8 +201,8 @@
       },
       "error": {
         "name": "NetGuardError",
-        "code": "timeout",
-        "message": "The site did not answer in time."
+        "code": "request_failed",
+        "message": "read ECONNRESET"
       }
     },
     {
@@ -205,7 +219,7 @@
             "nginx/1.10.3 (Ubuntu)"
           ],
           "date": [
-            "Fri, 01 Jan 2027 04:39:22 GMT"
+            "Fri, 01 Jan 2027 04:46:13 GMT"
           ],
           "content-type": [
             "text/html"
@@ -238,118 +252,10 @@
         "method": "HEAD",
         "timeoutMs": 5000
       },
-      "ok": {
-        "status": 200,
-        "headers": {
-          "server": [
-            "nginx/1.10.3 (Ubuntu)"
-          ],
-          "date": [
-            "Fri, 01 Jan 2027 04:39:25 GMT"
-          ],
-          "content-type": [
-            "text/html"
-          ],
-          "content-length": [
-            "11673"
-          ],
-          "last-modified": [
-            "Tue, 29 Dec 2026 21:00:40 GMT"
-          ],
-          "connection": [
-            "close"
-          ],
-          "etag": [
-            "\"6b341f78-2d99\""
-          ],
-          "cache-control": [
-            "no-store"
-          ],
-          "accept-ranges": [
-            "bytes"
-          ]
-        },
-        "body": "",
-        "bodyBytes": 0,
-        "decodedBytes": 0,
-        "contentEncoding": null,
-        "url": "https://badssl.com/",
-        "address": "104.154.89.105",
-        "family": 4,
-        "truncated": false,
-        "tls": {
-          "alpn": null,
-          "cipher": null,
-          "cert": null,
-          "chain": [
-            {
-              "subject": {
-                "CN": "*.badssl.com"
-              },
-              "issuer": {
-                "C": "US",
-                "O": "Let's Encrypt",
-                "CN": "YR2"
-              },
-              "validFrom": "Dec  1 20:02:53 2026 GMT",
-              "validTo": "Mar  1 20:02:52 2027 GMT",
-              "signatureAlgorithm": null,
-              "fingerprint256": "8D:EA:B5:2F:11:B0:C1:4F:BB:23:E1:69:1A:DB:30:D6:ED:63:C0:FE:C5:07:1C:90:3B:92:C9:9F:E4:AD:71:38",
-              "selfSigned": false
-            },
-            {
-              "subject": {
-                "C": "US",
-                "O": "Let's Encrypt",
-                "CN": "YR2"
-              },
-              "issuer": {
-                "C": "US",
-                "O": "ISRG",
-                "CN": "Root YR"
-              },
-              "validFrom": "Sep  3 00:00:00 2025 GMT",
-              "validTo": "Sep  2 23:59:59 2028 GMT",
-              "signatureAlgorithm": null,
-              "fingerprint256": "23:8B:85:A0:09:9C:65:B9:70:47:7D:57:24:F1:A1:D4:75:CE:50:58:CF:FE:4E:FA:87:33:89:9B:DB:86:3C:47",
-              "selfSigned": false
-            },
-            {
-              "subject": {
-                "C": "US",
-                "O": "ISRG",
-                "CN": "Root YR"
-              },
-              "issuer": {
-                "C": "US",
-                "O": "Internet Security Research Group",
-                "CN": "ISRG Root X1"
-              },
-              "validFrom": "May 13 00:00:00 2026 GMT",
-              "validTo": "Sep  2 23:59:59 2032 GMT",
-              "signatureAlgorithm": null,
-              "fingerprint256": "07:26:39:D0:B1:40:D5:BF:FA:E1:6A:D9:C3:F6:CC:60:86:04:06:21:F5:1E:E6:1A:6D:46:A8:91:5C:07:CF:76",
-              "selfSigned": false
-            },
-            {
-              "subject": {
-                "C": "US",
-                "O": "Internet Security Research Group",
-                "CN": "ISRG Root X1"
-              },
-              "issuer": {
-                "C": "US",
-                "O": "Internet Security Research Group",
-                "CN": "ISRG Root X1"
-              },
-              "validFrom": "Jun  4 11:04:38 2015 GMT",
-              "validTo": "Jun  4 11:04:38 2035 GMT",
-              "signatureAlgorithm": null,
-              "fingerprint256": "96:BC:EC:06:26:49:76:F3:74:60:77:9A:CF:28:C5:A7:CF:E8:A3:C0:AA:E1:1A:8F:FC:EE:05:C0:BD:DF:08:C6",
-              "selfSigned": true
-            }
-          ]
-        }
+      "error": {
+        "name": "NetGuardError",
+        "code": "request_failed",
+        "message": "read ECONNRESET"
       }
     },
     {
@@ -363,26 +269,192 @@
       },
       "error": {
         "name": "NetGuardError",
-        "code": "request_failed",
-        "message": "read ECONNRESET"
+        "code": "timeout",
+        "message": "The site did not answer in time."
       }
     }
   ],
   "tls": [
     {
       "host": "expired.badssl.com",
-      "error": {
-        "name": "NetGuardError",
-        "code": "timeout",
-        "message": "The TLS handshake timed out."
+      "ok": {
+        "info": {
+          "host": "expired.badssl.com",
+          "port": 443,
+          "address": "104.154.89.105",
+          "alpn": "http/1.1",
+          "cipher": {
+            "name": "ECDHE-RSA-AES128-GCM-SHA256",
+            "standardName": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+            "version": "TLSv1.2"
+          },
+          "cert": {
+            "subject": {
+              "OU": [
+                "Domain Control Validated",
+                "PositiveSSL Wildcard"
+              ],
+              "CN": "*.badssl.com"
+            },
+            "issuer": {
+              "C": "GB",
+              "ST": "Greater Manchester",
+              "L": "Salford",
+              "O": "COMODO CA Limited",
+              "CN": "COMODO RSA Domain Validation Secure Server CA"
+            },
+            "validFrom": "Apr  9 00:00:00 2015 GMT",
+            "validTo": "Apr 12 23:59:59 2015 GMT",
+            "subjectAltName": "DNS:*.badssl.com, DNS:badssl.com",
+            "serialNumber": "4AE79549FA9ABE3F100F17A478E16909",
+            "fingerprint256": "BA:10:5C:E0:2B:AC:76:88:8E:CE:E4:7C:D4:EB:79:41:65:3E:9A:C9:93:B6:1B:2E:B3:DC:C8:20:14:D2:1B:4F",
+            "signatureAlgorithm": null,
+            "authorized": false,
+            "authorizationError": "CERT_HAS_EXPIRED",
+            "protocol": "TLSv1.2",
+            "chain": [
+              {
+                "subject": {
+                  "OU": [
+                    "Domain Control Validated",
+                    "PositiveSSL Wildcard"
+                  ],
+                  "CN": "*.badssl.com"
+                },
+                "issuer": {
+                  "C": "GB",
+                  "ST": "Greater Manchester",
+                  "L": "Salford",
+                  "O": "COMODO CA Limited",
+                  "CN": "COMODO RSA Domain Validation Secure Server CA"
+                },
+                "validFrom": "Apr  9 00:00:00 2015 GMT",
+                "validTo": "Apr 12 23:59:59 2015 GMT",
+                "signatureAlgorithm": null,
+                "fingerprint256": "BA:10:5C:E0:2B:AC:76:88:8E:CE:E4:7C:D4:EB:79:41:65:3E:9A:C9:93:B6:1B:2E:B3:DC:C8:20:14:D2:1B:4F",
+                "selfSigned": false
+              },
+              {
+                "subject": {
+                  "C": "GB",
+                  "ST": "Greater Manchester",
+                  "L": "Salford",
+                  "O": "COMODO CA Limited",
+                  "CN": "COMODO RSA Domain Validation Secure Server CA"
+                },
+                "issuer": {
+                  "C": "GB",
+                  "ST": "Greater Manchester",
+                  "L": "Salford",
+                  "O": "COMODO CA Limited",
+                  "CN": "COMODO RSA Certification Authority"
+                },
+                "validFrom": "Feb 12 00:00:00 2014 GMT",
+                "validTo": "Feb 11 23:59:59 2029 GMT",
+                "signatureAlgorithm": null,
+                "fingerprint256": "02:AB:57:E4:E6:7A:0C:B4:8D:D2:FF:34:83:0E:8A:C4:0F:44:76:FB:08:CA:6B:E3:F5:CD:84:6F:64:68:40:F0",
+                "selfSigned": false
+              },
+              {
+                "subject": {
+                  "C": "GB",
+                  "ST": "Greater Manchester",
+                  "L": "Salford",
+                  "O": "COMODO CA Limited",
+                  "CN": "COMODO RSA Certification Authority"
+                },
+                "issuer": {
+                  "C": "SE",
+                  "O": "AddTrust AB",
+                  "OU": "AddTrust External TTP Network",
+                  "CN": "AddTrust External CA Root"
+                },
+                "validFrom": "May 30 10:48:38 2000 GMT",
+                "validTo": "May 30 10:48:38 2020 GMT",
+                "signatureAlgorithm": null,
+                "fingerprint256": "4F:32:D5:DC:00:F7:15:25:0A:BC:C4:86:51:1E:37:F5:01:A8:99:DE:B3:BF:7E:A8:AD:BB:D3:AE:F1:C4:12:DA",
+                "selfSigned": false
+              }
+            ]
+          },
+          "chain": [
+            {
+              "subject": {
+                "OU": [
+                  "Domain Control Validated",
+                  "PositiveSSL Wildcard"
+                ],
+                "CN": "*.badssl.com"
+              },
+              "issuer": {
+                "C": "GB",
+                "ST": "Greater Manchester",
+                "L": "Salford",
+                "O": "COMODO CA Limited",
+                "CN": "COMODO RSA Domain Validation Secure Server CA"
+              },
+              "validFrom": "Apr  9 00:00:00 2015 GMT",
+              "validTo": "Apr 12 23:59:59 2015 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "BA:10:5C:E0:2B:AC:76:88:8E:CE:E4:7C:D4:EB:79:41:65:3E:9A:C9:93:B6:1B:2E:B3:DC:C8:20:14:D2:1B:4F",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "GB",
+                "ST": "Greater Manchester",
+                "L": "Salford",
+                "O": "COMODO CA Limited",
+                "CN": "COMODO RSA Domain Validation Secure Server CA"
+              },
+              "issuer": {
+                "C": "GB",
+                "ST": "Greater Manchester",
+                "L": "Salford",
+                "O": "COMODO CA Limited",
+                "CN": "COMODO RSA Certification Authority"
+              },
+              "validFrom": "Feb 12 00:00:00 2014 GMT",
+              "validTo": "Feb 11 23:59:59 2029 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "02:AB:57:E4:E6:7A:0C:B4:8D:D2:FF:34:83:0E:8A:C4:0F:44:76:FB:08:CA:6B:E3:F5:CD:84:6F:64:68:40:F0",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "GB",
+                "ST": "Greater Manchester",
+                "L": "Salford",
+                "O": "COMODO CA Limited",
+                "CN": "COMODO RSA Certification Authority"
+              },
+              "issuer": {
+                "C": "SE",
+                "O": "AddTrust AB",
+                "OU": "AddTrust External TTP Network",
+                "CN": "AddTrust External CA Root"
+              },
+              "validFrom": "May 30 10:48:38 2000 GMT",
+              "validTo": "May 30 10:48:38 2020 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "4F:32:D5:DC:00:F7:15:25:0A:BC:C4:86:51:1E:37:F5:01:A8:99:DE:B3:BF:7E:A8:AD:BB:D3:AE:F1:C4:12:DA",
+              "selfSigned": false
+            }
+          ]
+        },
+        "chainDerBase64": [
+          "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"
+        ]
       }
     }
   ],
   "httpPage": {
     "error": {
       "name": "NetGuardError",
-      "code": "request_failed",
-      "message": "read ECONNRESET"
+      "code": "tls_expired",
+      "message": "The certificate on that site has expired."
     }
   },
   "results": {
@@ -448,19 +520,77 @@
       ]
     },
     "tls": {
-      "state": "not-evaluated",
-      "summary": "The TLS handshake did not finish in time — the server may be down or filtering port 443. Nothing was judged about its certificate.",
+      "state": "fail",
+      "summary": "The certificate expired 4282 days ago — every browser shows a full-page warning before the site loads.",
       "evidence": [
         {
+          "label": "checked at",
+          "value": "https://expired.badssl.com"
+        },
+        {
+          "label": "chain",
+          "value": "3 certificates, site certificate first"
+        },
+        {
+          "label": "issued to",
+          "value": "*.badssl.com"
+        },
+        {
+          "label": "issued by",
+          "value": "COMODO RSA Domain Validation Secure Server CA, COMODO CA Limited"
+        },
+        {
+          "label": "valid until",
+          "value": "2015-04-12T23:59:59.000Z"
+        },
+        {
+          "label": "days left",
+          "value": "-4282"
+        },
+        {
+          "label": "names on certificate",
+          "value": "*.badssl.com, badssl.com"
+        },
+        {
+          "label": "protocol",
+          "value": "TLSv1.2"
+        },
+        {
+          "label": "cipher",
+          "value": "ECDHE-RSA-AES128-GCM-SHA256"
+        },
+        {
           "label": "address",
-          "value": "expired.badssl.com"
+          "value": "104.154.89.105"
+        },
+        {
+          "label": "redirects",
+          "value": "none"
         }
       ],
-      "findings": []
+      "findings": [
+        {
+          "level": "fail",
+          "code": "tls_expired",
+          "message": "The certificate expired 4282 days ago — every browser shows a full-page warning before the site loads.",
+          "fix": "Renew the certificate now. If the host offers free automatic renewal, switch it on."
+        },
+        {
+          "level": "ok",
+          "code": "tls_name_match",
+          "message": "The certificate covers expired.badssl.com."
+        },
+        {
+          "level": "fail",
+          "code": "tls_untrusted_chain",
+          "message": "The certificate has expired, so the chain does not verify.",
+          "fix": "Serve the complete chain from a public certificate authority and make sure the hostname is on the certificate."
+        }
+      ]
     },
     "http": {
       "state": "not-evaluated",
-      "summary": "The page could not be loaded: read ECONNRESET",
+      "summary": "The certificate could not be verified, so the page could not be loaded and nothing was judged about it.",
       "evidence": [
         {
           "label": "address",
@@ -471,28 +601,33 @@
     },
     "host-shape": {
       "state": "not-evaluated",
-      "summary": "expired.badssl.com did not answer in time, so nothing was judged about its two addresses.",
+      "summary": "expired.badssl.com could not be reached, so nothing was judged about its two addresses.",
       "evidence": [
         {
           "label": "https://expired.badssl.com/",
-          "value": "not judged -- it did not answer in time"
+          "value": "not judged -- the request failed"
         },
         {
           "label": "https://badssl.com/",
-          "value": "https://badssl.com/ (200)"
+          "value": "not judged -- the request failed"
         }
       ],
       "findings": [
         {
           "level": "info",
           "code": "host_form_unjudged",
-          "message": "expired.badssl.com could not be judged -- it did not answer in time."
+          "message": "expired.badssl.com could not be judged -- the request failed."
+        },
+        {
+          "level": "info",
+          "code": "host_form_unjudged",
+          "message": "badssl.com could not be judged -- the request failed."
         }
       ]
     },
     "hardening": {
       "state": "not-evaluated",
-      "summary": "The page could not be loaded, so nothing was judged about how it is served.",
+      "summary": "The site did not answer in time, so nothing was judged about how it serves pages.",
       "evidence": [
         {
           "label": "address",
@@ -500,7 +635,7 @@
         },
         {
           "label": "reason",
-          "value": "request_failed"
+          "value": "timeout"
         }
       ],
       "findings": []

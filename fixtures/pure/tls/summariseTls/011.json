@@ -1,13 +1,13 @@
 {
   "module": "tls",
   "fn": "summariseTls",
-  "note": "exactly two days left is 2",
+  "note": "one second left floors to 0 days",
   "args": [
     [
       {
         "host": "example.com",
         "cert": {
-          "validTo": "Jan  3 12:00:00 2027 GMT",
+          "validTo": "Jan  1 12:00:01 2027 GMT",
           "subjectAltName": "DNS:example.com",
           "issuer": {
             "O": "Example CA",
@@ -17,7 +17,7 @@
         },
         "chain": [
           {
-            "validTo": "Jan  3 12:00:00 2027 GMT",
+            "validTo": "Jan  1 12:00:01 2027 GMT",
             "subjectAltName": "DNS:example.com",
             "issuer": {
               "O": "Example CA",

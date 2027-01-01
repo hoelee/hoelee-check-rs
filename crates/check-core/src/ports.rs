@@ -163,7 +163,13 @@ pub struct HttpResponse {
 }
 
 impl HttpResponse {
-    /// First value of a header (lower-case name).
+    /// Insert a header. The name is lower-cased, so a `Set-Cookie` written with capitals cannot
+    /// hide from `header()` / `set_cookies()` (fixture keys are ASCII lower-case by contract).
+    pub fn set_header(&mut self, name: &str, values: Vec<String>) {
+        self.headers.insert(name.to_ascii_lowercase(), values);
+    }
+
+    /// First value of a header (lower-case name). An empty value list is `None`, not `Some("")`.
     pub fn header(&self, name: &str) -> Option<&str> {
         self.headers
             .get(name)
@@ -171,9 +177,13 @@ impl HttpResponse {
             .map(String::as_str)
     }
 
-    /// All values joined with `", "` — mirrors Node `headerValue(headers, name)`.
+    /// All values joined with `", "` — mirrors Node `headerValue(headers, name)`. An empty value
+    /// list is `None` (Node's `headerValue` never returns `""` for a header it found).
     pub fn header_joined(&self, name: &str) -> Option<String> {
-        self.headers.get(name).map(|values| values.join(", "))
+        self.headers
+            .get(name)
+            .filter(|values| !values.is_empty())
+            .map(|values| values.join(", "))
     }
 
     /// Raw `set-cookie` values — mirrors Node `cookieList(headers)` (array form only).
@@ -271,6 +281,16 @@ mod tests {
         response
             .headers
             .insert("x-two".into(), vec!["a".into(), "b".into()]);
+
+        response.set_header("X-Upper", vec!["v".into()]);
+        assert_eq!(response.header("x-upper"), Some("v"));
+        response.set_header("x-empty", Vec::new());
+        assert_eq!(response.header("x-empty"), None);
+        assert_eq!(
+            response.header_joined("x-empty"),
+            None,
+            "an empty value list is None, never Some(\"\")"
+        );
 
         assert_eq!(response.header("set-cookie"), Some("sid=REDACTED; Path=/"));
         assert_eq!(response.header_joined("x-two").as_deref(), Some("a, b"));
