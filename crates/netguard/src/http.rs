@@ -10,6 +10,7 @@ use std::pin::Pin;
 use std::task::{Context, Poll};
 use std::time::{Duration, Instant};
 
+pub use check_core::ports::{FetchResult, Hop, MAX_REDIRECTS};
 use check_core::ports::{HttpError, HttpResponse, PeerCertificate};
 use http_body_util::{BodyExt, Empty};
 use hyper::Request;
@@ -29,7 +30,6 @@ pub const DEFAULT_TIMEOUT_MS: u64 = 10_000;
 /// `DEFAULT_MAX_BYTES` in the oracle (2 MiB).
 pub const DEFAULT_MAX_BYTES: usize = 2 * 1024 * 1024;
 /// `MAX_REDIRECTS` in the oracle.
-pub const MAX_REDIRECTS: usize = 5;
 /// Response head limit for hyper (Neon ruling #8). The oracle's Node client has no such cap, so
 /// this is a documented deviation: a head bigger than this fails as `request_failed`.
 pub const MAX_HEADER_SIZE: usize = 16 * 1024;
@@ -61,38 +61,6 @@ impl Default for RequestOptions<'_> {
             max_bytes: DEFAULT_MAX_BYTES,
             lookup: None,
         }
-    }
-}
-
-/// One hop of a redirect chain (`fetchFollowing`).
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Hop {
-    pub url: String,
-    pub status: u16,
-    pub location: Option<String>,
-    /// How long this hop took, in milliseconds — the oracle's `res.timing.totalMs`, not time since
-    /// the first hop started.
-    pub total_ms: u64,
-}
-
-/// What [`fetch_following`] returns: the final response and every hop walked.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct FetchResult {
-    pub response: HttpResponse,
-    pub hops: Vec<Hop>,
-}
-
-impl FetchResult {
-    pub fn body(&self) -> &str {
-        &self.response.body
-    }
-
-    pub fn headers(&self) -> &BTreeMap<String, Vec<String>> {
-        &self.response.headers
-    }
-
-    pub fn truncated(&self) -> bool {
-        self.response.truncated
     }
 }
 

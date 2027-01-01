@@ -5,6 +5,7 @@ use std::sync::{Arc, OnceLock};
 use std::time::Duration;
 
 use check_core::ports::{ChainCertificate, HttpError, PeerCertificate};
+pub use check_core::ports::{CipherInfo, TlsInfo};
 use rustls::client::WebPkiServerVerifier;
 use rustls::client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier};
 use rustls::crypto::CryptoProvider;
@@ -23,29 +24,6 @@ use crate::resolve::{DNS_TIMEOUT_MS, Lookup, SystemLookup, resolve_public_with};
 
 /// The oracle's inspect budget: `inspectTls(rawHost, { timeoutMs = 6000 })`.
 pub const DEFAULT_TLS_TIMEOUT_MS: u64 = 6000;
-
-/// `socket.getCipher()` — OpenSSL's name, IANA's name, and the protocol version.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct CipherInfo {
-    pub name: String,
-    pub standard_name: String,
-    pub version: String,
-}
-
-/// Node `inspectTls()` output. `authorized`, `authorization_error` and `protocol` live on
-/// `cert` exactly like the oracle's `readCertificate()` object.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct TlsInfo {
-    pub host: String,
-    pub port: u16,
-    pub address: String,
-    pub alpn: Option<String>,
-    pub cipher: Option<CipherInfo>,
-    pub cert: Option<PeerCertificate>,
-    pub chain: Vec<ChainCertificate>,
-    /// The chain exactly as the server sent it, leaf-first (DER bytes).
-    pub chain_der: Vec<Vec<u8>>,
-}
 
 /// Options for [`inspect_tls`]. `lookup` defaults to [`SystemLookup`].
 #[derive(Clone, Copy)]

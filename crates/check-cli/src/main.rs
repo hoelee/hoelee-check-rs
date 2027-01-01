@@ -19,6 +19,12 @@ struct Cli {
 enum Command {
     /// Print the JSON Schema of the wire contract (`docs/contract.schema.json` is this output)
     Schema,
+    /// Fetch one URL the way the checks do: follow redirects, then inspect its certificate.
+    /// A live smoke test for the netguard engine (not part of the report pipeline).
+    Dial {
+        /// The URL or host to fetch (`https://hoelee.com/`, `hoelee.com`)
+        url: String,
+    },
 }
 
 fn main() -> ExitCode {
@@ -48,5 +54,91 @@ fn main() -> ExitCode {
             );
             ExitCode::SUCCESS
         }
+        Command::Dial { url } => {
+            let runtime = match tokio::runtime::Builder::new_current_thread()
+                .enable_all()
+                .build()
+            {
+                Ok(runtime) => runtime,
+                Err(err) => {
+                    eprintln!("could not start the runtime: {err}");
+                    return ExitCode::FAILURE;
+                }
+            };
+            match runtime.block_on(dial(&url)) {
+                Ok(()) => ExitCode::SUCCESS,
+                Err(err) => {
+                    eprintln!("{}: {}", err.code_str(), err.message);
+                    ExitCode::FAILURE
+                }
+            }
+        }
     }
+}
+
+/// One `fetch_following` + one `inspect_tls`, printed as a short human summary.
+async fn dial(url: &str) -> Result<(), netguard::NetGuardError> {
+    let parsed = netguard::parse_target(url)?;
+    let target = parsed.target();
+    let landing = netguard::fetch_following(url, &netguard::FollowOptions::default()).await?;
+    println!(
+        "GET {} -> {} ({} hop(s))",
+        parsed.display_url(),
+        landing.response.status,
+        landing.hops.len()
+    );
+    for hop in &landing.hops {
+        println!("  {} {} {}ms", hop.status, hop.url, hop.total_ms);
+    }
+
+    let info =
+        netguard::inspect_tls(target.host().as_str(), &netguard::InspectOptions::default()).await?;
+    println!(
+        "TLS {}:{}  {}  {}",
+        info.host,
+        info.port,
+        info.cipher
+            .as_ref()
+            .map(|cipher| format!("{} / {}", cipher.version, cipher.name))
+            .unwrap_or_else(|| "no cipher".to_owned()),
+        info.alpn
+            .as_deref()
+            .map(|alpn| format!("alpn {alpn}"))
+            .unwrap_or_else(|| "no alpn".to_owned())
+    );
+    match &info.cert {
+        Some(cert) => {
+            let subject = cert
+                .subject
+                .iter()
+                .map(|(key, value)| format!("{key}={value}"))
+                .collect::<Vec<_>>()
+                .join(", ");
+            let issuer = cert
+                .issuer
+                .iter()
+                .map(|(key, value)| format!("{key}={value}"))
+                .collect::<Vec<_>>()
+                .join(", ");
+            println!("  subject  {subject}");
+            println!("  issuer   {issuer}");
+            println!(
+                "  valid    {} .. {}",
+                cert.valid_from_ms.unwrap_or_default(),
+                cert.valid_to_ms.unwrap_or_default()
+            );
+            println!(
+                "  verdict  authorized={} {}{}",
+                cert.authorized,
+                cert.authorization_error.as_deref().unwrap_or(""),
+                if cert.chain.len() == 1 {
+                    " (1 chain cert)".to_owned()
+                } else {
+                    format!(" ({} chain certs)", cert.chain.len())
+                }
+            );
+        }
+        None => println!("  no certificate presented"),
+    }
+    Ok(())
 }

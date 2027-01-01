@@ -4,6 +4,7 @@
 //! traits plus their real implementations arrive in W2 (`netguard`) and W3 (`check-core`).
 
 use std::collections::BTreeMap;
+use std::future::Future;
 
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
@@ -275,6 +276,262 @@ pub struct PeerCertificate {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub protocol: Option<String>,
     pub chain: Vec<ChainCertificate>,
+}
+
+// ---------------------------------------------------------------------------------------------
+// Ports (W3). The boundary the checks talk to the outside world through.
+//
+// `check-core` stays I/O-free: it owns the data types, the pure analysers and these traits;
+// `netguard` owns the only implementations that touch sockets.
+// ---------------------------------------------------------------------------------------------
+
+/// The oracle's `MAX_REDIRECTS` (`net-guard.mjs`), shared by the connector and the checks.
+pub const MAX_REDIRECTS: usize = 5;
+
+/// One hop of a redirect chain (`fetchFollowing`).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Hop {
+    pub url: String,
+    pub status: u16,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub location: Option<String>,
+    /// How long this hop took, in milliseconds — the oracle's `res.timing.totalMs`, not time since
+    /// the first hop started.
+    pub total_ms: u64,
+}
+
+/// What `fetch_following` returns: the final response and every hop walked.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FetchResult {
+    pub response: HttpResponse,
+    pub hops: Vec<Hop>,
+}
+
+impl FetchResult {
+    pub fn body(&self) -> &str {
+        &self.response.body
+    }
+
+    pub fn headers(&self) -> &BTreeMap<String, Vec<String>> {
+        &self.response.headers
+    }
+
+    pub fn truncated(&self) -> bool {
+        self.response.truncated
+    }
+}
+
+/// `socket.getCipher()` — OpenSSL's name, IANA's name, and the protocol version.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CipherInfo {
+    pub name: String,
+    pub standard_name: String,
+    pub version: String,
+}
+
+/// Node `inspectTls()` output. `authorized`, `authorization_error` and `protocol` live on `cert`
+/// exactly like the oracle's `readCertificate()` object.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TlsInfo {
+    pub host: String,
+    pub port: u16,
+    pub address: String,
+    #[serde(default)]
+    pub alpn: Option<String>,
+    #[serde(default)]
+    pub cipher: Option<CipherInfo>,
+    #[serde(default)]
+    pub cert: Option<PeerCertificate>,
+    #[serde(default)]
+    pub chain: Vec<ChainCertificate>,
+    /// The chain exactly as the server sent it, leaf-first (DER bytes). Not part of the record:
+    /// the recorder keeps it as `chainDerBase64` beside `info` (see `sanitizeTlsInfo`).
+    #[serde(skip)]
+    pub chain_der: Vec<Vec<u8>>,
+}
+
+/// What a redirect refusal carries along: the hops walked and the response that stopped the walk
+/// (the oracle's `.hops` / `.final`). Boxed so `NetGuardError` stays small on every `Result`.
+#[derive(Debug, Clone)]
+pub(crate) struct Partial {
+    pub hops: Vec<Hop>,
+    pub final_response: Option<HttpResponse>,
+}
+
+/// Node `NetGuardError`: a stable `code`, a human message, and — for redirect refusals — the
+/// hops collected so far plus the response that stopped the walk.
+#[derive(Debug, Clone)]
+pub struct NetGuardError {
+    pub code: HttpError,
+    pub message: String,
+    pub(crate) partial: Option<Box<Partial>>,
+}
+
+impl NetGuardError {
+    /// A plain error: no hops, no partial response.
+    pub fn new(code: HttpError, message: impl Into<String>) -> Self {
+        Self {
+            code,
+            message: message.into(),
+            partial: None,
+        }
+    }
+
+    /// Attach the hops walked so far and the response that ended the walk (`guardHop` refusal).
+    /// Public only so `netguard` can attach them inside this workspace.
+    #[doc(hidden)]
+    pub fn with_partial(mut self, hops: Vec<Hop>, final_response: Option<HttpResponse>) -> Self {
+        self.partial = Some(Box::new(Partial {
+            hops,
+            final_response,
+        }));
+        self
+    }
+
+    /// The hops walked before the failure — empty when the failure happened on the first hop.
+    pub fn hops(&self) -> &[Hop] {
+        match &self.partial {
+            Some(partial) => &partial.hops,
+            None => &[],
+        }
+    }
+
+    /// The response that stopped the walk, when the failure happened after one arrived.
+    pub fn final_response(&self) -> Option<&HttpResponse> {
+        self.partial
+            .as_ref()
+            .and_then(|partial| partial.final_response.as_ref())
+    }
+
+    /// The code string (`bad_input`, `ENOTFOUND`, …).
+    pub fn code_str(&self) -> &str {
+        self.code.code()
+    }
+}
+
+impl std::fmt::Display for NetGuardError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}: {}", self.code.code(), self.message)
+    }
+}
+
+impl std::error::Error for NetGuardError {}
+
+/// What a check asks [`Connector::request_once`] for. Only `method` is always explicit because the
+/// oracle's callers pass only the options they mean (`{method:'HEAD', timeoutMs:5000}`); a `None`
+/// field falls back to netguard's default. Serialising a spec gives the same JSON object the
+/// recorder stored, which is how the replay harness matches calls.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RequestSpec<'a> {
+    pub method: &'a str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub accept: Option<&'a str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub accept_encoding: Option<&'a str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub user_agent: Option<&'a str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timeout_ms: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_bytes: Option<usize>,
+}
+
+impl<'a> RequestSpec<'a> {
+    /// A `GET` with nothing else set.
+    pub fn get() -> Self {
+        Self::method("GET")
+    }
+
+    /// A spec with only `method` explicit.
+    pub fn method(method: &'a str) -> Self {
+        Self {
+            method,
+            accept: None,
+            accept_encoding: None,
+            user_agent: None,
+            timeout_ms: None,
+            max_bytes: None,
+        }
+    }
+}
+
+/// What a check asks [`Connector::fetch_following`] for (`fetchFollowing(url, options)`).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FollowSpec<'a> {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timeout_ms: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_bytes: Option<usize>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_redirects: Option<usize>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub user_agent: Option<&'a str>,
+}
+
+/// What a check asks [`Connector::inspect_tls`] for (`inspectTls(host, options)`).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct InspectSpec {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub port: Option<u16>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timeout_ms: Option<u64>,
+}
+
+/// DNS queries the checks need (Node: `dns.promises.Resolver`). Production implementation:
+/// `netguard::dns::SystemResolver`; replayed offline by the fixture harness.
+pub trait DnsResolver: Send + Sync {
+    fn resolve_txt(&self, name: &str) -> impl Future<Output = Result<TxtAnswer, DnsError>> + Send;
+    fn resolve_mx(
+        &self,
+        name: &str,
+    ) -> impl Future<Output = Result<Vec<MxRecord>, DnsError>> + Send;
+    fn resolve_a(&self, name: &str) -> impl Future<Output = Result<Vec<String>, DnsError>> + Send;
+    fn resolve_caa(
+        &self,
+        name: &str,
+    ) -> impl Future<Output = Result<Vec<CaaRecord>, DnsError>> + Send;
+
+    /// The oracle's `withTimeout(promise, ms, 'dns_timeout')`. The default passes the future
+    /// through (a replay stub has no clock); a real resolver wraps it in a timer.
+    fn with_timeout<'a, T, F>(
+        &'a self,
+        fut: F,
+        timeout_ms: u64,
+    ) -> impl Future<Output = Result<T, DnsError>> + Send + 'a
+    where
+        T: Send + 'a,
+        F: Future<Output = Result<T, DnsError>> + Send + 'a,
+    {
+        let _ = timeout_ms;
+        fut
+    }
+}
+
+/// The network half the checks need. Production implementation: `netguard::NetGuard`.
+pub trait Connector: Send + Sync {
+    fn request_once(
+        &self,
+        url: &str,
+        spec: &RequestSpec<'_>,
+    ) -> impl Future<Output = Result<HttpResponse, NetGuardError>> + Send;
+    fn fetch_following(
+        &self,
+        url: &str,
+        spec: &FollowSpec<'_>,
+    ) -> impl Future<Output = Result<FetchResult, NetGuardError>> + Send;
+    fn inspect_tls(
+        &self,
+        host: &str,
+        spec: &InspectSpec,
+    ) -> impl Future<Output = Result<TlsInfo, NetGuardError>> + Send;
+    /// The pure redirect-target gate (scheme, port, SSRF table) — `guardHop()` in the oracle.
+    fn guard_hop(&self, next_url: &str) -> Option<NetGuardError>;
 }
 
 #[cfg(test)]

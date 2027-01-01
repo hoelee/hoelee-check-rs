@@ -25,6 +25,7 @@ hyper.workspace = true
 http.workspace = true
 http-body-util.workspace = true
 hyper-util.workspace = true
+hickory-resolver.workspace = true
 
 [dev-dependencies]
 base64.workspace = true
