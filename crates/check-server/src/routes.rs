@@ -153,10 +153,20 @@ fn query_param(query: &str, key: &str) -> Option<String> {
 }
 
 fn client_ip(forwarded: Option<&str>, peer: Option<&str>) -> String {
-    if let Some(value) = forwarded.filter(|v| !v.is_empty()) {
-        return value.split(',').next().unwrap_or("").trim().to_owned();
+    // The oracle checks `forwarded.length > 0` then takes the first hop trimmed, so a header
+    // whose first hop is empty (`, 1.2.3.4`) lands in the "" bucket. Trim first and fall back to
+    // the socket address instead, so no malformed header can pool unlimited callers under "".
+    // (Node's HTTP parser already trims a whitespace-only header to "" → same fallback there.)
+    if let Some(first) = forwarded
+        .and_then(|value| value.split(',').next())
+        .map(str::trim)
+        .filter(|hop| !hop.is_empty())
+    {
+        return first.to_owned();
     }
-    peer.unwrap_or("unknown").to_owned()
+    peer.filter(|addr| !addr.is_empty())
+        .unwrap_or("unknown")
+        .to_owned()
 }
 
 fn start_report(state: &AppState, ip: &str, raw_d: &str, head: bool) -> Response {

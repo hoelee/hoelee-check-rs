@@ -52,6 +52,9 @@ impl SystemResolver {
         let search = config.search().to_vec();
         let servers: Vec<NameServerConfig> = config.name_servers().to_vec();
         let mut inners = Vec::with_capacity(servers.len());
+        // hickory-resolver 0.26.4: with >=2 nameservers in the config, a truncated UDP answer
+        // fails with NetError::Truncated instead of retrying over TCP. Re-check when upgrading
+        // hickory: one lookup against a multi-NS config must resolve TXT zoho.com (~27 answers).
         for server in servers {
             let single = ResolverConfig::from_parts(domain.clone(), search.clone(), vec![server]);
             let mut builder = hickory_resolver::TokioResolver::builder_with_config(

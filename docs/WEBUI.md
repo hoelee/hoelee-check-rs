@@ -110,11 +110,11 @@ x-robots-tag: noindex, nofollow
 | check TTL | `3_600_000` if `state == ok`, else `300_000` | `ttlFor` |
 | report TTL | `ttlFor(worst(results))` (ordering: `ok < warn < fail`, `not-evaluated` decides via the check) | `server.mjs` |
 | rate limit | `10` per minute, `100` per day, windows relative to the first hit; 429 `retry-after = max(1, ceil(ms / 1000))`; sweep every 10 min | `lib/ratelimit.mjs` |
-| client IP | first `X-Forwarded-For` entry (trimmed), else socket address, else `unknown` | `clientIp()` |
+| client IP | first `X-Forwarded-For` entry (trimmed); empty first hop falls back to the socket address, else `unknown` (DEVIATIONS #14) | `clientIp()` |
 
 ## Deliberate differences
 
-See `DEVIATIONS.md` #10–#13:
+See `DEVIATIONS.md` #10–#14:
 
 - #10 `who-holds` copy is kept verbatim on the shared pages (HTML golden) but the check is absent
   and `/api/health.checks` lists the six real ids — **must change before public launch**.
@@ -122,10 +122,11 @@ See `DEVIATIONS.md` #10–#13:
   unchanged.
 - #12 `CHECK_TIMEOUT_MS` / `MAX_CONCURRENT_REPORTS` / no singleflight.
 - #13 check-cache hits keep the whole `ReportEntry` (output + extras) and set `fromCache: true`.
+- #14 a blank first `X-Forwarded-For` hop falls back to the socket address instead of the oracle's empty-string bucket (Neon W5 review).
 
 ## Offline tests
 
 - `cargo test -p check-server` — unit tests (clock, cache, rate limit, strict decode, config).
 - `crates/check-server/tests/pages_golden.rs` — 33 HTML pages byte-equal to `fixtures/pages/*.html`.
-- `crates/check-server/tests/routes_offline.rs` — 20 route/behaviour tests through
+- `crates/check-server/tests/routes_offline.rs` — 23 route/behaviour tests through
   `tower::ServiceExt::oneshot` with a fake runner and the fixture clock.

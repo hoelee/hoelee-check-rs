@@ -1164,3 +1164,93 @@ async fn there_is_no_singleflight_so_two_cold_requests_both_compute() {
         "no singleflight: both concurrent cold requests run all six checks (W5 decision)"
     );
 }
+
+#[tokio::test]
+async fn outside_prefix_is_decided_before_the_method_check() {
+    let h = harness(Vec::new(), test_config());
+    // `/checkfoo` shares the prefix as a string but is outside the service; it must not be
+    // truncated to `/foo`, and the 404 "Not here" wins over the 405 check, like the oracle.
+    for (method, uri) in [
+        (Method::GET, "/checkfoo"),
+        (Method::POST, "/checkfoo"),
+        (Method::PUT, "/checkfoo?d=hoelee.com"),
+        (Method::POST, "/"),
+    ] {
+        let res = h.request(method.clone(), uri, &[]).await;
+        assert_eq!(res.status, StatusCode::NOT_FOUND, "{method} {uri}");
+        assert_eq!(res.text(), fixture("error-not-here.html"), "{method} {uri}");
+        res.assert_html_defaults(&res.text());
+        assert_eq!(res.header("cache-control"), None, "{method} {uri}");
+    }
+    // Inside the prefix the method check still comes before routing.
+    let res = h.request(Method::POST, "/check", &[]).await;
+    assert_eq!(res.status, StatusCode::METHOD_NOT_ALLOWED);
+    assert_eq!(res.header("allow"), Some("GET, HEAD"));
+}
+
+#[tokio::test]
+async fn head_error_paths_keep_the_get_content_length_and_send_no_body() {
+    let h = harness(Vec::new(), test_config());
+    let cases = [
+        (
+            "/check/report/%ZZ",
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "error-something-went-wrong.html",
+        ),
+        (
+            "/check/?d=127.0.0.1",
+            StatusCode::BAD_REQUEST,
+            "error-bad-domain.html",
+        ),
+        (
+            "/check/report/127.0.0.1",
+            StatusCode::BAD_REQUEST,
+            "error-bad-domain.html",
+        ),
+    ];
+    for (uri, status, fixture_name) in cases {
+        let golden = fixture(fixture_name);
+        let get = h.get(uri).await;
+        assert_eq!(get.status, status, "GET {uri}");
+        assert_eq!(get.text(), golden, "GET {uri}");
+        assert_eq!(get.header("cache-control"), Some("no-store"), "GET {uri}");
+
+        let head = h.request(Method::HEAD, uri, &[]).await;
+        assert_eq!(head.status, status, "HEAD {uri}");
+        assert!(head.body.is_empty(), "HEAD {uri} body must be empty");
+        assert_eq!(
+            head.header("content-length"),
+            Some(golden.len().to_string().as_str()),
+            "HEAD {uri} carries the GET body's content-length"
+        );
+        assert_eq!(
+            head.header("content-type"),
+            Some("text/html; charset=utf-8")
+        );
+        assert_eq!(head.header("cache-control"), Some("no-store"));
+        head.assert_security_headers();
+    }
+}
+
+#[tokio::test]
+async fn a_blank_forwarded_for_falls_back_to_the_socket_address() {
+    let h = harness(Vec::new(), test_config());
+    // No ConnectInfo in these requests, so the fallback is "unknown" for every malformed header.
+    for i in 0..10 {
+        let value = if i % 2 == 0 { "   " } else { ", 1.2.3.4" };
+        let res = h.get_xff("/check/?d=hoelee.com", value).await;
+        assert_eq!(res.status, StatusCode::FOUND, "hit {i} with xff {value:?}");
+    }
+    let res = h.get("/check/?d=hoelee.com").await;
+    assert_eq!(
+        res.status,
+        StatusCode::TOO_MANY_REQUESTS,
+        "malformed headers share the anonymous bucket, never an empty-string bucket"
+    );
+    let res = h.get_xff("/check/?d=hoelee.com", "8.8.8.8").await;
+    assert_eq!(
+        res.status,
+        StatusCode::FOUND,
+        "a real first hop keeps its own bucket"
+    );
+}

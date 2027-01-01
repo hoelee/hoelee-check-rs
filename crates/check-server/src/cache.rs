@@ -59,6 +59,15 @@ impl<V> TtlCache<V> {
     /// `set(key, value, ttlMs)`: evict the oldest insertion first when the map is at the cap,
     /// then insert or replace in place.
     pub fn set(&mut self, key: &str, value: V, ttl_ms: i64, now: i64) {
+        // Dead tombstones (expired or dropped keys) normally leave lazily when the map is at
+        // the cap. A long-lived server that churns through short-TTL keys without ever filling
+        // the map would otherwise grow `order` without bound, so compact once it holds twice
+        // the cap: keep only entries whose `seq` still matches the live map, in order.
+        if self.order.len() > MAX_ENTRIES * 2 {
+            let map = &self.map;
+            self.order
+                .retain(|(seq, key)| map.get(key).is_some_and(|entry| entry.seq == *seq));
+        }
         if self.map.len() >= MAX_ENTRIES {
             while let Some((seq, oldest)) = self.order.pop_front() {
                 if self.map.get(&oldest).is_some_and(|entry| entry.seq == seq) {
@@ -195,6 +204,30 @@ mod tests {
         cache.set("b", 2, 60_000, 0);
         cache.clear();
         assert!(cache.is_empty());
+    }
+
+    #[test]
+    fn tombstones_are_compacted_so_the_order_queue_stays_bounded() {
+        let mut cache = TtlCache::new();
+        // Churn 3 × MAX_ENTRIES short-lived keys: each previous key expires (get → map remove)
+        // before the next set, so the map never reaches the cap and cap eviction never runs.
+        for i in 0..(MAX_ENTRIES * 3) {
+            let now = i as i64 * 10;
+            if i > 0 {
+                let previous = format!("k{}", i - 1);
+                assert_eq!(cache.get(&previous, now), None, "previous key expired");
+            }
+            cache.set(&format!("k{i}"), i, 5, now);
+        }
+        assert_eq!(cache.len(), 1, "only the last key is live");
+        assert!(
+            cache.order.len() <= MAX_ENTRIES * 2 + 1,
+            "order queue grew to {} — compaction did not run",
+            cache.order.len()
+        );
+        let last_key = format!("k{}", MAX_ENTRIES * 3 - 1);
+        let last_now = (MAX_ENTRIES * 3 - 1) as i64 * 10;
+        assert_eq!(cache.get(&last_key, last_now), Some(MAX_ENTRIES * 3 - 1));
     }
 
     #[test]
