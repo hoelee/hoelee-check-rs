@@ -167,7 +167,11 @@ cargo test --locked --offline --workspace     # tests never touch the network
 cargo deny check
 ```
 
-CI (`.github/workflows/ci.yml`): `cargo fetch --locked` first, then everything `--locked --offline`.
+CI runs the same gates on GitHub Actions (`.github/workflows/ci.yml`) and Gitea Actions
+(`.gitea/workflows/ci.yml`). Both `cargo fetch --locked` first, then everything `--locked --offline`;
+a purity step asserts `check-core`'s direct dependencies are only `schemars`, `serde`, `thiserror` and
+`url`, and its normal graph has no I/O stack. The Gitea workflow keeps its clone host in the repo
+secret `CLONEHOST`, so the workflow file carries no LAN address.
 
 ## Licence
 

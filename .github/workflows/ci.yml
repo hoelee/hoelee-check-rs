@@ -32,6 +32,21 @@ jobs:
       - name: Clippy (deny warnings)
         run: cargo clippy --locked --offline --workspace --all-targets -- -D warnings
 
+      - name: check-core purity (no I/O stack in its normal graph)
+        run: |
+          direct=$(cargo tree --locked --offline -p check-core --edges normal --depth 1 --prefix none | tail -n +2 | awk '{print $1}' | sort -u | tr '\n' ' ')
+          if [ "$direct" != "schemars serde thiserror url " ]; then
+            echo "check-core direct dependencies changed; review for I/O purity: $direct"
+            exit 1
+          fi
+          deps=$(cargo tree --locked --offline -p check-core --edges normal --prefix none | awk '{print $1}' | sort -u)
+          bad=$(echo "$deps" | grep -E '^(netguard|tokio|axum|tower|hyper|hyper-util|rustls|hickory-resolver|reqwest|socket2|mio)$' || true)
+          if [ -n "$bad" ]; then
+            echo "check-core normal graph contains I/O crates: $bad"
+            exit 1
+          fi
+          echo "check-core purity: OK (direct: $direct)"
+
       - name: Tests (offline)
         run: cargo test --locked --offline --workspace
 

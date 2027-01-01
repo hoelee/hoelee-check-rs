@@ -1,0 +1,83 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Gitea Actions workflow for the private Gitea instance. Kept 100% public: the LAN clone host
+# lives in the repo secret CLONEHOST, and the clone uses the workflow-scoped read token.
+jobs:
+  test:
+    name: fmt · clippy · test (offline)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RUSTUP_TOOLCHAIN: "1.101.0"
+    steps:
+      - name: Checkout
+        run: |
+          git config --global --add safe.directory '*'
+          git clone --depth 1 "http://oauth2:${{ github.token }}@${{ secrets.CLONEHOST }}/hoelee/hoelee-check-rs.git" .
+          git checkout "$GITHUB_SHA" 2>/dev/null || true
+
+      - name: Toolchain components
+        run: |
+          rustc --version
+          cargo --version
+          rustup component add rustfmt clippy
+
+      # The only step allowed to touch crates.io. Everything after this runs --offline:
+      # the test suite must pass with no DNS and no sockets (see check-core tests/golden.rs).
+      - name: Fetch dependencies
+        run: cargo fetch --locked
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Clippy (deny warnings)
+        run: cargo clippy --locked --offline --workspace --all-targets -- -D warnings
+
+      - name: check-core purity (no I/O stack in its normal graph)
+        run: |
+          direct=$(cargo tree --locked --offline -p check-core --edges normal --depth 1 --prefix none | tail -n +2 | awk '{print $1}' | sort -u | tr '\n' ' ')
+          if [ "$direct" != "schemars serde thiserror url " ]; then
+            echo "check-core direct dependencies changed; review for I/O purity: $direct"
+            exit 1
+          fi
+          deps=$(cargo tree --locked --offline -p check-core --edges normal --prefix none | awk '{print $1}' | sort -u)
+          bad=$(echo "$deps" | grep -E '^(netguard|tokio|axum|tower|hyper|hyper-util|rustls|hickory-resolver|reqwest|socket2|mio)$' || true)
+          if [ -n "$bad" ]; then
+            echo "check-core normal graph contains I/O crates: $bad"
+            exit 1
+          fi
+          echo "check-core purity: OK (direct: $direct)"
+
+      - name: Tests (offline)
+        run: cargo test --locked --offline --workspace
+
+  deny:
+    name: cargo-deny
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        run: |
+          git config --global --add safe.directory '*'
+          git clone --depth 1 "http://oauth2:${{ github.token }}@${{ secrets.CLONEHOST }}/hoelee/hoelee-check-rs.git" .
+          git checkout "$GITHUB_SHA" 2>/dev/null || true
+
+      - name: Install cargo-deny 0.22.3
+        run: |
+          curl -fsSL -o /tmp/cargo-deny.tar.gz \
+            https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.3/cargo-deny-0.22.3-x86_64-unknown-linux-musl.tar.gz
+          tar -xzf /tmp/cargo-deny.tar.gz -C /tmp
+          install -m 0755 /tmp/cargo-deny-0.22.3-x86_64-unknown-linux-musl/cargo-deny /usr/local/cargo/bin/cargo-deny
+          cargo-deny --version
+
+      - name: cargo deny check (same gates as GitHub CI)
+        run: cargo deny check
