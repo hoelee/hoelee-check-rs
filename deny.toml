@@ -21,10 +21,9 @@ confidence-threshold = 0.9
 unused-allowed-license = "allow"
 # Licences that are allowed for one crate only, never for the whole tree.
 exceptions = [
-    # webpki-roots / webpki-root-certs ship Mozilla's root store under the Community Data License
-    # Agreement. W2's rustls dependency is what pulls them in.
+    # webpki-roots 1.x embeds Mozilla's root store under the Community Data License Agreement
+    # (the old webpki-root-certs side crate is no longer in the tree).
     { allow = ["CDLA-Permissive-2.0"], crate = "webpki-roots" },
-    { allow = ["CDLA-Permissive-2.0"], crate = "webpki-root-certs" },
 ]
 
 [bans]

@@ -6,16 +6,18 @@ redirect/HSTS/security headers, apex-vs-www consistency, compression/CAA/cookies
 
 The Node 24 implementation (`hoelee-check`, zero npm dependencies) stays the **golden oracle**: its
 recorded inputs and outputs are in [`fixtures/`](fixtures/), and the Rust code is diffed against it
-field by field. See [`docs/adr/ADR-002-keep-node-as-oracle.md`](docs/adr/ADR-002-keep-node-as-oracle.md).
+field by field. See [`docs/adr/ADR-002-keep-node-as-oracle.md`](docs/adr/ADR-002-keep-node-as-oracle.md);
+deliberate differences live in [`DEVIATIONS.md`](DEVIATIONS.md).
 
-**Status: W1 of 6 done** — workspace, wire contract, golden fixtures, CI. No network code yet
-(`netguard` is a documented skeleton; the six analysers land in W3/W4, the axum server in W5).
+**Status: W2 of 6 done** — workspace, wire contract, golden fixtures, CI, and the `netguard`
+connector (SSRF-pinned DNS/HTTP/TLS, ported from the oracle's `src/lib/net-guard.mjs`). The six
+analysers land in W3/W4, the axum server in W5.
 
 ## Workspace
 
 | crate | what | lands |
 |---|---|---|
-| `crates/netguard` | the only way out: SSRF-pinned DNS/HTTP/TLS connector | W2 |
+| `crates/netguard` | the only way out: SSRF-pinned DNS/HTTP/TLS connector | W2 (landed) |
 | `crates/check-core` | wire contract (`model`), port data models (`ports`), six pure analysers | W1 contract, W3/W4 analysers |
 | `crates/check-cli` | `hoelee-check` — CLI; `hoelee-check schema` prints the contract schema | W1 (`schema`), W3+ |
 | `crates/check-server` | `hoelee-check-server` — axum server, same routes and headers as Node | W5 |
@@ -63,6 +65,29 @@ Notes baked into the fixtures:
 - The frozen clock is `now` = 1798804800000 = `2027-01-01T12:00:00.000Z` (asserted in `golden.rs`).
 - Days-to-expiry is `Math.floor((validToMs - now) / 86_400_000)`. In Rust use `div_euclid`:
   a truncating `/` would report one second past expiry as `0` days instead of `-1`.
+
+## netguard (W2)
+
+A faithful port of the oracle's `src/lib/net-guard.mjs`; everything else in the workspace is pure.
+
+- `parse_target` / `guard_hop` — the SSRF host/port matrix (blocked v4/v6 ranges, blocked host
+  suffixes, 80/443 only, IP literals refused), fail closed.
+- `resolve_public(&Target, &dyn Lookup, Duration) -> Resolved` — one lookup, any private answer
+  poisons the host, IPv4 sorted first; `Resolved::pin() -> PinnedAddress` is the only way to obtain
+  an address the dialers accept (see [`ADR-001`](docs/adr/ADR-001-pinned-address-typestate.md)).
+- `request_once` / `fetch_following` — HTTP(S) at the pinned address; TLS chosen by **port** (443),
+  redirects re-validated hop by hop, gzip/br/zlib decoded under a `maxBytes * 4` cap.
+- `inspect_tls` — one pinned handshake with a diagnostic verifier, then the certificate verdict
+  computed offline by the same strict WebPKI verifier the request path uses
+  (see [`ADR-003`](docs/adr/ADR-003-certificate-verification.md)).
+- Errors are `NetGuardError { code: HttpError, message, .. }` with the oracle's code strings
+  (`check_core::HttpError`: 14 named codes + `Raw(String)` for codes the oracle passes through,
+  e.g. `ENOTFOUND`).
+
+Tests never touch the network: address/parse tables, a `Lookup` fake, loopback HTTP servers on
+`127.0.0.1:0`, rcgen TLS servers, and an offline parity test that parses the DER chains recorded in
+`fixtures/live/*.json` and compares them field by field (`read_certificates` ↔ the oracle's
+`readCertificate()` output).
 
 ## Dev
 
