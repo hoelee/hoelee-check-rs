@@ -42,7 +42,7 @@ recorded set only where a fixture already includes it (it does not; the recorder
 fixtures/
   live/<domain>.json       9 domains: every lookup/DNS answer, HTTP exchange, TLS handshake (with DER
                            chain) + the six check outputs the oracle produced at `now` = 2027-01-01T12:00Z
-  pure/<module>/<fn>/NNN.json   244 pure-function calls (args + oracle output), 31 functions
+  pure/<module>/<fn>/NNN.json   255 pure-function calls (args + oracle output), 31 functions
   node-source.sha256       sha256 of the oracle source at capture time (drift detection)
 ```
 
