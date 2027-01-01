@@ -8,4 +8,4 @@
 pub mod model;
 pub mod ports;
 
-pub use model::{CheckId, CheckOutput, CheckResult, Evidence, Finding, Level, State};
+pub use model::{CheckId, CheckOutput, CheckResult, Evidence, Finding, Level, State, cache_bucket};

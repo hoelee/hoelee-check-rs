@@ -1,7 +1,7 @@
 {
   "module": "mail-auth",
   "fn": "findSpfRecords",
-  "note": "resolveTxt(default._domainkey.example.com)",
+  "note": "resolveTxt(google._domainkey.example.com)",
   "args": [
     [
       "v=DKIM1; p="

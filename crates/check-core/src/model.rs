@@ -48,6 +48,28 @@ impl State {
             State::NotEvaluated => None,
         }
     }
+
+    /// Node `server.mjs` `worst(results)` — the precedence used for the **cache TTL bucket**:
+    /// `fail` > `warn` > `not-evaluated` > `ok`. This is a different thing from `worst_of()`
+    /// (which ranks finding levels) and it does not mean `not-evaluated` is a fault: the site is
+    /// not blamed, the report is just cached for less time. Lower wins.
+    pub const fn cache_precedence(self) -> u8 {
+        match self {
+            State::Fail => 0,
+            State::Warn => 1,
+            State::NotEvaluated => 2,
+            State::Ok => 3,
+        }
+    }
+}
+
+/// Mirrors `server.mjs` `worst(results)`: the state of the whole report, for the cache TTL only.
+/// Empty input is `Ok`, exactly like the Node fallback.
+pub fn cache_bucket(states: impl IntoIterator<Item = State>) -> State {
+    states
+        .into_iter()
+        .min_by_key(|state| state.cache_precedence())
+        .unwrap_or(State::Ok)
 }
 
 impl std::fmt::Display for State {
@@ -296,6 +318,24 @@ mod tests {
             State::worst_of_with(&[], State::Warn),
             State::Warn,
             "explicit fallback is honoured"
+        );
+    }
+
+    #[test]
+    fn cache_bucket_matches_the_node_worst_order() {
+        assert_eq!(cache_bucket(std::iter::empty()), State::Ok);
+        assert_eq!(cache_bucket([State::Ok]), State::Ok);
+        assert_eq!(
+            cache_bucket([State::Ok, State::NotEvaluated]),
+            State::NotEvaluated
+        );
+        assert_eq!(
+            cache_bucket([State::Ok, State::NotEvaluated, State::Warn]),
+            State::Warn
+        );
+        assert_eq!(
+            cache_bucket([State::Warn, State::NotEvaluated, State::Fail]),
+            State::Fail
         );
     }
 

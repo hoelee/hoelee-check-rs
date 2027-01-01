@@ -6,7 +6,7 @@
     {
       "host": "google.com",
       "port": 443,
-      "address": "173.194.41.113",
+      "address": "173.194.41.102",
       "alpn": "http/1.1",
       "cipher": {
         "name": "TLS_AES_256_GCM_SHA384",
@@ -192,7 +192,7 @@
       },
       {
         "label": "address",
-        "value": "173.194.41.113"
+        "value": "173.194.41.102"
       }
     ],
     "daysToExpiry": 51,

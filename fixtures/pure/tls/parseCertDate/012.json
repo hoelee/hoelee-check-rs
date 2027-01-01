@@ -1,9 +1,9 @@
 {
   "module": "tls",
   "fn": "parseCertDate",
-  "note": "null",
+  "note": "garbage",
   "args": [
-    null
+    "not a date"
   ],
   "expected": null
 }

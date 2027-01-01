@@ -1,6 +1,6 @@
 {
   "domain": "sifumail.com",
-  "capturedAt": "2027-01-01T04:29:53.377Z",
+  "capturedAt": "2027-01-01T04:38:55.914Z",
   "now": 1798804800000,
   "nowIso": "2027-01-01T12:00:00.000Z",
   "lookup": {
@@ -62,34 +62,6 @@
     },
     {
       "op": "resolveTxt",
-      "name": "s1._domainkey.sifumail.com",
-      "error": {
-        "code": "ENOTFOUND"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "k2._domainkey.sifumail.com",
-      "error": {
-        "code": "ENOTFOUND"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "k1._domainkey.sifumail.com",
-      "error": {
-        "code": "ENOTFOUND"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "selector1._domainkey.sifumail.com",
-      "error": {
-        "code": "ENOTFOUND"
-      }
-    },
-    {
-      "op": "resolveTxt",
       "name": "google._domainkey.sifumail.com",
       "error": {
         "code": "ENOTFOUND"
@@ -104,7 +76,7 @@
     },
     {
       "op": "resolveTxt",
-      "name": "selector2._domainkey.sifumail.com",
+      "name": "k1._domainkey.sifumail.com",
       "error": {
         "code": "ENOTFOUND"
       }
@@ -118,7 +90,28 @@
     },
     {
       "op": "resolveTxt",
-      "name": "mail._domainkey.sifumail.com",
+      "name": "s1._domainkey.sifumail.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "k2._domainkey.sifumail.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "selector2._domainkey.sifumail.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "selector1._domainkey.sifumail.com",
       "error": {
         "code": "ENOTFOUND"
       }
@@ -126,6 +119,20 @@
     {
       "op": "resolveTxt",
       "name": "mandrill._domainkey.sifumail.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "mail._domainkey.sifumail.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "smtp._domainkey.sifumail.com",
       "error": {
         "code": "ENOTFOUND"
       }
@@ -148,13 +155,6 @@
       ]
     },
     {
-      "op": "resolveTxt",
-      "name": "smtp._domainkey.sifumail.com",
-      "error": {
-        "code": "ENOTFOUND"
-      }
-    },
-    {
       "op": "resolve4",
       "name": "mail.hoelee.com",
       "ok": [
@@ -172,6 +172,13 @@
     },
     {
       "op": "resolveTxt",
+      "name": "_smtp._tls.sifumail.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
       "name": "_dmarc.sifumail.com",
       "ok": [
         [
@@ -181,7 +188,7 @@
     },
     {
       "op": "resolveTxt",
-      "name": "_smtp._tls.sifumail.com",
+      "name": "default._bimi.sifumail.com",
       "error": {
         "code": "ENOTFOUND"
       }
@@ -194,13 +201,6 @@
           "v=STSv1; id=20260809"
         ]
       ]
-    },
-    {
-      "op": "resolveTxt",
-      "name": "default._bimi.sifumail.com",
-      "error": {
-        "code": "ENOTFOUND"
-      }
     },
     {
       "op": "resolveCaa",
@@ -267,7 +267,7 @@
             "https://sifumail.com/"
           ],
           "date": [
-            "Fri, 01 Jan 2027 04:29:56 GMT"
+            "Fri, 01 Jan 2027 04:38:59 GMT"
           ],
           "content-length": [
             "18"
@@ -310,7 +310,7 @@
             "text/html"
           ],
           "date": [
-            "Fri, 01 Jan 2027 04:29:56 GMT"
+            "Fri, 01 Jan 2027 04:38:59 GMT"
           ],
           "etag": [
             "\"6af13a8e-a9a2\""

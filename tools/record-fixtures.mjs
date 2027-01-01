@@ -151,38 +151,70 @@ function sanitizeResponse(res) {
   };
 }
 
-/** Capture the DER chain of a host's certificate via one throwaway handshake. */
-function captureChainDer(host, address) {
-  return new Promise((resolve) => {
+/**
+ * Mirrors net-guard's private translateError() so a failed handshake carries the same code the
+ * oracle's inspectTls() would have produced.
+ */
+function translateInspectError(netguard, err) {
+  if (err instanceof netguard.NetGuardError) return err;
+  const code = err && err.code ? err.code : 'request_failed';
+  if (code === 'ENOTFOUND' || code === 'EAI_AGAIN') return new netguard.NetGuardError('dns_nxdomain', 'That domain did not resolve.');
+  if (code === 'ECONNREFUSED') return new netguard.NetGuardError('refused', 'The server refused the connection.');
+  if (code === 'CERT_HAS_EXPIRED') return new netguard.NetGuardError('tls_expired', 'The certificate on that site has expired.');
+  if (['DEPTH_ZERO_SELF_SIGNED_CERT', 'SELF_SIGNED_CERT_IN_CHAIN', 'UNABLE_TO_VERIFY_LEAF_SIGNATURE', 'ERR_TLS_CERT_ALTNAME_INVALID'].includes(code)) {
+    return new netguard.NetGuardError('tls_invalid', 'The certificate on that site could not be verified.');
+  }
+  return new netguard.NetGuardError('request_failed', err && err.message ? err.message : 'The request failed.');
+}
+
+/**
+ * One handshake, two readings. The same socket yields the `readCertificate()` object the oracle's
+ * checkTls() consumes **and** the raw DER chain the Rust x509 audit will parse. Two separate
+ * connections could land on two different certificates (ECDSA vs RSA behind a load balancer), and
+ * then the DER chain would not be the chain `tlsInfo` describes.
+ */
+async function inspectWithDer(netguard, host, { lookup, port = 443, timeoutMs = 6000 } = {}) {
+  const addresses = await netguard.resolvePublic(host, { lookup });
+  const pinned = addresses[0];
+  const handshake = new Promise((resolve, reject) => {
     const socket = tls.connect({
-      host: address,
-      port: 443,
+      host: pinned.address,
+      port,
       servername: host,
       rejectUnauthorized: false,
-      ALPNProtocols: ['http/1.1']
+      ALPNProtocols: ['http/1.1'],
+      lookup: (_h, _o, cb) => cb(null, pinned.address, pinned.family)
     });
-    const finish = (value) => {
-      socket.destroy();
-      resolve(value);
-    };
-    socket.setTimeout(8000, () => finish([]));
-    socket.once('error', () => finish([]));
+    socket.setTimeout(timeoutMs);
     socket.once('secureConnect', () => {
-      try {
-        const seen = new Set();
-        const out = [];
-        let cert = socket.getPeerCertificate(true);
-        while (cert && cert.raw && !seen.has(cert.fingerprint256)) {
-          seen.add(cert.fingerprint256);
-          out.push(cert.raw.toString('base64'));
-          cert = cert.issuerCertificate;
-        }
-        finish(out);
-      } catch {
-        finish([]);
+      const cert = netguard.readCertificate(socket);
+      const info = {
+        host,
+        port,
+        address: pinned.address,
+        alpn: socket.alpnProtocol || null,
+        cipher: socket.getCipher(),
+        cert,
+        chain: cert ? cert.chain : []
+      };
+      const der = [];
+      const seen = new Set();
+      let cursor = socket.getPeerCertificate(true);
+      while (cursor && cursor.raw && !seen.has(cursor.fingerprint256)) {
+        seen.add(cursor.fingerprint256);
+        der.push(cursor.raw.toString('base64'));
+        cursor = cursor.issuerCertificate;
       }
+      socket.end();
+      resolve({ info, der });
     });
+    socket.once('timeout', () => {
+      socket.destroy();
+      reject(new netguard.NetGuardError('timeout', 'The TLS handshake timed out.'));
+    });
+    socket.once('error', (err) => reject(translateInspectError(netguard, err)));
   });
+  return netguard.withTimeout(handshake, timeoutMs + 500, 'timeout');
 }
 
 // ---------------------------------------------------------------------------
@@ -273,8 +305,7 @@ function makeRequest(rec, netguard, lookup) {
 function makeInspect(rec, netguard, lookup) {
   return async (host) => {
     try {
-      const info = await netguard.inspectTls(host, { lookup });
-      const der = await captureChainDer(info.host, info.address);
+      const { info, der } = await inspectWithDer(netguard, String(host), { lookup });
       rec.tls.push({
         host: String(host),
         ok: { info: sanitizeTlsInfo(info), chainDerBase64: der }
@@ -545,6 +576,35 @@ const SYNTHETIC = [
   ['hardening', 'analyseCompression', [{}], 'nothing measured']
 ];
 
+/** Boundary cases for `Math.floor((validToMs - now) / DAY_MS)` in summariseTls(). */
+function tlsExpirySynthetic(now) {
+  const info = (validTo) => ({
+    host: 'example.com',
+    cert: {
+      validTo,
+      subjectAltName: 'DNS:example.com',
+      issuer: { O: 'Example CA', CN: 'Example R1' },
+      signatureAlgorithm: 'sha256WithRSAEncryption'
+    },
+    chain: [
+      {
+        validTo,
+        subjectAltName: 'DNS:example.com',
+        issuer: { O: 'Example CA', CN: 'Example R1' },
+        signatureAlgorithm: 'sha256WithRSAEncryption'
+      }
+    ]
+  });
+  const at = (validTo) => [[info(validTo), { host: 'example.com', now }]];
+  return [
+    ['tls', 'summariseTls', at('Jan  1 11:59:59 2027 GMT'), 'floor not trunc: one second past expiry is -1 day, not 0'],
+    ['tls', 'summariseTls', at('Jan  1 12:00:01 2027 GMT'), 'one second left floors to 0 days'],
+    ['tls', 'summariseTls', at('Jan  3 12:00:00 2027 GMT'), 'exactly two days left is 2'],
+    ['tls', 'summariseTls', at('Jan  3 11:59:59 2027 GMT'), 'two days minus one second floors to 1'],
+    ['tls', 'summariseTls', at('Dec 30 12:00:00 2026 GMT'), 'two days expired is -2']
+  ];
+}
+
 function buildPureCases(records, mods) {
   const calls = [];
   const add = (module, fn, args, note) => calls.push({ module, fn, args, note });
@@ -593,6 +653,7 @@ function buildPureCases(records, mods) {
     }
   }
 
+  for (const c of tlsExpirySynthetic(NOW)) add(...c);
   for (const [module, fn, args, note] of SYNTHETIC) add(module, fn, args, note);
   return calls;
 }

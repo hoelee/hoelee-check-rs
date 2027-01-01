@@ -1,9 +1,9 @@
 {
   "module": "tls",
   "fn": "parseCertDate",
-  "note": "OpenSSL date with double space",
+  "note": "live sifumail.com",
   "args": [
-    "Mar  1 12:00:00 2027 GMT"
+    "Dec 22 00:13:15 2027 GMT"
   ],
-  "expected": 1803902400000
+  "expected": 1829434395000
 }

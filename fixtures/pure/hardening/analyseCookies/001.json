@@ -4,9 +4,9 @@
   "note": "live set-cookie google.com",
   "args": [
     [
-      "__Secure-STRP=REDACTED; expires=Fri, 01-Jan-2027 04:34:59 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=strict",
-      "AEC=REDACTED; expires=Wed, 30-Jun-2027 04:29:59 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax",
-      "NID=REDACTED; expires=Sat, 03-Jul-2027 04:29:59 GMT; path=/; domain=.google.com; HttpOnly"
+      "__Secure-STRP=REDACTED; expires=Fri, 01-Jan-2027 04:44:01 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=strict",
+      "AEC=REDACTED; expires=Wed, 30-Jun-2027 04:39:01 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax",
+      "NID=REDACTED; expires=Sat, 03-Jul-2027 04:39:01 GMT; path=/; domain=.google.com; HttpOnly"
     ]
   ],
   "expected": {

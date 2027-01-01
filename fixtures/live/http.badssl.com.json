@@ -1,6 +1,6 @@
 {
   "domain": "http.badssl.com",
-  "capturedAt": "2027-01-01T04:30:33.012Z",
+  "capturedAt": "2027-01-01T04:39:48.478Z",
   "now": 1798804800000,
   "nowIso": "2027-01-01T12:00:00.000Z",
   "lookup": {
@@ -23,14 +23,14 @@
   },
   "dns": [
     {
-      "op": "resolveTxt",
+      "op": "resolveMx",
       "name": "http.badssl.com",
       "error": {
         "code": "ENODATA"
       }
     },
     {
-      "op": "resolveMx",
+      "op": "resolveTxt",
       "name": "http.badssl.com",
       "error": {
         "code": "ENODATA"
@@ -45,21 +45,7 @@
     },
     {
       "op": "resolveTxt",
-      "name": "k2._domainkey.http.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "s2._domainkey.http.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "google._domainkey.http.badssl.com",
+      "name": "default._domainkey.http.badssl.com",
       "error": {
         "code": "ENODATA"
       }
@@ -80,14 +66,14 @@
     },
     {
       "op": "resolveTxt",
-      "name": "smtp._domainkey.http.badssl.com",
+      "name": "k2._domainkey.http.badssl.com",
       "error": {
         "code": "ENODATA"
       }
     },
     {
       "op": "resolveTxt",
-      "name": "default._domainkey.http.badssl.com",
+      "name": "mail._domainkey.http.badssl.com",
       "error": {
         "code": "ENODATA"
       }
@@ -101,21 +87,21 @@
     },
     {
       "op": "resolveTxt",
+      "name": "google._domainkey.http.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "s2._domainkey.http.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
       "name": "dkim._domainkey.http.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "amazonses._domainkey.http.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "mail._domainkey.http.badssl.com",
       "error": {
         "code": "ENODATA"
       }
@@ -136,6 +122,20 @@
     },
     {
       "op": "resolveTxt",
+      "name": "amazonses._domainkey.http.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "smtp._domainkey.http.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
       "name": "_dmarc.http.badssl.com",
       "error": {
         "code": "ENODATA"
@@ -150,14 +150,14 @@
     },
     {
       "op": "resolveTxt",
-      "name": "default._bimi.http.badssl.com",
+      "name": "_smtp._tls.http.badssl.com",
       "error": {
         "code": "ENODATA"
       }
     },
     {
       "op": "resolveTxt",
-      "name": "_smtp._tls.http.badssl.com",
+      "name": "default._bimi.http.badssl.com",
       "error": {
         "code": "ENODATA"
       }
@@ -219,7 +219,7 @@
             "nginx/1.10.3 (Ubuntu)"
           ],
           "date": [
-            "Fri, 01 Jan 2027 04:30:47 GMT"
+            "Fri, 01 Jan 2027 04:40:01 GMT"
           ],
           "content-type": [
             "text/html"
@@ -263,8 +263,8 @@
       },
       "error": {
         "name": "NetGuardError",
-        "code": "timeout",
-        "message": "The site did not answer in time."
+        "code": "request_failed",
+        "message": "read ECONNRESET"
       }
     },
     {
@@ -276,160 +276,10 @@
         "accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5",
         "acceptEncoding": "br, gzip"
       },
-      "ok": {
-        "status": 301,
-        "headers": {
-          "server": [
-            "nginx/1.10.3 (Ubuntu)"
-          ],
-          "date": [
-            "Fri, 01 Jan 2027 04:30:56 GMT"
-          ],
-          "content-type": [
-            "text/html"
-          ],
-          "content-length": [
-            "194"
-          ],
-          "connection": [
-            "close"
-          ],
-          "location": [
-            "http://http.badssl.com/"
-          ]
-        },
-        "body": "<html>\r\n<head><title>301 Moved Permanently</title></head>\r\n<body bgcolor=\"white\">\r\n<center><h1>301 Moved Permanently</h1></center>\r\n<hr><center>nginx/1.10.3 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n",
-        "bodyBytes": 194,
-        "decodedBytes": 194,
-        "contentEncoding": null,
-        "url": "https://http.badssl.com/",
-        "address": "104.154.89.105",
-        "family": 4,
-        "truncated": false,
-        "tls": {
-          "alpn": null,
-          "cipher": null,
-          "cert": null,
-          "chain": [
-            {
-              "subject": {
-                "CN": "*.badssl.com"
-              },
-              "issuer": {
-                "C": "US",
-                "O": "Let's Encrypt",
-                "CN": "YR2"
-              },
-              "validFrom": "Dec  1 20:02:53 2026 GMT",
-              "validTo": "Mar  1 20:02:52 2027 GMT",
-              "signatureAlgorithm": null,
-              "fingerprint256": "8D:EA:B5:2F:11:B0:C1:4F:BB:23:E1:69:1A:DB:30:D6:ED:63:C0:FE:C5:07:1C:90:3B:92:C9:9F:E4:AD:71:38",
-              "selfSigned": false
-            },
-            {
-              "subject": {
-                "C": "US",
-                "O": "Let's Encrypt",
-                "CN": "YR2"
-              },
-              "issuer": {
-                "C": "US",
-                "O": "ISRG",
-                "CN": "Root YR"
-              },
-              "validFrom": "Sep  3 00:00:00 2025 GMT",
-              "validTo": "Sep  2 23:59:59 2028 GMT",
-              "signatureAlgorithm": null,
-              "fingerprint256": "23:8B:85:A0:09:9C:65:B9:70:47:7D:57:24:F1:A1:D4:75:CE:50:58:CF:FE:4E:FA:87:33:89:9B:DB:86:3C:47",
-              "selfSigned": false
-            },
-            {
-              "subject": {
-                "C": "US",
-                "O": "ISRG",
-                "CN": "Root YR"
-              },
-              "issuer": {
-                "C": "US",
-                "O": "Internet Security Research Group",
-                "CN": "ISRG Root X1"
-              },
-              "validFrom": "May 13 00:00:00 2026 GMT",
-              "validTo": "Sep  2 23:59:59 2032 GMT",
-              "signatureAlgorithm": null,
-              "fingerprint256": "07:26:39:D0:B1:40:D5:BF:FA:E1:6A:D9:C3:F6:CC:60:86:04:06:21:F5:1E:E6:1A:6D:46:A8:91:5C:07:CF:76",
-              "selfSigned": false
-            },
-            {
-              "subject": {
-                "C": "US",
-                "O": "Internet Security Research Group",
-                "CN": "ISRG Root X1"
-              },
-              "issuer": {
-                "C": "US",
-                "O": "Internet Security Research Group",
-                "CN": "ISRG Root X1"
-              },
-              "validFrom": "Jun  4 11:04:38 2015 GMT",
-              "validTo": "Jun  4 11:04:38 2035 GMT",
-              "signatureAlgorithm": null,
-              "fingerprint256": "96:BC:EC:06:26:49:76:F3:74:60:77:9A:CF:28:C5:A7:CF:E8:A3:C0:AA:E1:1A:8F:FC:EE:05:C0:BD:DF:08:C6",
-              "selfSigned": true
-            }
-          ]
-        }
-      }
-    },
-    {
-      "method": "GET",
-      "url": "http://http.badssl.com/",
-      "options": {
-        "maxBytes": 262144,
-        "timeoutMs": 8000,
-        "accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5",
-        "acceptEncoding": "br, gzip"
-      },
-      "ok": {
-        "status": 200,
-        "headers": {
-          "server": [
-            "nginx/1.10.3 (Ubuntu)"
-          ],
-          "date": [
-            "Fri, 01 Jan 2027 04:30:56 GMT"
-          ],
-          "content-type": [
-            "text/html"
-          ],
-          "last-modified": [
-            "Tue, 29 Dec 2026 21:00:40 GMT"
-          ],
-          "transfer-encoding": [
-            "chunked"
-          ],
-          "connection": [
-            "close"
-          ],
-          "etag": [
-            "W/\"6b341f78-1e3\""
-          ],
-          "cache-control": [
-            "no-store"
-          ],
-          "content-encoding": [
-            "gzip"
-          ]
-        },
-        "body": "<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"shortcut icon\" href=\"/icons/favicon-red.ico\"/>\n  <link rel=\"apple-touch-icon\" href=\"/icons/icon-red.png\"/>\n  <title>http.badssl.com</title>\n  <link rel=\"stylesheet\" href=\"/style.css\">\n  <style>body { background: red; }</style>\n</head>\n<body>\n<div id=\"content\">\n  <h1 style=\"font-size: 8vw;\">\n    http.badssl.com\n  </h1>\n</div>\n\n</body>\n</html>\n",
-        "bodyBytes": 305,
-        "decodedBytes": 483,
-        "contentEncoding": "gzip",
-        "url": "http://http.badssl.com/",
-        "address": "104.154.89.105",
-        "family": 4,
-        "truncated": false,
-        "tls": null
+      "error": {
+        "name": "NetGuardError",
+        "code": "request_failed",
+        "message": "read ECONNRESET"
       }
     }
   ],
@@ -633,7 +483,7 @@
             "nginx/1.10.3 (Ubuntu)"
           ],
           "date": [
-            "Fri, 01 Jan 2027 04:30:41 GMT"
+            "Fri, 01 Jan 2027 04:39:56 GMT"
           ],
           "content-type": [
             "text/html"
@@ -672,7 +522,7 @@
           "nginx/1.10.3 (Ubuntu)"
         ],
         "date": [
-          "Fri, 01 Jan 2027 04:30:41 GMT"
+          "Fri, 01 Jan 2027 04:39:56 GMT"
         ],
         "content-type": [
           "text/html"
@@ -918,7 +768,7 @@
         },
         {
           "label": "https://badssl.com/",
-          "value": "not judged -- it did not answer in time"
+          "value": "not judged -- the request failed"
         }
       ],
       "findings": [
@@ -931,67 +781,24 @@
         {
           "level": "info",
           "code": "host_form_unjudged",
-          "message": "badssl.com could not be judged -- it did not answer in time."
+          "message": "badssl.com could not be judged -- the request failed."
         }
       ]
     },
     "hardening": {
-      "state": "ok",
-      "summary": "Checked how this page is served: the page arrives compressed; no CAA record is published (not a fault); no cookies were set; it advertises its software version.",
+      "state": "not-evaluated",
+      "summary": "The page could not be loaded, so nothing was judged about how it is served.",
       "evidence": [
         {
           "label": "address",
-          "value": "http://http.badssl.com/"
+          "value": "https://http.badssl.com/"
         },
         {
-          "label": "page",
-          "value": "200 http://http.badssl.com/ (305 bytes received)"
-        },
-        {
-          "label": "redirects",
-          "value": "1 followed"
-        },
-        {
-          "label": "compression",
-          "value": "gzip — 305 bytes on the wire instead of 483 bytes (about 37% smaller)"
-        },
-        {
-          "label": "CAA",
-          "value": "none published"
-        },
-        {
-          "label": "cookies",
-          "value": "none set on this response"
-        },
-        {
-          "label": "version banner",
-          "value": "Server: nginx/1.10.3"
+          "label": "reason",
+          "value": "request_failed"
         }
       ],
-      "findings": [
-        {
-          "level": "ok",
-          "code": "hardening_compression_on",
-          "message": "The page arrives gzip-compressed: 305 bytes on the wire instead of 483 bytes, about 37% smaller."
-        },
-        {
-          "level": "info",
-          "code": "hardening_caa_absent",
-          "message": "No CAA record is published for this domain, which means any certificate authority may issue for it — not a fault, just no lock on the door.",
-          "fix": "Optional: add a CAA record naming the CA that issues your certificate."
-        },
-        {
-          "level": "info",
-          "code": "hardening_cookies_none",
-          "message": "This response set no cookies, so there was nothing to check here."
-        },
-        {
-          "level": "info",
-          "code": "hardening_version_banner",
-          "message": "The server names its software and version in a header (Server: nginx/1.10.3), which lets an automated scanner match the exact version against a list of known bugs. Not a fault on its own.",
-          "fix": "Turn off server tokens (nginx: server_tokens off; Apache: ServerTokens Prod; PHP: expose_php off)."
-        }
-      ]
+      "findings": []
     }
   }
 }

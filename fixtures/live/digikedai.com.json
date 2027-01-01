@@ -1,17 +1,17 @@
 {
   "domain": "digikedai.com",
-  "capturedAt": "2027-01-01T04:29:57.136Z",
+  "capturedAt": "2027-01-01T04:39:00.033Z",
   "now": 1798804800000,
   "nowIso": "2027-01-01T12:00:00.000Z",
   "lookup": {
     "digikedai.com": {
       "addresses": [
         {
-          "address": "2606:4700:3030::6815:64b",
+          "address": "2606:4700:3031::ac43:869a",
           "family": 6
         },
         {
-          "address": "2606:4700:3031::ac43:869a",
+          "address": "2606:4700:3030::6815:64b",
           "family": 6
         },
         {
@@ -80,52 +80,7 @@
     },
     {
       "op": "resolveTxt",
-      "name": "mandrill._domainkey.digikedai.com",
-      "error": {
-        "code": "ENOTFOUND"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "smtp._domainkey.digikedai.com",
-      "error": {
-        "code": "ENOTFOUND"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "amazonses._domainkey.digikedai.com",
-      "error": {
-        "code": "ENOTFOUND"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "k2._domainkey.digikedai.com",
-      "error": {
-        "code": "ENOTFOUND"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "dkim._domainkey.digikedai.com",
-      "ok": [
-        [
-          "v=DKIM1;k=rsa;t=s;s=email;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxh3djuCidMLPTR2ImKvuLJKyOwTnQOww5udoQtrpys+iao1P9Q/jQC6dcAQDmsQ5KUc12bEWqemKILMVmO+iSNUbScvZneSqDYD8Hh1MzxDUMEIUkQQU0ZgQJhgvguUek4B6HQCa4Aj4v8amthTmHFhHD3vYQ8Ph59vMWNp2PZFZAxy24sqSOUn",
-          "wUv/6Tsm37ixeMs+dSnXjQiNBcTXhBMqocc7diA6zPmt4bShXJ0XrgIgPFf6uJdx/7LeTIl/di+6LbJFg7EjERpeKK6t5yF8Hju9gm/riW8i0I49PnoJgfBQszeiZ935ehkOAHtxvwQTOp0UNn9VAxe0ldVecIQIDAQAB"
-        ]
-      ]
-    },
-    {
-      "op": "resolveTxt",
-      "name": "mail._domainkey.digikedai.com",
-      "error": {
-        "code": "ENOTFOUND"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "selector2._domainkey.digikedai.com",
+      "name": "default._domainkey.digikedai.com",
       "error": {
         "code": "ENOTFOUND"
       }
@@ -139,14 +94,7 @@
     },
     {
       "op": "resolveTxt",
-      "name": "default._domainkey.digikedai.com",
-      "error": {
-        "code": "ENOTFOUND"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "s1._domainkey.digikedai.com",
+      "name": "selector2._domainkey.digikedai.com",
       "error": {
         "code": "ENOTFOUND"
       }
@@ -167,7 +115,59 @@
     },
     {
       "op": "resolveTxt",
+      "name": "smtp._domainkey.digikedai.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "dkim._domainkey.digikedai.com",
+      "ok": [
+        [
+          "v=DKIM1;k=rsa;t=s;s=email;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxh3djuCidMLPTR2ImKvuLJKyOwTnQOww5udoQtrpys+iao1P9Q/jQC6dcAQDmsQ5KUc12bEWqemKILMVmO+iSNUbScvZneSqDYD8Hh1MzxDUMEIUkQQU0ZgQJhgvguUek4B6HQCa4Aj4v8amthTmHFhHD3vYQ8Ph59vMWNp2PZFZAxy24sqSOUn",
+          "wUv/6Tsm37ixeMs+dSnXjQiNBcTXhBMqocc7diA6zPmt4bShXJ0XrgIgPFf6uJdx/7LeTIl/di+6LbJFg7EjERpeKK6t5yF8Hju9gm/riW8i0I49PnoJgfBQszeiZ935ehkOAHtxvwQTOp0UNn9VAxe0ldVecIQIDAQAB"
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "amazonses._domainkey.digikedai.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "mandrill._domainkey.digikedai.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
       "name": "k1._domainkey.digikedai.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "k2._domainkey.digikedai.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "mail._domainkey.digikedai.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "s1._domainkey.digikedai.com",
       "error": {
         "code": "ENOTFOUND"
       }
@@ -230,7 +230,7 @@
         "status": 301,
         "headers": {
           "date": [
-            "Fri, 01 Jan 2027 04:29:57 GMT"
+            "Fri, 01 Jan 2027 04:39:00 GMT"
           ],
           "content-type": [
             "text/html; charset=UTF-8"
@@ -239,13 +239,13 @@
             "close"
           ],
           "server-timing": [
-            "cfEdge;dur=24,cfOrigin;dur=0"
+            "cfEdge;dur=11,cfOrigin;dur=0"
           ],
           "location": [
             "https://www.digikedai.com/"
           ],
           "report-to": [
-            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=tuHV2D9TpOyDjm0oPI%2B1VA%2BFoywX2EGrwBkXEcd4JxtkGN8NWE%2FSKmh1mM%2FzfzSjeu5KdG%2BXyJsWs0bun7JfiVRhT%2BJJICmkh%2BsBi%2BrbPqCOmndIg5yI8PLuuD6z3kd1\"}]}"
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=MEOHY05%2B6nVuIhZWyaFz%2FZBY3w6guSdEBeXIWRdOGGf5UMJW%2FKlMZeI1VWcEHsmtqXx6%2FzkvqltU5jkMhQ3U0WKz%2BM1MhLlZFF157oZIpknH5Nf4jaI3yPU52%2BFw%2BIaR\"}]}"
           ],
           "nel": [
             "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
@@ -254,7 +254,7 @@
             "cloudflare"
           ],
           "cf-ray": [
-            "a72ec933c86887c0-SIN"
+            "a72ed674cbd181aa-SIN"
           ],
           "alt-svc": [
             "h3=\":443\"; ma=86400"
@@ -339,7 +339,7 @@
         "status": 200,
         "headers": {
           "date": [
-            "Fri, 01 Jan 2027 04:29:57 GMT"
+            "Fri, 01 Jan 2027 04:39:00 GMT"
           ],
           "content-type": [
             "text/html; charset=utf-8"
@@ -348,7 +348,7 @@
             "close"
           ],
           "report-to": [
-            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=rw6ca%2BGxr56Zq3kejnnfU4JxeiXIL10RQWb05EniXv%2FwyaVpp%2BxkO%2BdwSkgQ4jchfrFTjxOngV%2BywzWiYSJOLjN0PutIs9mQjl7ubfoB8jDaXTlWOxv3xqUe9LF8cBW1vccFuQ%3D%3D\"}]}"
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=5BdvP%2BXqJX2kC3DWiw8f88FX4%2B1IJSoxJn5MNsy%2FM51nFyXufTmu3mZh8257E9LSWQhbP1x%2FBhLs7g9tdx6560hl%2BjJhUEu4mNWA9gcsX9KUiezucQ4Qunc%2BA7JIyzYnKGFEJw%3D%3D\"}]}"
           ],
           "nel": [
             "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
@@ -372,10 +372,10 @@
             "DYNAMIC"
           ],
           "server-timing": [
-            "cfCacheStatus;desc=\"DYNAMIC\", cfEdge;dur=17,cfOrigin;dur=41"
+            "cfCacheStatus;desc=\"DYNAMIC\", cfEdge;dur=31,cfOrigin;dur=48"
           ],
           "cf-ray": [
-            "a72ec9344fd42f55-SIN"
+            "a72ed6753c298362-SIN"
           ],
           "alt-svc": [
             "h3=\":443\"; ma=86400"
@@ -461,7 +461,7 @@
         "status": 200,
         "headers": {
           "date": [
-            "Fri, 01 Jan 2027 04:29:58 GMT"
+            "Fri, 01 Jan 2027 04:39:01 GMT"
           ],
           "content-type": [
             "image/jpeg"
@@ -500,10 +500,10 @@
             "bytes"
           ],
           "cf-cache-status": [
-            "MISS"
+            "REVALIDATED"
           ],
           "cf-ray": [
-            "a72ec9366ff2c4d4-SIN"
+            "a72ed6779b4bde12-SIN"
           ],
           "alt-svc": [
             "h3=\":443\"; ma=86400"
@@ -587,7 +587,7 @@
         "status": 301,
         "headers": {
           "date": [
-            "Fri, 01 Jan 2027 04:29:58 GMT"
+            "Fri, 01 Jan 2027 04:39:01 GMT"
           ],
           "content-type": [
             "text/html; charset=UTF-8"
@@ -596,13 +596,13 @@
             "close"
           ],
           "server-timing": [
-            "cfEdge;dur=14,cfOrigin;dur=0"
+            "cfEdge;dur=4,cfOrigin;dur=0"
           ],
           "location": [
             "https://www.digikedai.com/"
           ],
           "report-to": [
-            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=0z8HHC4i0%2FOD4dOW7FJrklocduH6XBiYEjOXHBmX8xLG5C67YikF6sQLZTmv8zWM%2FhEV%2FprCECTlLqQY0FN1sh6foiuKsmutkmzO3f6nCxBez7WXqFo%2F%2FqRBAM6qINmd\"}]}"
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=iW8XwTvYjhtRai7fm%2FLjFWdFvuvmQjxxd%2FiOjBWZR366zC8HG1ZHCw06Ogsen2gtH%2BUeRMGj%2B8p%2B0394YFx%2BiObzohQgoi7d1x16yZUIUoLFhFFGhnNbg6o7WZEjykPW\"}]}"
           ],
           "nel": [
             "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
@@ -611,7 +611,7 @@
             "cloudflare"
           ],
           "cf-ray": [
-            "a72ec9381e2b70ad-SIN"
+            "a72ed6782a983fbc-SIN"
           ],
           "alt-svc": [
             "h3=\":443\"; ma=86400"
@@ -695,7 +695,7 @@
         "status": 200,
         "headers": {
           "date": [
-            "Fri, 01 Jan 2027 04:29:58 GMT"
+            "Fri, 01 Jan 2027 04:39:01 GMT"
           ],
           "content-type": [
             "text/html; charset=utf-8"
@@ -704,7 +704,7 @@
             "close"
           ],
           "report-to": [
-            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=904yrsW8WiCNffMd9QTpjVeljfBdXnJnmiBfwXukjpeEDOk1oU%2FcK%2BrrrAu0ob2p0eChOW459uVkfdQ%2BC4KyhV%2BMyHDGYkpnMdiAqVqa3l110Ad7sl2zLClwrF6rcqlrvLQ7JA%3D%3D\"}]}"
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=U0hLXHgyAhUvcLLb5wwt6A%2FTojtqcKarxFCbInzo%2Bu9vuaWc3lvj377NxX2MKF9ncV5l5%2BRpEaWeSAS01KCSBSLxFv%2FlpWJa58M4anUL8KsBKiQwZ3JVClFurRP6PlcGUbO%2FIA%3D%3D\"}]}"
           ],
           "nel": [
             "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
@@ -728,10 +728,10 @@
             "DYNAMIC"
           ],
           "server-timing": [
-            "cfCacheStatus;desc=\"DYNAMIC\", cfEdge;dur=19,cfOrigin;dur=38"
+            "cfCacheStatus;desc=\"DYNAMIC\", cfEdge;dur=18,cfOrigin;dur=39"
           ],
           "cf-ray": [
-            "a72ec9387a57fb70-SIN"
+            "a72ed6788c144993-SIN"
           ],
           "alt-svc": [
             "h3=\":443\"; ma=86400"
@@ -817,7 +817,7 @@
         "status": 301,
         "headers": {
           "date": [
-            "Fri, 01 Jan 2027 04:29:58 GMT"
+            "Fri, 01 Jan 2027 04:39:01 GMT"
           ],
           "content-type": [
             "text/html; charset=UTF-8"
@@ -829,13 +829,13 @@
             "close"
           ],
           "server-timing": [
-            "cfEdge;dur=15,cfOrigin;dur=0"
+            "cfEdge;dur=29,cfOrigin;dur=0"
           ],
           "location": [
             "https://www.digikedai.com/"
           ],
           "report-to": [
-            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Q8HtdrOZv3qYpUaymqRjIGnYDySL348yYeDuDdZxdafJ1UFUhuaKmJPqPURCaLX%2BaFVTZSCSYMIdqGvBnlXksWS1YEwns8sFuDniOQEee%2Forqb6%2FRXKWu8rye17QPYlQ\"}]}"
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=A0ver%2BbFlJY8pje1hMTneFSJrpp8e8Xwvb6SVqa3isxvfnPg0aYaWvyPA%2B72TWiPmxcIkpGZYmL42y6o1FFd1ZYHCRgRu%2BXWJfc6I469XvK7FipI5feviMWG8aKT2ChU\"}]}"
           ],
           "nel": [
             "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
@@ -844,7 +844,7 @@
             "cloudflare"
           ],
           "cf-ray": [
-            "a72ec9393ce95f84-SIN"
+            "a72ed6793a4640b8-SIN"
           ],
           "alt-svc": [
             "h3=\":443\"; ma=86400"
@@ -930,7 +930,7 @@
         "status": 200,
         "headers": {
           "date": [
-            "Fri, 01 Jan 2027 04:29:58 GMT"
+            "Fri, 01 Jan 2027 04:39:01 GMT"
           ],
           "content-type": [
             "text/html; charset=utf-8"
@@ -945,7 +945,7 @@
             "nosniff"
           ],
           "report-to": [
-            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Y%2BS3AGW8aRGA1GF9uON6HbDfyuW3bo6umTVNG7qtR9rwnqCtm1ivOCpmGscz9OCfrHyHHIy5K6%2B7bget5yaYNjO506y3DrDWIfyC7sQ5jGTMxP4Yt9mObu0RxNw7rTK4aItsyQ%3D%3D\"}]}"
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=mQxwZYgWL5ovfUuMLRDutY9ovp7LAqezPQ0gphhQJXGBRPaY%2BTtmUHhuf0gZHU6q%2F0Z4kHTXpA9rpU%2BlO%2FSwTzu%2B6i4EIzrU%2FeOjdNdDiuvfogCHVF6L9RaK2YtQpNI0waSPbQ%3D%3D\"}]}"
           ],
           "nel": [
             "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
@@ -963,7 +963,7 @@
             "accept-encoding"
           ],
           "server-timing": [
-            "cfCacheStatus;desc=\"DYNAMIC\", cfEdge;dur=18,cfOrigin;dur=42"
+            "cfCacheStatus;desc=\"DYNAMIC\", cfEdge;dur=20,cfOrigin;dur=38"
           ],
           "server": [
             "cloudflare"
@@ -975,7 +975,7 @@
             "br"
           ],
           "cf-ray": [
-            "a72ec939991efe01-SIN"
+            "a72ed679c88df93e-SIN"
           ],
           "alt-svc": [
             "h3=\":443\"; ma=86400"
@@ -1213,7 +1213,7 @@
         "status": 200,
         "headers": {
           "date": [
-            "Fri, 01 Jan 2027 04:29:58 GMT"
+            "Fri, 01 Jan 2027 04:39:01 GMT"
           ],
           "content-type": [
             "text/html; charset=utf-8"
@@ -1228,7 +1228,7 @@
             "nosniff"
           ],
           "report-to": [
-            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=rGUkN41EvhKZoOotagIO7ZKxHQ1%2B4IJcWIqsIbOrasHNLgMPD%2F7XDQe7xqsYJ%2FJnhVJenG7ElFgUuuZuaTN9td7USyqgwnTSPdkq7dhHXNtLf%2BNWW8aV2RSIoJmEEMxnG2Fw6g%3D%3D\"}]}"
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=dwW898Cwu2vYrn0MFcP9i57cYqnR3y6zcsEYFQBe3qsnfcWP%2FBRrkBCjRDsQ9l4aLsXg6wNbAnyrIpmco4xH9zthtPuYh1YmPsswrdb8hMGIPPWuY3Ls0qr57idmwdk6oR4Haw%3D%3D\"}]}"
           ],
           "nel": [
             "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
@@ -1243,7 +1243,7 @@
             "strict-origin-when-cross-origin"
           ],
           "server-timing": [
-            "cfCacheStatus;desc=\"DYNAMIC\", cfEdge;dur=31,cfOrigin;dur=37"
+            "cfCacheStatus;desc=\"DYNAMIC\", cfEdge;dur=29,cfOrigin;dur=80"
           ],
           "server": [
             "cloudflare"
@@ -1252,7 +1252,7 @@
             "DYNAMIC"
           ],
           "cf-ray": [
-            "a72ec9357e44fd02-SIN"
+            "a72ed6769e51a3e0-SIN"
           ],
           "alt-svc": [
             "h3=\":443\"; ma=86400"
@@ -1326,7 +1326,7 @@
       "body": "<!DOCTYPE html><html lang=\"en\" data-langpage=\"0\"> <head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Digital Courses, Ebooks &amp; Comic Libraries MY · DigiKedai</title><meta name=\"description\" content=\"Browse digital course bundles, ebook libraries, comics, and templates in Malaysia. One-time payment, no auto-renewal, and direct browser access.\"><link rel=\"icon\" href=\"/favicon.ico\" sizes=\"32x32\"><link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/favicon-32x32.png\"><link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/favicon-192x192.png\"><link rel=\"apple-touch-icon\" href=\"/favicon-180x180.png\"><link rel=\"canonical\" href=\"https://www.digikedai.com/\"><link rel=\"alternate\" hreflang=\"zh\" href=\"https://www.digikedai.com/zh/\"><link rel=\"alternate\" hreflang=\"en\" href=\"https://www.digikedai.com/\"><link rel=\"alternate\" hreflang=\"ms\" href=\"https://www.digikedai.com/ms/\"><link rel=\"alternate\" hreflang=\"x-default\" href=\"https://www.digikedai.com/\"><meta property=\"og:type\" content=\"website\"><meta property=\"og:site_name\" content=\"DigiKedai\"><meta property=\"og:title\" content=\"Digital Courses, Ebooks &#38; Comic Libraries MY · DigiKedai\"><meta property=\"og:description\" content=\"Browse digital course bundles, ebook libraries, comics, and templates in Malaysia. One-time payment, no auto-renewal, and direct browser access.\"><meta property=\"og:url\" content=\"https://www.digikedai.com/\"><meta property=\"og:image\" content=\"https://www.digikedai.com/og-en.jpg\"><meta property=\"og:image:width\" content=\"1200\"><meta property=\"og:image:height\" content=\"630\"><meta property=\"og:image:alt\" content=\"Digital Courses, Ebooks &#38; Comic Libraries MY · DigiKedai — DigiKedai\"><meta property=\"og:locale\" content=\"en_MY\"><meta name=\"twitter:card\" content=\"summary_large_image\"><meta name=\"twitter:title\" content=\"Digital Courses, Ebooks &#38; Comic Libraries MY · DigiKedai\"><meta name=\"twitter:description\" content=\"Browse digital course bundles, ebook libraries, comics, and templates in Malaysia. One-time payment, no auto-renewal, and direct browser access.\"><meta name=\"twitter:image\" content=\"https://www.digikedai.com/og-en.jpg\"><meta name=\"twitter:image:alt\" content=\"Digital Courses, Ebooks &#38; Comic Libraries MY · DigiKedai — DigiKedai\"><script>\n      // Browser-language auto-redirect — runs ONLY on the default (English) root\n      // pages (skipped via data-langpage on /zh/ /ms/ pages).\n      // Skips bots; skips visitors who picked a language manually (remembered in localStorage).\n      (function () {\n        try {\n          if (document.documentElement.getAttribute('data-langpage') === '1') return;\n          if (navigator.webdriver) return;\n          var saved = localStorage.getItem('dk-lang');\n          if (saved && saved !== 'en') { location.replace('/' + saved + '/'); return; }\n          if (saved === 'en') return;\n          var nav = navigator.languages || [navigator.language || 'en'];\n          var pref = 'en';\n          for (var i = 0; i < nav.length; i++) {\n            var l = (nav[i] || '').toLowerCase();\n            if (l.indexOf('zh') === 0) { pref = 'zh'; break; }\n            if (l.indexOf('en') === 0) { pref = 'en'; break; }\n            if (l.indexOf('ms') === 0) { pref = 'ms'; break; }\n          }\n          if (pref !== 'en') location.replace('/' + pref + '/');\n        } catch (e) {}\n      })();\n    </script><!-- Umami analytics (self-hosted) — dashboard: https://stats.hoelee.com --><script defer src=\"https://stats.hoelee.com/script.js\" data-website-id=\"61b57143-f3f4-4353-9ede-9c615146de84\" data-domains=\"www.digikedai.com,digikedai.com\"></script><!-- Site-wide structured data: Organization + WebSite, once per page.\n         Two separate blocks so each is a standalone node with a top-level\n         @type; set:html keeps the JSON unescaped (attribute escaping turns\n         spaces into &#x20; and breaks JSON.parse for crawlers). --><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"@id\":\"https://www.digikedai.com/#organization\",\"name\":\"DigiKedai\",\"url\":\"https://www.digikedai.com/\",\"logo\":\"https://www.digikedai.com/logo-512.png\",\"email\":\"support@digikedai.com\",\"areaServed\":\"MY\",\"sameAs\":[\"https://t.me/DigiKedaiBot\",\"https://t.me/DigiKedai\",\"https://shopee.com.my/digikedai\"]}</script><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"@id\":\"https://www.digikedai.com/#website\",\"name\":\"DigiKedai\",\"url\":\"https://www.digikedai.com/\",\"inLanguage\":[\"en\",\"zh\",\"ms\"],\"publisher\":{\"@id\":\"https://www.digikedai.com/#organization\"}}</script><!-- Per-page structured data (JSON-LD) — pages opt in via <Fragment slot=\"head\">.\n         Emitted with set:html so the JSON is NOT attribute-escaped (&#x20; would\n         break JSON.parse for crawlers). --><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"@id\":\"https://www.digikedai.com/#faq\",\"url\":\"https://www.digikedai.com/\",\"inLanguage\":\"en-MY\",\"isPartOf\":{\"@id\":\"https://www.digikedai.com/#website\"},\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"How do I buy?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Contact our admin for the checkout link to your chosen product on the matching marketplace, then pay. This site is an introduction only — all transactions happen on the platform and are protected by it.\"}},{\"@type\":\"Question\",\"name\":\"How soon is my account activated after payment?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Usually within minutes to a few hours — we send your username & password via platform Chat. Online daily 10am–11pm.\"}},{\"@type\":\"Question\",\"name\":\"Which devices can I use?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Any browser on phone, tablet or computer works directly — no app install. Supports online playback and downloads.\"}},{\"@type\":\"Question\",\"name\":\"Is this an official membership?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. We provide a private library service that bundles course materials for convenient one-stop learning — it is not an official membership or app benefit of Dedao, Ximalaya or similar platforms.\"}}]}</script><link rel=\"stylesheet\" href=\"/_astro/bundles.COYqYMkP.css\"></head> <body> <header class=\"site-header\" data-astro-cid-p4mu7pxp> <div class=\"wrap\" data-astro-cid-p4mu7pxp> <a class=\"logo\" href=\"/\" aria-label=\"DigiKedai\" data-astro-cid-p4mu7pxp> <img src=\"/logo-512.png\" alt=\"DigiKedai\" width=\"60\" height=\"60\" class=\"logo-img\" data-astro-cid-p4mu7pxp> </a> <button class=\"nav-burger\" aria-label=\"Open menu\" onclick=\"document.querySelector('.main-nav').classList.toggle('open')\" data-astro-cid-p4mu7pxp>☰</button> <nav class=\"main-nav\" data-astro-cid-p4mu7pxp> <a href=\"/\" class=\"active\" data-astro-cid-p4mu7pxp>Home</a><a href=\"/bundles/\" data-astro-cid-p4mu7pxp>Bundles</a><a href=\"/products/\" data-astro-cid-p4mu7pxp>All Products</a><a href=\"/free/\" data-astro-cid-p4mu7pxp>Free Trial</a><a href=\"/help/\" data-astro-cid-p4mu7pxp>Help</a> <a class=\"btn-tg\" href=\"https://t.me/DigiKedai\" target=\"_blank\" rel=\"noopener\" data-astro-cid-p4mu7pxp> <svg viewBox=\"0 0 32 32\" data-astro-cid-p4mu7pxp><path d=\"M29.7 4.3 2.9 14.8c-1.1.4-1.1 1.9 0 2.4l6.6 2.5 2.5 7.9c.3 1 1.6 1.3 2.4.6l3.7-3.4 6.8 5c.9.7 2.2.2 2.4-.9l4-22.6c.3-1.4-1.1-2.5-2.4-2zM11.6 18.9l13.1-8.1c.4-.3.9.3.5.6l-10.9 10-.4 4.2-2.3-6.7z\" data-astro-cid-p4mu7pxp></path></svg> 📢 New arrivals </a> <span class=\"lang-switch\" role=\"group\" aria-label=\"Language\" data-astro-cid-p4mu7pxp> <a class=\"lang-btn current\" data-lang=\"en\" title=\"English\" href=\"/\" onclick=\"try{localStorage.setItem('dk-lang','en')}catch(e){}\" data-astro-cid-p4mu7pxp>English</a><a class=\"lang-btn\" data-lang=\"ms\" title=\"BM\" href=\"/ms/\" onclick=\"try{localStorage.setItem('dk-lang','ms')}catch(e){}\" data-astro-cid-p4mu7pxp>BM</a><a class=\"lang-btn\" data-lang=\"zh\" title=\"中文\" href=\"/zh/\" onclick=\"try{localStorage.setItem('dk-lang','zh')}catch(e){}\" data-astro-cid-p4mu7pxp>中文</a> </span> </nav> </div> </header> <a class=\"tg-float\" aria-label=\"Telegram @DigiKedaiBot\" href=\"https://t.me/DigiKedaiBot\" target=\"_blank\" rel=\"noopener\" data-astro-cid-p4mu7pxp> <svg viewBox=\"0 0 32 32\" data-astro-cid-p4mu7pxp><path d=\"M29.7 4.3 2.9 14.8c-1.1.4-1.1 1.9 0 2.4l6.6 2.5 2.5 7.9c.3 1 1.6 1.3 2.4.6l3.7-3.4 6.8 5c.9.7 2.2.2 2.4-.9l4-22.6c.3-1.4-1.1-2.5-2.4-2zM11.6 18.9l13.1-8.1c.4-.3.9.3.5.6l-10.9 10-.4 4.2-2.3-6.7z\" data-astro-cid-p4mu7pxp></path></svg> </a>  <main>    <section class=\"hero\"> <!-- Batch 1 (design plan 1.3): ONE h1 for the whole page + first-fold\n         search. Desktop keeps the banner artwork (whose copy is baked in) and\n         therefore hides this text visually; mobile shows it as real text. --> <div class=\"wrap hero-cols\"> <div class=\"hero-lead\"> <h1 class=\"hero-h1\">Malaysia&#39;s digital store for courses, ebooks, comics &amp; more</h1> <p class=\"hero-sub\">Curated courses and ebook libraries in one account — open in any browser. One-time payment, no auto-renewal.</p> <form class=\"hero-search\" action=\"/products/\" method=\"get\" role=\"search\"> <input type=\"search\" name=\"q\" placeholder=\"Search courses, ebooks, comics or SKU…\" aria-label=\"Search courses, ebooks, comics or SKU…\" autocomplete=\"off\"> <button class=\"btn\" type=\"submit\">Search</button> </form> </div> <!-- Desktop / tablet: left column continues the lead (CTAs + category\n           chips), right column = three REAL products (consultant R2-07). --> <div class=\"hero-desktop\"> <!-- 2026-10-16: the burned-text hero-*.jpg is retired (consultant R2-07) — it\n           carried the old SaaS line and fought the real H1 next to it, and cost\n           ~340 KB. The right side now shows three REAL products instead. --> <div class=\"hero-actions\"> <div class=\"hero-cta\"> <a class=\"btn\" href=\"/products/\">Browse All Products</a> <a class=\"btn secondary\" href=\"/free/\">Free Trial</a> </div> <div class=\"hero-chips\" aria-label=\"Explore Categories\"> <a class=\"chip\" href=\"/products/category/platforms/\">Platform Mega-Bundles</a><a class=\"chip\" href=\"/products/category/my-teachers/\">Malaysian Trainers</a><a class=\"chip\" href=\"/products/category/skills/\">Skills · Lifestyle</a><a class=\"chip\" href=\"/products/category/books-zh/\">Chinese Ebooks</a><a class=\"chip\" href=\"/products/category/books-en/\">English Ebooks</a><a class=\"chip\" href=\"/products/category/comics-tw/\">Taiwan · CN Graphic · Book-Format Comics</a> <a class=\"chip\" href=\"/products/\">All →</a> </div> </div> </div> <div class=\"hero-picks\" aria-label=\"Featured picks\"> <a class=\"pitem hpick\" href=\"/products/chd01/\"> <div class=\"pitem-img-wrap\"> <img src=\"https://cdn.digikedai.com/shopee/class/chd01-1.jpg\" alt=\"混沌学园 全平台（9 大系列全含）\" loading=\"eager\" decoding=\"async\" width=\"360\" height=\"360\" class=\"pitem-img\" onerror=\"this.style.display='none'\"> </div> <div class=\"pitem-body\"> <div class=\"name\">混沌学园 全平台（9 大系列全含）</div> <div class=\"price-row\"><div class=\"price\">RM 199</div></div> </div> </a><a class=\"pitem hpick\" href=\"/products/czh03/\"> <div class=\"pitem-img-wrap\"> <img src=\"https://cdn.digikedai.com/shopee/class/czh03-1.jpg\" alt=\"技能全家桶（烘培+小吃+学校+盆景）\" loading=\"eager\" decoding=\"async\" width=\"360\" height=\"360\" class=\"pitem-img\" onerror=\"this.style.display='none'\"> </div> <div class=\"pitem-body\"> <div class=\"name\">技能全家桶（烘培+小吃+学校+盆景）</div> <div class=\"price-row\"><div class=\"price\">RM 39</div></div> </div> </a><a class=\"pitem hpick\" href=\"/products/bbt01/\"> <div class=\"pitem-img-wrap\"> <img src=\"https://cdn.digikedai.com/shopee/book/bbt01-1.jpg\" alt=\"大马课本全家桶（Peralihan+Tahun1-6+Tingkatan1-5）\" loading=\"eager\" decoding=\"async\" width=\"360\" height=\"360\" class=\"pitem-img\" onerror=\"this.style.display='none'\"> </div> <div class=\"pitem-body\"> <div class=\"name\">大马课本全家桶（Peralihan+Tahun1-6+Tingkatan1-5）</div> <div class=\"price-row\"><div class=\"price\">RM 39</div></div> </div> </a> </div> </div><!-- /hero-cols --> <!-- Mobile hero (≤720px): the text is above; here the trust line, both CTAs\n         and a swipeable strip of REAL product cards, so the first fold shows\n         actual products instead of a 485px-tall decorative image. --> <div class=\"wrap hero-mobile\"> <p class=\"hm-trust\"> <span>✓ Account sent via platform chat within minutes to hours after payment</span> <span>✓ Works in any browser on phone, tablet or PC — no app needed</span> <span>✓ One price covers everything — no hidden extra charges</span> </p> <div class=\"hm-cta\"> <a class=\"btn\" href=\"/products/\">Browse All Products</a> <a class=\"btn secondary\" href=\"/free/\">Free Trial</a> </div> <h2 class=\"hm-strip-h2\">Featured picks</h2> <div class=\"hm-strip\"> <a class=\"hm-card\" href=\"/products/chd01/\"> <img src=\"https://cdn.digikedai.com/shopee/class/chd01-1.jpg\" alt=\"混沌学园 全平台（9 大系列全含）\" width=\"360\" height=\"360\" loading=\"eager\" decoding=\"async\"> <span class=\"hm-card-name\">混沌学园 全平台（9 大系列全含）</span> <span class=\"hm-card-price\">RM 199</span> </a><a class=\"hm-card\" href=\"/products/czh03/\"> <img src=\"https://cdn.digikedai.com/shopee/class/czh03-1.jpg\" alt=\"技能全家桶（烘培+小吃+学校+盆景）\" width=\"360\" height=\"360\" loading=\"lazy\" decoding=\"async\"> <span class=\"hm-card-name\">技能全家桶（烘培+小吃+学校+盆景）</span> <span class=\"hm-card-price\">RM 39</span> </a><a class=\"hm-card\" href=\"/products/bbt01/\"> <img src=\"https://cdn.digikedai.com/shopee/book/bbt01-1.jpg\" alt=\"大马课本全家桶（Peralihan+Tahun1-6+Tingkatan1-5）\" width=\"360\" height=\"360\" loading=\"lazy\" decoding=\"async\"> <span class=\"hm-card-name\">大马课本全家桶（Peralihan+Tahun1-6+Tingkatan1-5）</span> <span class=\"hm-card-price\">RM 39</span> </a><a class=\"hm-card\" href=\"/products/bed01/\"> <img src=\"https://cdn.digikedai.com/shopee/book/bed01-1.jpg\" alt=\"Dummies 指南系列 436 本\" width=\"360\" height=\"360\" loading=\"lazy\" decoding=\"async\"> <span class=\"hm-card-name\">Dummies 指南系列 436 本</span> <span class=\"hm-card-price\">RM 39</span> </a><a class=\"hm-card\" href=\"/products/cmy27/\"> <img src=\"https://cdn.digikedai.com/shopee/class/cmy27-1.jpg\" alt=\"MY·OE Jason 6k course\" width=\"360\" height=\"360\" loading=\"lazy\" decoding=\"async\"> <span class=\"hm-card-name\">MY·OE Jason 6k course</span> <span class=\"hm-card-price\">RM 29</span> </a><a class=\"hm-card\" href=\"/products/chb01/\"> <img src=\"https://cdn.digikedai.com/shopee/class/chb01-1.jpg?v=20261126\" alt=\"烘焙教程大全 面包蛋糕裱花饼干月饼 视频+配方合集 浏览器看可下载\" width=\"360\" height=\"360\" loading=\"lazy\" decoding=\"async\"> <span class=\"hm-card-name\">烘焙教程大全 面包蛋糕裱花饼干月饼 视频+配方合集 浏览器看可下载</span> <span class=\"hm-card-price\">RM 29</span> </a> </div> </div> </section>  <section class=\"section trust-band\" id=\"why-buy\"> <div class=\"wrap trust-grid\"> <div class=\"trust-item\"> <span class=\"trust-ic\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l2.2 4.6L19 8.3l-3.5 3.4.8 4.8L12 14l-4.3 2.5.8-4.8L5 8.3l4.8-.7L12 3z\"/></svg></span> <p>Account sent via platform chat within minutes to hours after payment</p> </div><div class=\"trust-item\"> <span class=\"trust-ic\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5a6 6 0 0 0-6 6c0 1.5.5 2.8 1.4 3.9L3 18l3-.6a6 6 0 0 0 3.3 1c.5 0 1-.1 1.4-.2\"/><path d=\"M21 15a6 6 0 0 0-6-6\"/></svg></span> <p>Works in any browser on phone, tablet or PC — no app needed</p> </div><div class=\"trust-item\"> <span class=\"trust-ic\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/></svg></span> <p>One price covers everything — no hidden extra charges</p> </div> </div> </section>  <section class=\"section\" id=\"explore\"> <div class=\"wrap\"> <div class=\"section-head\"> <h2>Explore Categories</h2> <a href=\"/products/\" class=\"head-link\">View full catalogue →</a> </div> <div class=\"discover-grid\"> <a class=\"disc-tile has-thumb\" href=\"/products/category/bundles/\"> <span class=\"disc-thumb\" aria-hidden=\"true\"> <img src=\"/media/cat/bundles-sq-v1.webp\" alt=\"\" width=\"512\" height=\"512\" loading=\"lazy\" decoding=\"async\"> </span> <span class=\"disc-t\"> <strong>Bundles · Packs</strong> <small>Multi-course packs, cheapest per course</small> <small class=\"disc-n\">3</small> </span> </a><a class=\"disc-tile has-thumb\" href=\"/products/category/platforms/\"> <span class=\"disc-thumb\" aria-hidden=\"true\"> <img src=\"/media/cat/platforms-sq-v1.webp\" alt=\"\" width=\"512\" height=\"512\" loading=\"lazy\" decoding=\"async\"> </span> <span class=\"disc-t\"> <strong>Platform Mega-Bundles</strong> <small>Dedao / Ximalaya / Fan Deng / Hundun etc.</small> <small class=\"disc-n\">49</small> </span> </a><a class=\"disc-tile has-thumb\" href=\"/products/category/my-teachers/\"> <span class=\"disc-thumb\" aria-hidden=\"true\"> <img src=\"/media/cat/my-teachers-sq-v1.webp\" alt=\"\" width=\"512\" height=\"512\" loading=\"lazy\" decoding=\"async\"> </span> <span class=\"disc-t\"> <strong>Malaysian Trainers</strong> <small>Local trainers · taught in Chinese</small> <small class=\"disc-n\">55</small> </span> </a><a class=\"disc-tile has-thumb\" href=\"/products/category/skills/\"> <span class=\"disc-thumb\" aria-hidden=\"true\"> <img src=\"/media/cat/skills-sq-v1.webp\" alt=\"\" width=\"512\" height=\"512\" loading=\"lazy\" decoding=\"async\"> </span> <span class=\"disc-t\"> <strong>Skills · Lifestyle</strong> <small>Baking / Street food / School materials / Bonsai</small> <small class=\"disc-n\">43</small> </span> </a><a class=\"disc-tile has-thumb\" href=\"/products/category/english-finance/\"> <span class=\"disc-thumb\" aria-hidden=\"true\"> <img src=\"/media/cat/english-finance-sq-v1.webp\" alt=\"\" width=\"512\" height=\"512\" loading=\"lazy\" decoding=\"async\"> </span> <span class=\"disc-t\"> <strong>English · Wealth</strong> <small>English / Private Class / Forex</small> <small class=\"disc-n\">19</small> </span> </a><a class=\"disc-tile has-thumb\" href=\"/products/category/cn-teachers/\"> <span class=\"disc-thumb\" aria-hidden=\"true\"> <img src=\"/media/cat/cn-teachers-sq-v1.webp\" alt=\"\" width=\"512\" height=\"512\" loading=\"lazy\" decoding=\"async\"> </span> <span class=\"disc-t\"> <strong>China Master Classes</strong> <small>Hand-picked Chinese master classes</small> <small class=\"disc-n\">2</small> </span> </a><a class=\"disc-tile has-thumb\" href=\"/products/category/books-zh/\"> <span class=\"disc-thumb\" aria-hidden=\"true\"> <img src=\"/media/cat/books-zh-sq-v1.webp\" alt=\"\" width=\"512\" height=\"512\" loading=\"lazy\" decoding=\"async\"> </span> <span class=\"disc-t\"> <strong>Chinese Ebooks</strong> <small>Textbooks / novels / medical / feng shui / kids library — TXT · PDF · MOBI</small> <small class=\"disc-n\">54</small> </span> </a><a class=\"disc-tile has-thumb\" href=\"/products/category/books-en/\"> <span class=\"disc-thumb\" aria-hidden=\"true\"> <img src=\"/media/cat/books-en-sq-v1.webp\" alt=\"\" width=\"512\" height=\"512\" loading=\"lazy\" decoding=\"async\"> </span> <span class=\"disc-t\"> <strong>English Ebooks</strong> <small>Kindle libraries / Dummies / picture books / business &amp; fiction</small> <small class=\"disc-n\">20</small> </span> </a><a class=\"disc-tile has-thumb\" href=\"/products/category/book-bundles/\"> <span class=\"disc-thumb\" aria-hidden=\"true\"> <img src=\"/media/cat/book-bundles-sq-v1.webp\" alt=\"\" width=\"512\" height=\"512\" loading=\"lazy\" decoding=\"async\"> </span> <span class=\"disc-t\"> <strong>Ebook Bundles</strong> <small>Chinese &amp; English libraries packed together — cheaper than buying alone</small> <small class=\"disc-n\">9</small> </span> </a><a class=\"disc-tile has-thumb\" href=\"/products/category/comics-bundles/\"> <span class=\"disc-thumb\" aria-hidden=\"true\"> <img src=\"/media/cat/comics-bundles-sq-v1.webp\" alt=\"\" width=\"512\" height=\"512\" loading=\"lazy\" decoding=\"async\"> </span> <span class=\"disc-t\"> <strong>Comic Bundles · Packs</strong> <small>Chinese / Japanese / English comic libraries packed</small> <small class=\"disc-n\">11</small> </span> </a><a class=\"disc-tile has-thumb\" href=\"/products/category/comics-hk/\"> <span class=\"disc-thumb\" aria-hidden=\"true\"> <img src=\"/media/cat/comics-hk-sq-v1.webp\" alt=\"\" width=\"512\" height=\"512\" loading=\"lazy\" decoding=\"async\"> </span> <span class=\"disc-t\"> <strong>Hong Kong Comics</strong> <small>Ma Wing-shing / Wong Yuk-long / Khoo Fuk-lung / Cheng Kin-wo</small> <small class=\"disc-n\">12</small> </span> </a><a class=\"disc-tile has-thumb\" href=\"/products/category/comics-jp/\"> <span class=\"disc-thumb\" aria-hidden=\"true\"> <img src=\"/media/cat/comics-jp-sq-v1.webp\" alt=\"\" width=\"512\" height=\"512\" loading=\"lazy\" decoding=\"async\"> </span> <span class=\"disc-t\"> <strong>Japanese Manga</strong> <small>Dragon Ball / Saint Seiya / Vagabond &amp; more</small> <small class=\"disc-n\">10</small> </span> </a><a class=\"disc-tile has-thumb\" href=\"/products/category/comics-en/\"> <span class=\"disc-thumb\" aria-hidden=\"true\"> <img src=\"/media/cat/comics-en-sq-v1.webp\" alt=\"\" width=\"512\" height=\"512\" loading=\"lazy\" decoding=\"async\"> </span> <span class=\"disc-t\"> <strong>English Comics</strong> <small>Watchmen / The Walking Dead / Sin City</small> <small class=\"disc-n\">4</small> </span> </a><a class=\"disc-tile has-thumb\" href=\"/products/category/comics-multi/\"> <span class=\"disc-thumb\" aria-hidden=\"true\"> <img src=\"/media/cat/comics-multi-sq-v1.webp\" alt=\"\" width=\"512\" height=\"512\" loading=\"lazy\" decoding=\"async\"> </span> <span class=\"disc-t\"> <strong>Multi-format Editions</strong> <small>Slam Dunk / One Piece / Conan — buy once, every format</small> <small class=\"disc-n\">8</small> </span> </a><a class=\"disc-tile has-thumb\" href=\"/products/category/comics-tw/\"> <span class=\"disc-thumb\" aria-hidden=\"true\"> <img src=\"/media/cat/comics-tw-sq-v1.webp\" alt=\"\" width=\"512\" height=\"512\" loading=\"lazy\" decoding=\"async\"> </span> <span class=\"disc-t\"> <strong>Taiwan · CN Graphic · Book-Format Comics</strong> <small>Taiwan manga / CN graphic novels / ebook-format comics</small> <small class=\"disc-n\">49</small> </span> </a><a class=\"disc-tile has-thumb\" href=\"/products/category/comics-learn/\"> <span class=\"disc-thumb\" aria-hidden=\"true\"> <img src=\"/media/cat/comics-learn-sq-v1.webp\" alt=\"\" width=\"512\" height=\"512\" loading=\"lazy\" decoding=\"async\"> </span> <span class=\"disc-t\"> <strong>Comic Learning</strong> <small>Drawing tutorials / science &amp; knowledge comics</small> <small class=\"disc-n\">2</small> </span> </a> </div> </div> </section>  <section class=\"section alt\" id=\"bundles\"> <div class=\"wrap\"> <div class=\"section-head\"> <h2>Featured Bundles · Best value</h2> <a href=\"/bundles/\" class=\"head-link\">All bundles →</a> </div> <div class=\"bundle-grid\"> <div class=\"card bundle-card\"> <span class=\"tag\">Bundle</span> <h3>技能全家桶（烘培+小吃+学校+盆景）</h3> <p>Bonus pack included · all unlocked in one account</p> <div class=\"card-foot\"> <div> <div class=\"price\">RM 39</div> <div class=\"meta\">CZH03 · 245.3G+</div> </div> <a class=\"btn small\" href=\"https://t.me/DigiKedaiBot\" target=\"_blank\" rel=\"noopener nofollow\" aria-label=\"Contact admin to buy 技能全家桶（烘培+小吃+学校+盆景）\">Contact admin to buy</a> </div> </div><div class=\"card bundle-card\"> <span class=\"tag\">Bundle</span> <h3>全家桶（B+C 全部单课 + 赠品）</h3> <p>Bonus pack included · all unlocked in one account</p> <div class=\"card-foot\"> <div> <div class=\"price\">RM 199</div> <div class=\"meta\">CZH01 · 456G+</div> </div> <a class=\"btn small\" href=\"https://t.me/DigiKedaiBot\" target=\"_blank\" rel=\"noopener nofollow\" aria-label=\"Contact admin to buy 全家桶（B+C 全部单课 + 赠品）\">Contact admin to buy</a> </div> </div><div class=\"card bundle-card\"> <span class=\"tag\">Bundle</span> <h3>超级全家桶（A 平台级全部）</h3> <p>Bonus pack included · all unlocked in one account</p> <div class=\"card-foot\"> <div> <div class=\"price\">RM 499</div> <div class=\"meta\">CZH02 · 7.3T</div> </div> <a class=\"btn small\" href=\"https://t.me/DigiKedaiBot\" target=\"_blank\" rel=\"noopener nofollow\" aria-label=\"Contact admin to buy 超级全家桶（A 平台级全部）\">Contact admin to buy</a> </div> </div> </div> </div> </section> <section class=\"section\" id=\"featured\"> <div class=\"wrap\"> <div class=\"section-head\"> <h2>Featured Products</h2> <a href=\"/products/\" class=\"head-link\">All products →</a> </div> <div class=\"plist\"> <a class=\"pitem\" href=\"/products/chd01/\"> <div class=\"pitem-img-wrap\"> <img src=\"https://cdn.digikedai.com/shopee/class/chd01-1.jpg\" alt=\"混沌学园 全平台（9 大系列全含）\" loading=\"lazy\" decoding=\"async\" width=\"360\" height=\"360\" class=\"pitem-img\" onerror=\"this.style.display='none'\"> </div> <div class=\"pitem-body\"> <span class=\"type-badge\">Mixed</span> <div class=\"name\">混沌学园 全平台（9 大系列全含）</div> <div class=\"price\">RM 199</div> </div> </a><a class=\"pitem\" href=\"/products/czh03/\"> <div class=\"pitem-img-wrap\"> <img src=\"https://cdn.digikedai.com/shopee/class/czh03-1.jpg\" alt=\"技能全家桶（烘培+小吃+学校+盆景）\" loading=\"lazy\" decoding=\"async\" width=\"360\" height=\"360\" class=\"pitem-img\" onerror=\"this.style.display='none'\"> </div> <div class=\"pitem-body\"> <span class=\"type-badge\">Mixed</span> <div class=\"name\">技能全家桶（烘培+小吃+学校+盆景）</div> <div class=\"price\">RM 39</div> </div> </a><a class=\"pitem\" href=\"/products/bbt01/\"> <div class=\"pitem-img-wrap\"> <img src=\"https://cdn.digikedai.com/shopee/book/bbt01-1.jpg\" alt=\"大马课本全家桶（Peralihan+Tahun1-6+Tingkatan1-5）\" loading=\"lazy\" decoding=\"async\" width=\"360\" height=\"360\" class=\"pitem-img\" onerror=\"this.style.display='none'\"> </div> <div class=\"pitem-body\"> <span class=\"type-badge\">Ebook</span> <div class=\"name\">大马课本全家桶（Peralihan+Tahun1-6+Tingkatan1-5）</div> <div class=\"price\">RM 39</div> </div> </a><a class=\"pitem\" href=\"/products/bed01/\"> <div class=\"pitem-img-wrap\"> <img src=\"https://cdn.digikedai.com/shopee/book/bed01-1.jpg\" alt=\"Dummies 指南系列 436 本\" loading=\"lazy\" decoding=\"async\" width=\"360\" height=\"360\" class=\"pitem-img\" onerror=\"this.style.display='none'\"> </div> <div class=\"pitem-body\"> <span class=\"type-badge\">Ebook</span> <div class=\"name\">Dummies 指南系列 436 本</div> <div class=\"price\">RM 39</div> </div> </a><a class=\"pitem\" href=\"/products/cmy27/\"> <div class=\"pitem-img-wrap\"> <img src=\"https://cdn.digikedai.com/shopee/class/cmy27-1.jpg\" alt=\"MY·OE Jason 6k course\" loading=\"lazy\" decoding=\"async\" width=\"360\" height=\"360\" class=\"pitem-img\" onerror=\"this.style.display='none'\"> </div> <div class=\"pitem-body\"> <span class=\"type-badge\">Video</span> <div class=\"name\">MY·OE Jason 6k course</div> <div class=\"price\">RM 29</div> </div> </a><a class=\"pitem\" href=\"/products/chb01/\"> <div class=\"pitem-img-wrap\"> <img src=\"https://cdn.digikedai.com/shopee/class/chb01-1.jpg?v=20261126\" alt=\"烘焙教程大全 面包蛋糕裱花饼干月饼 视频+配方合集 浏览器看可下载\" loading=\"lazy\" decoding=\"async\" width=\"360\" height=\"360\" class=\"pitem-img\" onerror=\"this.style.display='none'\"> </div> <div class=\"pitem-body\"> <span class=\"type-badge\">Video</span> <div class=\"name\">烘焙教程大全 面包蛋糕裱花饼干月饼 视频+配方合集 浏览器看可下载</div> <div class=\"price\">RM 29</div> </div> </a><a class=\"pitem\" href=\"/products/cmc01/\"> <div class=\"pitem-img-wrap\"> <img src=\"https://cdn.digikedai.com/shopee/class/cmc01-1.jpg\" alt=\"论坛大师班 MasterClass 合集（155 课）\" loading=\"lazy\" decoding=\"async\" width=\"360\" height=\"360\" class=\"pitem-img\" onerror=\"this.style.display='none'\"> </div> <div class=\"pitem-body\"> <span class=\"type-badge\">Mixed</span> <div class=\"name\">论坛大师班 MasterClass 合集（155 课）</div> <div class=\"price\">RM 199</div> </div> </a><a class=\"pitem\" href=\"/products/czh01/\"> <div class=\"pitem-img-wrap\"> <img src=\"https://cdn.digikedai.com/shopee/class/czh01-1.jpg\" alt=\"全家桶（B+C 全部单课 + 赠品）\" loading=\"lazy\" decoding=\"async\" width=\"360\" height=\"360\" class=\"pitem-img\" onerror=\"this.style.display='none'\"> </div> <div class=\"pitem-body\"> <span class=\"type-badge\">Mixed</span> <div class=\"name\">全家桶（B+C 全部单课 + 赠品）</div> <div class=\"price\">RM 199</div> </div> </a><a class=\"pitem\" href=\"/products/bbk01/\"> <div class=\"pitem-img-wrap\"> <img src=\"https://cdn.digikedai.com/shopee/book/bbk01-1.jpg\" alt=\"儿童书库大包（儿童专区精选）\" loading=\"lazy\" decoding=\"async\" width=\"360\" height=\"360\" class=\"pitem-img\" onerror=\"this.style.display='none'\"> </div> <div class=\"pitem-body\"> <span class=\"type-badge\">Ebook</span> <div class=\"name\">儿童书库大包（儿童专区精选）</div> <div class=\"price\">RM 49</div> </div> </a> </div> </div> </section>   <section class=\"section\" id=\"why\"> <div class=\"wrap\"> <div class=\"section-head\"><h2>Why DigiKedai</h2></div> <div class=\"why-grid\"> <div class=\"why-item\"> <span class=\"why-ic\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l2.2 4.6L19 8.3l-3.5 3.4.8 4.8L12 14l-4.3 2.5.8-4.8L5 8.3l4.8-.7L12 3z\"/></svg></span> <div> <strong>Curated digital products</strong> <p>500+ curated resources, hand-picked</p> </div> </div><div class=\"why-item\"> <span class=\"why-ic\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 17l6-6 4 4 7-7M14 8h6v6\"/></svg></span> <div> <strong>Always growing</strong> <p>New types keep joining the catalogue</p> </div> </div><div class=\"why-item\"> <span class=\"why-ic\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/></svg></span> <div> <strong>One-stop discovery</strong> <p>Find everything from one entry point</p> </div> </div><div class=\"why-item\"> <span class=\"why-ic\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5a6 6 0 0 0-6 6c0 1.5.5 2.8 1.4 3.9L3 18l3-.6a6 6 0 0 0 3.3 1c.5 0 1-.1 1.4-.2\"/><path d=\"M21 15a6 6 0 0 0-6-6\"/></svg></span> <div> <strong>Find what you need fast</strong> <p>Clear categories, quick to locate</p> </div> </div><div class=\"why-item\"> <span class=\"why-ic\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg></span> <div> <strong>Many content types</strong> <p>Courses, ebooks, templates, AI &amp; more</p> </div> </div><div class=\"why-item\"> <span class=\"why-ic\" aria-hidden=\"true\"><svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 13l4 4 10-10\"/></svg></span> <div> <strong>Simple checkout</strong> <p>Contact admin — activated within minutes to hours</p> </div> </div> </div> </div> </section>  <section class=\"section alt\" id=\"free\"> <div class=\"wrap\"> <div class=\"free-band\"> <div> <h2>Try first, decide later</h2> <p>Preview real content free, RM0 activation, no obligation.</p> </div> <a class=\"btn secondary\" href=\"/free/\">All free samples →</a> </div> <div class=\"plist\" style=\"margin-top:22px;\"> <div class=\"pitem\"> <div class=\"pitem-body\"> <span class=\"type-badge\">Free</span> <div class=\"name\">免费试看 · 艺术设计书库（摄影/书法/设计绘画/建筑）</div> <div class=\"sku\">FREEBBA01</div> </div> </div><div class=\"pitem\"> <div class=\"pitem-body\"> <span class=\"type-badge\">Free</span> <div class=\"name\">免费试看 · 设计绘画书库（设计/绘画/美术教程）</div> <div class=\"sku\">FREEBBAD01</div> </div> </div><div class=\"pitem\"> <div class=\"pitem-body\"> <span class=\"type-badge\">Free</span> <div class=\"name\">免费试看 · 书法书库（毛笔/瘦金体/硬笔碑帖含视频）</div> <div class=\"sku\">FREEBBAF01</div> </div> </div> </div> </div> </section>  <section class=\"section\" id=\"how\"> <div class=\"wrap\"> <div class=\"section-head\"><h2>How to Buy &amp; Get Started</h2></div> <div class=\"how-layout\"> <div class=\"steps\"> <div class=\"step\"><h3>Order &amp; Pay</h3><p>Contact our admin to get the checkout link for your chosen product on the matching marketplace.</p></div> <div class=\"step\"><h3>Receive Account via Chat</h3><p>Within minutes to a few hours of payment, support sends your personal username & password via platform chat.</p></div> <div class=\"step\"><h3>Open in Browser &amp; Use</h3><p>Open the library site in any phone / tablet / computer browser. No app needed — stream online or download.</p></div> <div class=\"step\"><h3>Keep Using It</h3><p>Any future purchase is added to the same account — no new passwords to remember.</p></div> </div> <!-- batch 2 item 2.5: the delivery demo clip where the flow is explained --> <figure class=\"demo-inline\"> <video src=\"/media/delivery-demo.mp4\" poster=\"/media/delivery-poster.jpg\" width=\"720\" height=\"720\" autoplay loop muted playsinline preload=\"metadata\" aria-label=\"What delivery actually looks like\"></video> <figcaption>Real screen recording of the delivery site (login → browse → play → download). Third-party course content shown inside belongs to the shop&#39;s own purchased copy — it demonstrates the interface only and transfers no rights.</figcaption> </figure> </div> <p style=\"margin-top:18px;\"> <a href=\"/help/\" class=\"btn secondary small\">How to use after purchase (guide) →</a> </p> </div> </section>  <section class=\"section alt\"> <div class=\"wrap\"> <div class=\"section-head\"><h2>FAQ</h2><a href=\"/help/\" class=\"head-link\">More →</a></div> <div class=\"faq\" style=\"max-width:760px;\"> <details> <summary>How do I buy?</summary> <p>Contact our admin for the checkout link to your chosen product on the matching marketplace, then pay. This site is an introduction only — all transactions happen on the platform and are protected by it.</p> </details> <details> <summary>How soon is my account activated after payment?</summary> <p>Usually within minutes to a few hours — we send your username & password via platform Chat. Online daily 10am–11pm.</p> </details> <details> <summary>Which devices can I use?</summary> <p>Any browser on phone, tablet or computer works directly — no app install. Supports online playback and downloads.</p> </details> <details> <summary>Is this an official membership?</summary> <p>No. We provide a private library service that bundles course materials for convenient one-stop learning — it is not an official membership or app benefit of Dedao, Ximalaya or similar platforms.</p> </details> </div> </div> </section>  </main> <footer class=\"site-footer\" data-astro-cid-sz7xmlte> <div class=\"wrap\" data-astro-cid-sz7xmlte> <div class=\"cols\" data-astro-cid-sz7xmlte> <div data-astro-cid-sz7xmlte> <h4 data-astro-cid-sz7xmlte>DigiKedai</h4> <p style=\"color: var(--muted); font-size:.9rem; max-width:280px; margin:0;\" data-astro-cid-sz7xmlte> Malaysian digital store. Curated courses, ebooks &amp; comics — one account, opened in any browser. </p> </div> <div data-astro-cid-sz7xmlte> <h4 data-astro-cid-sz7xmlte>Shop</h4> <a href=\"/products/\" data-astro-cid-sz7xmlte>All Products</a> <a href=\"/bundles/\" data-astro-cid-sz7xmlte>Bundles</a> <a href=\"/free/\" data-astro-cid-sz7xmlte>Free Trial</a> </div> <div data-astro-cid-sz7xmlte> <h4 data-astro-cid-sz7xmlte>Help</h4> <a href=\"/help/\" data-astro-cid-sz7xmlte>Help</a> </div> <div data-astro-cid-sz7xmlte> <h4 data-astro-cid-sz7xmlte>Contact</h4> <a href=\"https://t.me/DigiKedaiBot\" target=\"_blank\" rel=\"noopener\" data-astro-cid-sz7xmlte>Telegram @DigiKedaiBot</a>   <!-- real mailto since 2026-10-16 (CF email obfuscation turned off); see WEBSITE_STATE §批次一·补 --> <a class=\"foot-mail\" href=\"mailto:support@digikedai.com\" data-astro-cid-sz7xmlte>support@digikedai.com</a> <a href=\"https://shopee.com.my/digikedai\" target=\"_blank\" rel=\"noopener\" data-astro-cid-sz7xmlte>Our marketplace store (Shopee / Lazada)</a> <a href=\"https://t.me/DigiKedai\" target=\"_blank\" rel=\"noopener\" data-astro-cid-sz7xmlte>📢 New-arrival broadcast</a> <span class=\"foot-note\" data-astro-cid-sz7xmlte>(broadcast only — no support here)</span> <span class=\"foot-note\" data-astro-cid-sz7xmlte>Support hours: daily 10:00–23:00 (GMT+8)</span> <a href=\"/privacy/\" data-astro-cid-sz7xmlte>Privacy Policy</a> <a href=\"/terms/\" data-astro-cid-sz7xmlte>Terms of Use</a> </div> </div> <p class=\"foot-identity\" data-astro-cid-sz7xmlte>Operated by DigiKedai · Malaysia</p> <div class=\"copyright\" data-astro-cid-sz7xmlte>© 2026 DigiKedai · Digital goods store</div>  </div> </footer> <script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092\" integrity=\"sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==\" data-cf-beacon='{\"version\":\"2024.11.0\",\"token\":\"1cc0c3bcac94447a9b95938a9fdacbb6\",\"r\":1,\"spa\":2}' crossorigin=\"anonymous\"></script>\n</body></html>",
       "headers": {
         "date": [
-          "Fri, 01 Jan 2027 04:29:58 GMT"
+          "Fri, 01 Jan 2027 04:39:01 GMT"
         ],
         "content-type": [
           "text/html; charset=utf-8"
@@ -1341,7 +1341,7 @@
           "nosniff"
         ],
         "report-to": [
-          "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=rGUkN41EvhKZoOotagIO7ZKxHQ1%2B4IJcWIqsIbOrasHNLgMPD%2F7XDQe7xqsYJ%2FJnhVJenG7ElFgUuuZuaTN9td7USyqgwnTSPdkq7dhHXNtLf%2BNWW8aV2RSIoJmEEMxnG2Fw6g%3D%3D\"}]}"
+          "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=dwW898Cwu2vYrn0MFcP9i57cYqnR3y6zcsEYFQBe3qsnfcWP%2FBRrkBCjRDsQ9l4aLsXg6wNbAnyrIpmco4xH9zthtPuYh1YmPsswrdb8hMGIPPWuY3Ls0qr57idmwdk6oR4Haw%3D%3D\"}]}"
         ],
         "nel": [
           "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
@@ -1356,7 +1356,7 @@
           "strict-origin-when-cross-origin"
         ],
         "server-timing": [
-          "cfCacheStatus;desc=\"DYNAMIC\", cfEdge;dur=31,cfOrigin;dur=37"
+          "cfCacheStatus;desc=\"DYNAMIC\", cfEdge;dur=29,cfOrigin;dur=80"
         ],
         "server": [
           "cloudflare"
@@ -1365,7 +1365,7 @@
           "DYNAMIC"
         ],
         "cf-ray": [
-          "a72ec9357e44fd02-SIN"
+          "a72ed6769e51a3e0-SIN"
         ],
         "alt-svc": [
           "h3=\":443\"; ma=86400"

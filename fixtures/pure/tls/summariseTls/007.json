@@ -1,46 +1,62 @@
 {
   "module": "tls",
   "fn": "summariseTls",
-  "note": "live inspect sifumail.com",
+  "note": "live inspect self-signed.badssl.com",
   "args": [
     {
-      "host": "sifumail.com",
+      "host": "self-signed.badssl.com",
       "port": 443,
-      "address": "41.216.187.102",
+      "address": "104.154.89.105",
       "alpn": "http/1.1",
       "cipher": {
-        "name": "TLS_AES_128_GCM_SHA256",
-        "standardName": "TLS_AES_128_GCM_SHA256",
-        "version": "TLSv1.3"
+        "name": "ECDHE-RSA-AES128-GCM-SHA256",
+        "standardName": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+        "version": "TLSv1.2"
       },
       "cert": {
         "subject": {
-          "CN": "TRAEFIK DEFAULT CERT"
+          "C": "US",
+          "ST": "California",
+          "L": "San Francisco",
+          "O": "BadSSL",
+          "CN": "*.badssl.com"
         },
         "issuer": {
-          "CN": "TRAEFIK DEFAULT CERT"
+          "C": "US",
+          "ST": "California",
+          "L": "San Francisco",
+          "O": "BadSSL",
+          "CN": "*.badssl.com"
         },
-        "validFrom": "Dec 22 00:13:15 2026 GMT",
-        "validTo": "Dec 22 00:13:15 2027 GMT",
-        "subjectAltName": "DNS:6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default",
-        "serialNumber": "2B85A8BED1E92E41F3C398D2F79DAA1D",
-        "fingerprint256": "7F:53:E6:D4:06:16:C8:EF:A7:B0:1E:04:F6:9F:38:B1:1F:25:36:3D:64:45:EC:CE:75:E9:B2:F4:55:D3:CE:2E",
+        "validFrom": "Dec 29 21:00:24 2026 GMT",
+        "validTo": "Dec 28 21:00:24 2028 GMT",
+        "subjectAltName": "DNS:*.badssl.com, DNS:badssl.com",
+        "serialNumber": "C6507C4623BBAC15",
+        "fingerprint256": "19:31:E6:FF:E2:7D:65:FF:67:89:E3:29:8C:8D:69:06:99:FE:49:FC:55:AA:2A:D2:57:B6:58:A1:A6:E4:8D:25",
         "signatureAlgorithm": null,
         "authorized": false,
         "authorizationError": "DEPTH_ZERO_SELF_SIGNED_CERT",
-        "protocol": "TLSv1.3",
+        "protocol": "TLSv1.2",
         "chain": [
           {
             "subject": {
-              "CN": "TRAEFIK DEFAULT CERT"
+              "C": "US",
+              "ST": "California",
+              "L": "San Francisco",
+              "O": "BadSSL",
+              "CN": "*.badssl.com"
             },
             "issuer": {
-              "CN": "TRAEFIK DEFAULT CERT"
+              "C": "US",
+              "ST": "California",
+              "L": "San Francisco",
+              "O": "BadSSL",
+              "CN": "*.badssl.com"
             },
-            "validFrom": "Dec 22 00:13:15 2026 GMT",
-            "validTo": "Dec 22 00:13:15 2027 GMT",
+            "validFrom": "Dec 29 21:00:24 2026 GMT",
+            "validTo": "Dec 28 21:00:24 2028 GMT",
             "signatureAlgorithm": null,
-            "fingerprint256": "7F:53:E6:D4:06:16:C8:EF:A7:B0:1E:04:F6:9F:38:B1:1F:25:36:3D:64:45:EC:CE:75:E9:B2:F4:55:D3:CE:2E",
+            "fingerprint256": "19:31:E6:FF:E2:7D:65:FF:67:89:E3:29:8C:8D:69:06:99:FE:49:FC:55:AA:2A:D2:57:B6:58:A1:A6:E4:8D:25",
             "selfSigned": true
           }
         ]
@@ -48,38 +64,45 @@
       "chain": [
         {
           "subject": {
-            "CN": "TRAEFIK DEFAULT CERT"
+            "C": "US",
+            "ST": "California",
+            "L": "San Francisco",
+            "O": "BadSSL",
+            "CN": "*.badssl.com"
           },
           "issuer": {
-            "CN": "TRAEFIK DEFAULT CERT"
+            "C": "US",
+            "ST": "California",
+            "L": "San Francisco",
+            "O": "BadSSL",
+            "CN": "*.badssl.com"
           },
-          "validFrom": "Dec 22 00:13:15 2026 GMT",
-          "validTo": "Dec 22 00:13:15 2027 GMT",
+          "validFrom": "Dec 29 21:00:24 2026 GMT",
+          "validTo": "Dec 28 21:00:24 2028 GMT",
           "signatureAlgorithm": null,
-          "fingerprint256": "7F:53:E6:D4:06:16:C8:EF:A7:B0:1E:04:F6:9F:38:B1:1F:25:36:3D:64:45:EC:CE:75:E9:B2:F4:55:D3:CE:2E",
+          "fingerprint256": "19:31:E6:FF:E2:7D:65:FF:67:89:E3:29:8C:8D:69:06:99:FE:49:FC:55:AA:2A:D2:57:B6:58:A1:A6:E4:8D:25",
           "selfSigned": true
         }
       ]
     },
     {
-      "host": "sifumail.com",
+      "host": "self-signed.badssl.com",
       "now": 1798804800000
     }
   ],
   "expected": {
     "state": "fail",
-    "summary": "The certificate is issued for 6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default, not sifumail.com — visitors see a security warning.",
+    "summary": "The site is using a self-signed certificate, so no browser can confirm it belongs to the business — visitors get a warning page.",
     "findings": [
       {
         "level": "ok",
         "code": "tls_valid",
-        "message": "The certificate is valid and expires in 354 days."
+        "message": "The certificate is valid and expires in 727 days."
       },
       {
-        "level": "fail",
-        "code": "tls_name_mismatch",
-        "message": "The certificate is issued for 6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default, not sifumail.com — visitors see a security warning.",
-        "fix": "Reissue the certificate to include this hostname. A wildcard covers one label only."
+        "level": "ok",
+        "code": "tls_name_match",
+        "message": "The certificate covers self-signed.badssl.com."
       },
       {
         "level": "fail",
@@ -101,40 +124,41 @@
       },
       {
         "label": "issued to",
-        "value": "TRAEFIK DEFAULT CERT"
+        "value": "*.badssl.com, BadSSL"
       },
       {
         "label": "issued by",
-        "value": "TRAEFIK DEFAULT CERT"
+        "value": "*.badssl.com, BadSSL"
       },
       {
         "label": "valid until",
-        "value": "2027-12-22T00:13:15.000Z"
+        "value": "2028-12-28T21:00:24.000Z"
       },
       {
         "label": "days left",
-        "value": "354"
+        "value": "727"
       },
       {
         "label": "names on certificate",
-        "value": "6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default"
+        "value": "*.badssl.com, badssl.com"
       },
       {
         "label": "protocol",
-        "value": "TLSv1.3"
+        "value": "TLSv1.2"
       },
       {
         "label": "cipher",
-        "value": "TLS_AES_128_GCM_SHA256"
+        "value": "ECDHE-RSA-AES128-GCM-SHA256"
       },
       {
         "label": "address",
-        "value": "41.216.187.102"
+        "value": "104.154.89.105"
       }
     ],
-    "daysToExpiry": 354,
+    "daysToExpiry": 727,
     "san": [
-      "6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default"
+      "*.badssl.com",
+      "badssl.com"
     ],
     "chainLength": 1
   }

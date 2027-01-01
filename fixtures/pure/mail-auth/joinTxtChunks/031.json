@@ -1,15 +1,15 @@
 {
   "module": "mail-auth",
   "fn": "joinTxtChunks",
-  "note": "resolveTxt(_smtp._tls.microsoft.com)",
+  "note": "resolveTxt(_mta-sts.microsoft.com)",
   "args": [
     [
       [
-        "v=TLSRPTv1;rua=https://tlsrpt.azurewebsites.net/report"
+        "v=STSv1; id=20190225000000Z;"
       ]
     ]
   ],
   "expected": [
-    "v=TLSRPTv1;rua=https://tlsrpt.azurewebsites.net/report"
+    "v=STSv1; id=20190225000000Z;"
   ]
 }

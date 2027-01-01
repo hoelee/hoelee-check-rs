@@ -1,0 +1,60 @@
+{
+  "module": "tls",
+  "fn": "summariseTls",
+  "note": "two days minus one second floors to 1",
+  "args": [
+    [
+      {
+        "host": "example.com",
+        "cert": {
+          "validTo": "Jan  3 11:59:59 2027 GMT",
+          "subjectAltName": "DNS:example.com",
+          "issuer": {
+            "O": "Example CA",
+            "CN": "Example R1"
+          },
+          "signatureAlgorithm": "sha256WithRSAEncryption"
+        },
+        "chain": [
+          {
+            "validTo": "Jan  3 11:59:59 2027 GMT",
+            "subjectAltName": "DNS:example.com",
+            "issuer": {
+              "O": "Example CA",
+              "CN": "Example R1"
+            },
+            "signatureAlgorithm": "sha256WithRSAEncryption"
+          }
+        ]
+      },
+      {
+        "host": "example.com",
+        "now": 1798804800000
+      }
+    ]
+  ],
+  "expected": {
+    "state": "ok",
+    "summary": "The certificate for this site is valid.",
+    "findings": [
+      {
+        "level": "info",
+        "code": "tls_expiry_unknown",
+        "message": "The certificate expiry date could not be read, so the time left on it is unknown."
+      }
+    ],
+    "evidence": [
+      {
+        "label": "issued to",
+        "value": "unknown"
+      },
+      {
+        "label": "issued by",
+        "value": "unknown"
+      }
+    ],
+    "daysToExpiry": null,
+    "san": [],
+    "chainLength": 0
+  }
+}

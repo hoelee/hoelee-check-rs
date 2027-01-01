@@ -1,11 +1,15 @@
 {
   "module": "hardening",
   "fn": "describeIssuer",
-  "note": "live sifumail.com",
+  "note": "live self-signed.badssl.com",
   "args": [
     {
-      "CN": "TRAEFIK DEFAULT CERT"
+      "C": "US",
+      "ST": "California",
+      "L": "San Francisco",
+      "O": "BadSSL",
+      "CN": "*.badssl.com"
     }
   ],
-  "expected": "TRAEFIK DEFAULT CERT"
+  "expected": "BadSSL (*.badssl.com)"
 }

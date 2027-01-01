@@ -1,25 +1,25 @@
 {
   "domain": "example.com",
-  "capturedAt": "2027-01-01T04:29:59.645Z",
+  "capturedAt": "2027-01-01T04:39:02.487Z",
   "now": 1798804800000,
   "nowIso": "2027-01-01T12:00:00.000Z",
   "lookup": {
     "example.com": {
       "addresses": [
         {
-          "address": "2606:4700:10::ac42:93f3",
-          "family": 6
-        },
-        {
           "address": "2606:4700:10::6814:179a",
           "family": 6
         },
         {
-          "address": "104.20.23.154",
-          "family": 4
+          "address": "2606:4700:10::ac42:93f3",
+          "family": 6
         },
         {
           "address": "172.66.147.243",
+          "family": 4
+        },
+        {
+          "address": "104.20.23.154",
           "family": 4
         }
       ]
@@ -35,11 +35,11 @@
           "family": 6
         },
         {
-          "address": "104.20.23.154",
+          "address": "172.66.147.243",
           "family": 4
         },
         {
-          "address": "172.66.147.243",
+          "address": "104.20.23.154",
           "family": 4
         }
       ]
@@ -80,7 +80,7 @@
     },
     {
       "op": "resolveTxt",
-      "name": "default._domainkey.example.com",
+      "name": "google._domainkey.example.com",
       "ok": [
         [
           "v=DKIM1; p="
@@ -98,7 +98,7 @@
     },
     {
       "op": "resolveTxt",
-      "name": "k2._domainkey.example.com",
+      "name": "k1._domainkey.example.com",
       "ok": [
         [
           "v=DKIM1; p="
@@ -116,25 +116,16 @@
     },
     {
       "op": "resolveTxt",
+      "name": "default._domainkey.example.com",
+      "ok": [
+        [
+          "v=DKIM1; p="
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
       "name": "mail._domainkey.example.com",
-      "ok": [
-        [
-          "v=DKIM1; p="
-        ]
-      ]
-    },
-    {
-      "op": "resolveTxt",
-      "name": "google._domainkey.example.com",
-      "ok": [
-        [
-          "v=DKIM1; p="
-        ]
-      ]
-    },
-    {
-      "op": "resolveTxt",
-      "name": "k1._domainkey.example.com",
       "ok": [
         [
           "v=DKIM1; p="
@@ -161,7 +152,7 @@
     },
     {
       "op": "resolveTxt",
-      "name": "s1._domainkey.example.com",
+      "name": "k2._domainkey.example.com",
       "ok": [
         [
           "v=DKIM1; p="
@@ -179,7 +170,7 @@
     },
     {
       "op": "resolveTxt",
-      "name": "amazonses._domainkey.example.com",
+      "name": "s1._domainkey.example.com",
       "ok": [
         [
           "v=DKIM1; p="
@@ -197,10 +188,10 @@
     },
     {
       "op": "resolveTxt",
-      "name": "_dmarc.example.com",
+      "name": "amazonses._domainkey.example.com",
       "ok": [
         [
-          "v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s"
+          "v=DKIM1; p="
         ]
       ]
     },
@@ -226,6 +217,15 @@
       }
     },
     {
+      "op": "resolveTxt",
+      "name": "_dmarc.example.com",
+      "ok": [
+        [
+          "v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s"
+        ]
+      ]
+    },
+    {
       "op": "resolveCaa",
       "name": "example.com",
       "error": {
@@ -246,7 +246,7 @@
         "status": 200,
         "headers": {
           "date": [
-            "Fri, 01 Jan 2027 04:30:00 GMT"
+            "Fri, 01 Jan 2027 04:39:03 GMT"
           ],
           "content-type": [
             "text/html; charset=utf-8"
@@ -267,13 +267,13 @@
             "bytes"
           ],
           "age": [
-            "7"
+            "1"
           ],
           "cf-cache-status": [
             "HIT"
           ],
           "cf-ray": [
-            "a72ec9434c6337f4-SIN"
+            "a72ed68409c1fbad-SIN"
           ],
           "alt-svc": [
             "h3=\":443\"; ma=86400"
@@ -284,7 +284,7 @@
         "decodedBytes": 0,
         "contentEncoding": null,
         "url": "https://example.com/",
-        "address": "104.20.23.154",
+        "address": "172.66.147.243",
         "family": 4,
         "truncated": false,
         "tls": {
@@ -375,7 +375,7 @@
         "status": 200,
         "headers": {
           "date": [
-            "Fri, 01 Jan 2027 04:30:00 GMT"
+            "Fri, 01 Jan 2027 04:39:03 GMT"
           ],
           "content-type": [
             "text/html; charset=utf-8"
@@ -396,13 +396,13 @@
             "bytes"
           ],
           "age": [
-            "3"
+            "7"
           ],
           "cf-cache-status": [
             "HIT"
           ],
           "cf-ray": [
-            "a72ec9440bb6eba0-SIN"
+            "a72ed684dd586bf9-SIN"
           ],
           "alt-svc": [
             "h3=\":443\"; ma=86400"
@@ -413,7 +413,7 @@
         "decodedBytes": 0,
         "contentEncoding": null,
         "url": "https://example.com/",
-        "address": "104.20.23.154",
+        "address": "172.66.147.243",
         "family": 4,
         "truncated": false,
         "tls": {
@@ -504,7 +504,7 @@
         "status": 200,
         "headers": {
           "date": [
-            "Fri, 01 Jan 2027 04:30:00 GMT"
+            "Fri, 01 Jan 2027 04:39:03 GMT"
           ],
           "content-type": [
             "text/html; charset=utf-8"
@@ -525,13 +525,13 @@
             "bytes"
           ],
           "age": [
-            "13123"
+            "13666"
           ],
           "cf-cache-status": [
             "HIT"
           ],
           "cf-ray": [
-            "a72ec9445d79b865-SIN"
+            "a72ed6855bfa0b9e-SIN"
           ],
           "alt-svc": [
             "h3=\":443\"; ma=86400"
@@ -542,7 +542,7 @@
         "decodedBytes": 0,
         "contentEncoding": null,
         "url": "https://www.example.com/",
-        "address": "104.20.23.154",
+        "address": "172.66.147.243",
         "family": 4,
         "truncated": false,
         "tls": {
@@ -635,7 +635,7 @@
         "status": 200,
         "headers": {
           "date": [
-            "Fri, 01 Jan 2027 04:30:00 GMT"
+            "Fri, 01 Jan 2027 04:39:03 GMT"
           ],
           "content-type": [
             "text/html; charset=utf-8"
@@ -656,7 +656,7 @@
             "GET, HEAD"
           ],
           "age": [
-            "0"
+            "2"
           ],
           "cf-cache-status": [
             "HIT"
@@ -665,7 +665,7 @@
             "br"
           ],
           "cf-ray": [
-            "a72ec944bd4b0a14-SIN"
+            "a72ed685a8fcfd2e-SIN"
           ],
           "alt-svc": [
             "h3=\":443\"; ma=86400"
@@ -676,7 +676,7 @@
         "decodedBytes": 577,
         "contentEncoding": "br",
         "url": "https://example.com/",
-        "address": "104.20.23.154",
+        "address": "172.66.147.243",
         "family": 4,
         "truncated": false,
         "tls": {
@@ -764,7 +764,7 @@
         "info": {
           "host": "example.com",
           "port": 443,
-          "address": "104.20.23.154",
+          "address": "172.66.147.243",
           "alpn": "http/1.1",
           "cipher": {
             "name": "TLS_AES_256_GCM_SHA384",
@@ -953,7 +953,7 @@
         "status": 200,
         "headers": {
           "date": [
-            "Fri, 01 Jan 2027 04:30:00 GMT"
+            "Fri, 01 Jan 2027 04:39:03 GMT"
           ],
           "content-type": [
             "text/html; charset=utf-8"
@@ -970,20 +970,20 @@
           "last-modified": [
             "Wed, 30 Dec 2026 18:21:43 GMT"
           ],
+          "age": [
+            "4"
+          ],
           "allow": [
             "GET, HEAD"
           ],
           "accept-ranges": [
             "bytes"
           ],
-          "age": [
-            "3"
-          ],
           "cf-cache-status": [
             "HIT"
           ],
           "cf-ray": [
-            "a72ec943a8049e35-SIN"
+            "a72ed6846c3df8f0-SIN"
           ],
           "alt-svc": [
             "h3=\":443\"; ma=86400"
@@ -993,7 +993,7 @@
         "decodedBytes": 577,
         "contentEncoding": null,
         "url": "https://example.com/",
-        "address": "104.20.23.154",
+        "address": "172.66.147.243",
         "family": 4,
         "truncated": false,
         "tls": {
@@ -1075,7 +1075,7 @@
       "body": "<!doctype html><html lang=en><head><meta charset=utf-8><link rel=icon href=data:,><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Example Domain</title><style>html{color-scheme:light dark;background:light-dark(#eee,#222)}body{font:16px/1.6 system-ui,sans-serif;max-width:26em;margin:auto;padding:25vh 2em 2em;text-align:center}</style></head><body><p>This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.</p><script src=/s.js></script></body></html>\n",
       "headers": {
         "date": [
-          "Fri, 01 Jan 2027 04:30:00 GMT"
+          "Fri, 01 Jan 2027 04:39:03 GMT"
         ],
         "content-type": [
           "text/html; charset=utf-8"
@@ -1092,20 +1092,20 @@
         "last-modified": [
           "Wed, 30 Dec 2026 18:21:43 GMT"
         ],
+        "age": [
+          "4"
+        ],
         "allow": [
           "GET, HEAD"
         ],
         "accept-ranges": [
           "bytes"
         ],
-        "age": [
-          "3"
-        ],
         "cf-cache-status": [
           "HIT"
         ],
         "cf-ray": [
-          "a72ec943a8049e35-SIN"
+          "a72ed6846c3df8f0-SIN"
         ],
         "alt-svc": [
           "h3=\":443\"; ma=86400"
@@ -1248,7 +1248,7 @@
         },
         {
           "label": "address",
-          "value": "104.20.23.154"
+          "value": "172.66.147.243"
         },
         {
           "label": "redirects",

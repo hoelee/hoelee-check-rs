@@ -1,17 +1,17 @@
 {
   "domain": "hoelee.com",
-  "capturedAt": "2027-01-01T04:29:52.643Z",
+  "capturedAt": "2027-01-01T04:38:55.267Z",
   "now": 1798804800000,
   "nowIso": "2027-01-01T12:00:00.000Z",
   "lookup": {
     "hoelee.com": {
       "addresses": [
         {
-          "address": "2606:4700:3031::6815:54eb",
+          "address": "2606:4700:3035::ac43:c6e0",
           "family": 6
         },
         {
-          "address": "2606:4700:3035::ac43:c6e0",
+          "address": "2606:4700:3031::6815:54eb",
           "family": 6
         },
         {
@@ -35,21 +35,6 @@
   },
   "dns": [
     {
-      "op": "resolveTxt",
-      "name": "hoelee.com",
-      "ok": [
-        [
-          "google-site-verification=g9jeE8cjcj8DrQBFaw2L5cLrGgP0jiISBK0oatvxBV4"
-        ],
-        [
-          "v=spf1 include:zoho.com ~all"
-        ],
-        [
-          "zoho-verification=zb14955158.zmverify.zoho.com"
-        ]
-      ]
-    },
-    {
       "op": "resolveMx",
       "name": "hoelee.com",
       "ok": [
@@ -72,12 +57,48 @@
     },
     {
       "op": "resolveTxt",
+      "name": "hoelee.com",
+      "ok": [
+        [
+          "google-site-verification=g9jeE8cjcj8DrQBFaw2L5cLrGgP0jiISBK0oatvxBV4"
+        ],
+        [
+          "v=spf1 include:zoho.com ~all"
+        ],
+        [
+          "zoho-verification=zb14955158.zmverify.zoho.com"
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
       "name": "_dmarc.hoelee.com",
       "ok": [
         [
           "v=DMARC1;p=reject;sp=reject;pct=100;adkim=r;aspf=r;rua=mailto:admin@hoelee.com;fo=1"
         ]
       ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "default._domainkey.hoelee.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "selector1._domainkey.hoelee.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "k1._domainkey.hoelee.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
     },
     {
       "op": "resolveTxt",
@@ -95,14 +116,7 @@
     },
     {
       "op": "resolveTxt",
-      "name": "amazonses._domainkey.hoelee.com",
-      "error": {
-        "code": "ENOTFOUND"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "selector1._domainkey.hoelee.com",
+      "name": "s1._domainkey.hoelee.com",
       "error": {
         "code": "ENOTFOUND"
       }
@@ -116,14 +130,21 @@
     },
     {
       "op": "resolveTxt",
-      "name": "mandrill._domainkey.hoelee.com",
+      "name": "google._domainkey.hoelee.com",
       "error": {
         "code": "ENOTFOUND"
       }
     },
     {
       "op": "resolveTxt",
-      "name": "k1._domainkey.hoelee.com",
+      "name": "amazonses._domainkey.hoelee.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "mandrill._domainkey.hoelee.com",
       "error": {
         "code": "ENOTFOUND"
       }
@@ -137,7 +158,7 @@
     },
     {
       "op": "resolveTxt",
-      "name": "google._domainkey.hoelee.com",
+      "name": "mail._domainkey.hoelee.com",
       "error": {
         "code": "ENOTFOUND"
       }
@@ -150,36 +171,15 @@
       }
     },
     {
-      "op": "resolveTxt",
-      "name": "mail._domainkey.hoelee.com",
-      "error": {
-        "code": "ENOTFOUND"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "default._domainkey.hoelee.com",
-      "error": {
-        "code": "ENOTFOUND"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "s1._domainkey.hoelee.com",
-      "error": {
-        "code": "ENOTFOUND"
-      }
-    },
-    {
       "op": "resolve4",
-      "name": "mx2.zoho.com",
+      "name": "mx3.zoho.com",
       "ok": [
         "136.143.191.44"
       ]
     },
     {
       "op": "resolve4",
-      "name": "mx3.zoho.com",
+      "name": "mx2.zoho.com",
       "ok": [
         "136.143.191.44"
       ]
@@ -342,6 +342,13 @@
     },
     {
       "op": "resolveTxt",
+      "name": "default._bimi.hoelee.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
       "name": "_mta-sts.hoelee.com",
       "error": {
         "code": "ENOTFOUND"
@@ -349,7 +356,7 @@
     },
     {
       "op": "resolveTxt",
-      "name": "default._bimi.hoelee.com",
+      "name": "_smtp._tls.hoelee.com",
       "error": {
         "code": "ENOTFOUND"
       }
@@ -362,13 +369,6 @@
           "v=DMARC1;p=reject;sp=reject;pct=100;adkim=r;aspf=r;rua=mailto:admin@hoelee.com;fo=1"
         ]
       ]
-    },
-    {
-      "op": "resolveTxt",
-      "name": "_smtp._tls.hoelee.com",
-      "error": {
-        "code": "ENOTFOUND"
-      }
     },
     {
       "op": "resolveCaa",
@@ -391,7 +391,7 @@
         "status": 301,
         "headers": {
           "date": [
-            "Fri, 01 Jan 2027 04:29:53 GMT"
+            "Fri, 01 Jan 2027 04:38:55 GMT"
           ],
           "content-type": [
             "text/html; charset=UTF-8"
@@ -400,7 +400,7 @@
             "close"
           ],
           "server-timing": [
-            "cfEdge;dur=11,cfOrigin;dur=0"
+            "cfEdge;dur=12,cfOrigin;dur=0"
           ],
           "location": [
             "https://www.hoelee.com/"
@@ -409,7 +409,7 @@
             "max-age=0; includeSubDomains; preload"
           ],
           "report-to": [
-            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=GrcLlzhMplRcBBWm%2Fy%2B9iw%2FC03LKjrj3VKSY4PGbJlcATGELB6MJtSZqcF6lG2wvhxybQJpknHsYblzSQ5TN9nNNZJbKinllP9x%2FhRfP6PihZVwOVXNap4VCyTfC\"}]}"
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=TQPduxihpeZ6ZyWNuVYmcEszPZW4gXk7A0Pi1BUog0yQXv5tM3ZtYC6XEAL7nIJ3oxmaWiWM6cGJ00xROS1k4yyGwQXRzRQttEbyRttY7Uk4DSshFRRWI8GbSBBp\"}]}"
           ],
           "nel": [
             "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
@@ -418,7 +418,7 @@
             "cloudflare"
           ],
           "cf-ray": [
-            "a72ec918991768b7-SIN"
+            "a72ed6579f6eda05-SIN"
           ],
           "alt-svc": [
             "h3=\":443\"; ma=86400"
@@ -506,7 +506,7 @@
             "nginx"
           ],
           "date": [
-            "Fri, 01 Jan 2027 04:29:53 GMT"
+            "Fri, 01 Jan 2027 04:38:55 GMT"
           ],
           "content-type": [
             "text/html; charset=utf-8"
@@ -655,7 +655,7 @@
             "nginx"
           ],
           "date": [
-            "Fri, 01 Jan 2027 04:29:53 GMT"
+            "Fri, 01 Jan 2027 04:38:56 GMT"
           ],
           "content-type": [
             "image/png"
@@ -796,7 +796,7 @@
         "status": 301,
         "headers": {
           "date": [
-            "Fri, 01 Jan 2027 04:29:53 GMT"
+            "Fri, 01 Jan 2027 04:38:56 GMT"
           ],
           "content-type": [
             "text/html; charset=UTF-8"
@@ -805,7 +805,7 @@
             "close"
           ],
           "server-timing": [
-            "cfEdge;dur=23,cfOrigin;dur=0"
+            "cfEdge;dur=13,cfOrigin;dur=0"
           ],
           "location": [
             "https://www.hoelee.com/"
@@ -814,7 +814,7 @@
             "max-age=0; includeSubDomains; preload"
           ],
           "report-to": [
-            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=oFSndgzsBnhManHK0SnIMMW%2FDaGG9eyS0kEj1aKCZdMA0ooZQZcYDccmOPARhB7nDgYXadlaPFRFe3sCnhoc56XTL6n5XreG%2BX92dm%2BkQDkzx5F8B45wrEnwetEO\"}]}"
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=dpOKN98qdK9w9f7qfxNiFG%2F24DFJm%2FH2GEYSTK6Es2JUIP5JZWxbM%2BkTF4d5w3zqR1ZUcV7QfLgxHkJ3plnhuEwZppGx%2BjsgSoeDA7pYohq3%2Fy8WogSA9bmGHcRv\"}]}"
           ],
           "nel": [
             "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
@@ -823,7 +823,7 @@
             "cloudflare"
           ],
           "cf-ray": [
-            "a72ec91a2fd7a072-SIN"
+            "a72ed658efdc987a-SIN"
           ],
           "alt-svc": [
             "h3=\":443\"; ma=86400"
@@ -910,7 +910,7 @@
             "nginx"
           ],
           "date": [
-            "Fri, 01 Jan 2027 04:29:53 GMT"
+            "Fri, 01 Jan 2027 04:38:56 GMT"
           ],
           "content-type": [
             "text/html; charset=utf-8"
@@ -1056,7 +1056,7 @@
         "status": 301,
         "headers": {
           "date": [
-            "Fri, 01 Jan 2027 04:29:53 GMT"
+            "Fri, 01 Jan 2027 04:38:56 GMT"
           ],
           "content-type": [
             "text/html; charset=UTF-8"
@@ -1068,7 +1068,7 @@
             "close"
           ],
           "server-timing": [
-            "cfEdge;dur=12,cfOrigin;dur=0"
+            "cfEdge;dur=11,cfOrigin;dur=0"
           ],
           "location": [
             "https://www.hoelee.com/"
@@ -1077,7 +1077,7 @@
             "max-age=0; includeSubDomains; preload"
           ],
           "report-to": [
-            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=o14IKZFCP3kFjFD4nRxHMVefAnLGrMveUPgcblqYNbFF1mkPOwcqCtiDzujSDHHV45v5b8mPJEzFpOjMnoVWhD1bFbtKbXzbw%2FFhGArE4JaIs0f4ONRyHySC2uRg\"}]}"
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=M6hEu3l0AUe5iWjexSTXZsjVODNn44z4yqyytgAu41kCCwmPFjkGqi7nlcQtNTB%2B6TDeGdGoitSMBIAd6OVRotLNBTY3BAptP%2BDr3huf0PyMXFP1qBzl1ee7znY0\"}]}"
           ],
           "nel": [
             "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
@@ -1086,7 +1086,7 @@
             "cloudflare"
           ],
           "cf-ray": [
-            "a72ec91adea3f864-SIN"
+            "a72ed659be5efd0b-SIN"
           ],
           "alt-svc": [
             "h3=\":443\"; ma=86400"
@@ -1175,7 +1175,7 @@
             "nginx"
           ],
           "date": [
-            "Fri, 01 Jan 2027 04:29:53 GMT"
+            "Fri, 01 Jan 2027 04:38:56 GMT"
           ],
           "content-type": [
             "text/html; charset=utf-8"
@@ -1476,7 +1476,7 @@
             "nginx"
           ],
           "date": [
-            "Fri, 01 Jan 2027 04:29:53 GMT"
+            "Fri, 01 Jan 2027 04:38:56 GMT"
           ],
           "content-type": [
             "text/html; charset=utf-8"
@@ -1613,7 +1613,7 @@
           "nginx"
         ],
         "date": [
-          "Fri, 01 Jan 2027 04:29:53 GMT"
+          "Fri, 01 Jan 2027 04:38:56 GMT"
         ],
         "content-type": [
           "text/html; charset=utf-8"
