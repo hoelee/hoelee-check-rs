@@ -9,6 +9,7 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
+use check_core::checks::host_shape as hs;
 use check_core::checks::mail_auth as ma;
 use check_core::checks::tls as tl;
 use check_core::ports::{MxRecord, TlsInfo};
@@ -286,4 +287,50 @@ fn pure_tls_matches_the_oracle() {
         "unhandled tls pure functions: {skipped:#?}"
     );
     assert!(ran >= 53, "expected at least 53 tls cases, ran {ran}");
+}
+
+fn run_host_shape(function: &str, args: &Value) -> Option<Value> {
+    let as_string = |index: usize| match args.get(index).cloned().unwrap_or(Value::Null) {
+        Value::String(value) => value,
+        Value::Null => String::new(),
+        other => other.to_string(),
+    };
+    match function {
+        "normaliseAddress" => Some(Value::String(hs::normalise_address(&as_string(0)))),
+        "planForms" => Some(serde_json::to_value(hs::plan_forms(&as_string(0))).unwrap()),
+        _ => None,
+    }
+}
+
+#[test]
+fn pure_host_shape_matches_the_oracle() {
+    let fixtures = pure_fixtures("host-shape");
+    assert!(!fixtures.is_empty(), "no host-shape pure fixtures found");
+
+    let mut ran = 0usize;
+    let mut skipped: Vec<String> = Vec::new();
+    for (relative, fixture, _) in &fixtures {
+        let module = fixture["module"].as_str().expect("module");
+        assert_eq!(module, "host-shape", "{relative}: module");
+        let function = fixture["fn"].as_str().expect("fn");
+        let args = fixture.get("args").cloned().unwrap_or(Value::Null);
+        let expected = &fixture["expected"];
+        match run_host_shape(function, &args) {
+            Some(actual) => {
+                check(
+                    &format!("{relative} ({}: {})", function, fixture["note"]),
+                    expected,
+                    actual,
+                );
+                ran += 1;
+            }
+            None => skipped.push(format!("{relative}: fn {function}")),
+        }
+    }
+
+    assert!(
+        skipped.is_empty(),
+        "unhandled host-shape pure functions: {skipped:#?}"
+    );
+    assert!(ran >= 9, "expected at least 9 host-shape cases, ran {ran}");
 }

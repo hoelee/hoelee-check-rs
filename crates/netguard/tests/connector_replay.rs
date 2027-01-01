@@ -1,4 +1,5 @@
-//! Replay the recorded live fixtures through the `tls` check with a recorded connector.
+//! Replay the recorded live fixtures through the connector-based checks (`tls`, `host-shape`)
+//! with a recorded connector.
 //!
 //! The recorder stored every `requestOnce()` call (`http[]`) and every `inspectTls()` call
 //! (`tls[]`) in the order the oracle made them. `RecordedConnector` answers each call from a
@@ -8,12 +9,20 @@
 //!
 //! This test lives in `netguard` (not `check-core`) because the guard rules are netguard's and
 //! `check-core` must stay I/O-free; `netguard` already depends on `check-core`.
+//!
+//! `http[]` is shared between checks (the `http` check's `fetchFollowing` calls live in the same
+//! array, and `dns[]` in `replay.rs` is shared with `mail-auth`/`mail-transport`/`hardening`), so
+//! "queue must end empty" can only be asserted for `tls[]`, which only the `tls` check reads. The
+//! recorded `http[].error` / `tls[].error` carry `{code, message}` only (no `hops`/`final`), so
+//! this replay compares code and message, not the partial redirect state — that path is covered
+//! by netguard's own loopback tests.
 
 use std::collections::{HashMap, VecDeque};
 use std::fs;
 use std::path::PathBuf;
 use std::sync::Mutex;
 
+use check_core::checks::host_shape::check_host_shape;
 use check_core::checks::tls::check_tls;
 use check_core::ports::{
     Connector, FetchResult, FollowSpec, HttpError, HttpResponse, InspectSpec, NetGuardError,
@@ -91,6 +100,18 @@ impl RecordedConnector {
                 .unwrap_or_else(|| panic!("more requests than the oracle made: {url} {key:?}")),
         }
     }
+
+    /// After the `tls` check ran, every recorded `inspectTls` call must have been consumed.
+    fn assert_inspects_consumed(&self, label: &str) {
+        let inspects = self.inspects.lock().expect("inspects lock");
+        for (host, queue) in inspects.iter() {
+            assert!(
+                queue.is_empty(),
+                "{label}: {host} — {} recorded inspectTls call(s) were never made",
+                queue.len()
+            );
+        }
+    }
 }
 
 impl Connector for RecordedConnector {
@@ -107,7 +128,7 @@ impl Connector for RecordedConnector {
         _url: &str,
         _spec: &FollowSpec<'_>,
     ) -> Result<FetchResult, NetGuardError> {
-        panic!("the tls check does not use fetch_following")
+        panic!("the tls and host-shape checks do not use fetch_following")
     }
 
     async fn inspect_tls(&self, host: &str, _spec: &InspectSpec) -> Result<TlsInfo, NetGuardError> {
@@ -125,8 +146,7 @@ impl Connector for RecordedConnector {
     }
 }
 
-#[tokio::test]
-async fn live_tls_replays_the_oracle() {
+fn live_fixtures() -> Vec<(String, Value)> {
     let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/live");
     let mut paths: Vec<PathBuf> = fs::read_dir(&dir)
         .unwrap_or_else(|e| panic!("read_dir {}: {e}", dir.display()))
@@ -135,15 +155,23 @@ async fn live_tls_replays_the_oracle() {
         .collect();
     paths.sort();
     assert!(paths.len() >= 8, "expected the recorded live domains");
+    paths
+        .into_iter()
+        .map(|path| {
+            let text = fs::read_to_string(&path)
+                .unwrap_or_else(|e| panic!("read {}: {e}", path.display()));
+            let fixture: Value = serde_json::from_str(&text)
+                .unwrap_or_else(|e| panic!("parse {}: {e}", path.display()));
+            let domain = fixture["domain"].as_str().expect("domain").to_owned();
+            (domain, fixture)
+        })
+        .collect()
+}
 
-    for path in &paths {
-        let text =
-            fs::read_to_string(path).unwrap_or_else(|e| panic!("read {}: {e}", path.display()));
-        let fixture: Value =
-            serde_json::from_str(&text).unwrap_or_else(|e| panic!("parse {}: {e}", path.display()));
-        let domain = fixture["domain"].as_str().expect("domain").to_owned();
+#[tokio::test]
+async fn live_tls_replays_the_oracle() {
+    for (domain, fixture) in live_fixtures() {
         let now = fixture["now"].as_i64().expect("fixture now");
-
         let connector = RecordedConnector::from_fixture(&fixture);
         let output = check_tls(&domain, &connector, now).await;
         let actual = serde_json::to_value(&output).expect("serialise CheckOutput");
@@ -151,6 +179,21 @@ async fn live_tls_replays_the_oracle() {
         assert_eq!(
             &actual, expected,
             "\n{domain} / tls\n  oracle: {expected}\n  rust  : {actual}\n"
+        );
+        connector.assert_inspects_consumed(&format!("{domain} / tls"));
+    }
+}
+
+#[tokio::test]
+async fn live_host_shape_replays_the_oracle() {
+    for (domain, fixture) in live_fixtures() {
+        let connector = RecordedConnector::from_fixture(&fixture);
+        let output = check_host_shape(&domain, &connector).await;
+        let actual = serde_json::to_value(&output).expect("serialise CheckOutput");
+        let expected = &fixture["results"]["host-shape"];
+        assert_eq!(
+            &actual, expected,
+            "\n{domain} / host-shape\n  oracle: {expected}\n  rust  : {actual}\n"
         );
     }
 }

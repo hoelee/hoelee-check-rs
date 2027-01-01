@@ -9,9 +9,10 @@ recorded inputs and outputs are in [`fixtures/`](fixtures/), and the Rust code i
 field by field. See [`docs/adr/ADR-002-keep-node-as-oracle.md`](docs/adr/ADR-002-keep-node-as-oracle.md);
 deliberate differences live in [`DEVIATIONS.md`](DEVIATIONS.md).
 
-**Status: W2 of 6 done** — workspace, wire contract, golden fixtures, CI, and the `netguard`
-connector (SSRF-pinned DNS/HTTP/TLS, ported from the oracle's `src/lib/net-guard.mjs`). The six
-analysers land in W3/W4, the axum server in W5.
+**Status: W3 in progress** — workspace, wire contract, golden fixtures, CI, the `netguard`
+connector (W2) and the first three analysers (W3): `mail-auth` (132 pure cases + 9 live replays),
+`tls` (53 pure + 9 live), `host-shape` (9 pure + 9 live). `mail-transport`, `http` and `hardening`
+land in W4, the axum server in W5.
 
 ## Workspace
 
@@ -88,6 +89,22 @@ Tests never touch the network: address/parse tables, a `Lookup` fake, loopback H
 `127.0.0.1:0`, rcgen TLS servers, and an offline parity test that parses the DER chains recorded in
 `fixtures/live/*.json` and compares them field by field (`read_certificates` ↔ the oracle's
 `readCertificate()` output).
+
+## check-core analysers (W3)
+
+`check_core::checks::{mail_auth, tls, host_shape}` are pure ports of the oracle modules of the same
+name; `check_core::ports` is the frozen seam (`DnsResolver`, `Connector`) so `check-core` never
+touches the network — `netguard::NetGuard` / `netguard::SystemResolver` are the production
+implementations, and the tests drive recorded fakes.
+
+| test | what it proves |
+|---|---|
+| `crates/check-core/tests/pure_golden.rs` | every recorded pure call (132 mail-auth, 53 tls, 9 host-shape) matches `Value ==` |
+| `crates/check-core/tests/replay.rs` | 9 live domains: `mail-auth` over the recorded `dns[]` exchange |
+| `crates/netguard/tests/connector_replay.rs` | 9 live domains: `tls` (via `inspectTls` + `http[]`) and `host-shape` over the recorded calls; `guardHop` is the real `netguard::guard_hop` |
+| `crates/netguard/tests/golden_report.rs` | writes `docs/golden-report.md` only when `WRITE_GOLDEN_REPORT=1` (default `cargo test` has no side effects) |
+
+`tests/golden.rs` checks that every `fixtures/live/*.json` still round-trips through `CheckResult`.
 
 ## Dev
 
