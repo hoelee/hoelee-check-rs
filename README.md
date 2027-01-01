@@ -9,10 +9,11 @@ recorded inputs and outputs are in [`fixtures/`](fixtures/), and the Rust code i
 field by field. See [`docs/adr/ADR-002-keep-node-as-oracle.md`](docs/adr/ADR-002-keep-node-as-oracle.md);
 deliberate differences live in [`DEVIATIONS.md`](DEVIATIONS.md).
 
-**Status: W3 in progress** — workspace, wire contract, golden fixtures, CI, the `netguard`
-connector (W2) and the first three analysers (W3): `mail-auth` (132 pure cases + 9 live replays),
-`tls` (53 pure + 9 live), `host-shape` (9 pure + 9 live). `mail-transport`, `http` and `hardening`
-land in W4, the axum server in W5.
+**Status: W4 complete** — workspace, wire contract, golden fixtures, CI, the `netguard` connector
+(W2), and all six analysers: W3's `mail-auth` (132 pure + 9 live), `tls` (53 pure + 9 live),
+`host-shape` (9 pure + 9 live); W4's `http` (3 pure + 9 live), `mail-transport` (24 pure + 9 live),
+`hardening` (34 pure + 9 live). 255/255 pure cases and 9 domains × 6 checks replay green, with the
+shared `dns[]`/`http[]`/`tls[]` pools drained. The axum server lands in W5.
 
 ## Workspace
 
@@ -90,18 +91,21 @@ Tests never touch the network: address/parse tables, a `Lookup` fake, loopback H
 `fixtures/live/*.json` and compares them field by field (`read_certificates` ↔ the oracle's
 `readCertificate()` output).
 
-## check-core analysers (W3)
+## check-core analysers (W3 + W4)
 
-`check_core::checks::{mail_auth, tls, host_shape}` are pure ports of the oracle modules of the same
-name; `check_core::ports` is the frozen seam (`DnsResolver`, `Connector`) so `check-core` never
+`check_core::checks::{mail_auth, tls, host_shape, http, mail_transport, hardening}` are pure ports of
+the oracle modules of the same name; `check_core::ports` is the frozen seam (`DnsResolver`, `Connector`) so `check-core` never
 touches the network — `netguard::NetGuard` / `netguard::SystemResolver` are the production
 implementations, and the tests drive recorded fakes.
 
 | test | what it proves |
 |---|---|
-| `crates/check-core/tests/pure_golden.rs` | every recorded pure call (132 mail-auth, 53 tls, 9 host-shape) matches `Value ==` |
+| `crates/check-core/tests/pure_golden.rs` | every recorded pure call — 255 in all: 132 mail-auth, 24 mail-transport, 53 tls, 3 http, 9 host-shape, 34 hardening — matches `Value ==` |
 | `crates/check-core/tests/replay.rs` | 9 live domains: `mail-auth` over the recorded `dns[]` exchange |
-| `crates/netguard/tests/connector_replay.rs` | 9 live domains: `tls` (via `inspectTls` + `http[]`) and `host-shape` over the recorded calls; `guardHop` is the real `netguard::guard_hop` |
+| `crates/netguard/tests/connector_replay.rs` | 9 live domains: `tls` (via `inspectTls` + `http[]`), `host-shape` and `http` (via the recorded `httpPage` + image probe); `guardHop` is the real `netguard::guard_hop` |
+| `crates/netguard/tests/mail_transport_replay.rs` | 9 live domains: `mail-transport` over recorded TXT answers plus the single policy fetch in `http[]` |
+| `crates/netguard/tests/hardening_replay.rs` | 9 live domains: `hardening` over the recorded CAA walk plus its GET(s) |
+| `crates/netguard/tests/full_replay.rs` | **W4 close-out gate**: all six checks, recorder order, one shared pool per domain — asserts initial pool counts, `Value ==` per check, and that `dns[]`/`http[]`/`tls[]` end empty |
 | `crates/netguard/tests/golden_report.rs` | writes `docs/golden-report.md` only when `WRITE_GOLDEN_REPORT=1` (default `cargo test` has no side effects) |
 
 `tests/golden.rs` checks that every `fixtures/live/*.json` still round-trips through `CheckResult`.
