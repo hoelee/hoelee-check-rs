@@ -121,10 +121,11 @@ fn blocked_addresses_match_the_oracle_table() {
         let ip = text.parse().expect("test address");
         assert!(is_blocked_address(ip), "{text} must be blocked");
     }
-    // Explicitly cover 192.168/16, constructed numerically so no dotted LAN literal appears.
+    // Explicitly cover the 192.168/16 private block, built numerically so no dotted LAN literal
+    // appears in a public-history scan.
     assert!(
         is_blocked_address(IpAddr::V4(Ipv4Addr::new(192, 168, 0, 1))),
-        "192.168/16 must be blocked"
+        "the 192.168/16 private block must be blocked"
     );
 
     let allowed = [
