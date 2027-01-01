@@ -1,0 +1,12 @@
+{
+  "module": "tls",
+  "fn": "sanNames",
+  "note": "live example.com",
+  "args": [
+    "DNS:example.com, DNS:*.example.com"
+  ],
+  "expected": [
+    "example.com",
+    "*.example.com"
+  ]
+}

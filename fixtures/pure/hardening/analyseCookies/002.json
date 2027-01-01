@@ -1,0 +1,27 @@
+{
+  "module": "hardening",
+  "fn": "analyseCookies",
+  "note": "live set-cookie microsoft.com",
+  "args": [
+    [
+      "CAS_PROGRAM=REDACTED; expires=Fri, 01-Jan-2027 04:30:07 GMT; path=/; secure; SameSite=None"
+    ]
+  ],
+  "expected": {
+    "findings": [
+      {
+        "level": "info",
+        "code": "hardening_cookie_optional_flag",
+        "message": "The CAS_PROGRAM cookie is set without HttpOnly — normal for a cookie a script has to read, so nothing needs fixing.",
+        "fix": "Optional: add HttpOnly to CAS_PROGRAM if nothing on the page reads it."
+      }
+    ],
+    "evidence": [
+      {
+        "label": "cookies",
+        "value": "CAS_PROGRAM (Secure, SameSite=None)"
+      }
+    ],
+    "clause": "its cookies are not session cookies"
+  }
+}

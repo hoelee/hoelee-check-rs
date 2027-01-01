@@ -1,0 +1,29 @@
+{
+  "module": "hardening",
+  "fn": "analyseCookies",
+  "note": "live set-cookie google.com",
+  "args": [
+    [
+      "__Secure-STRP=REDACTED; expires=Fri, 01-Jan-2027 04:34:59 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=strict",
+      "AEC=REDACTED; expires=Wed, 30-Jun-2027 04:29:59 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax",
+      "NID=REDACTED; expires=Sat, 03-Jul-2027 04:29:59 GMT; path=/; domain=.google.com; HttpOnly"
+    ]
+  ],
+  "expected": {
+    "findings": [
+      {
+        "level": "info",
+        "code": "hardening_cookie_optional_flag",
+        "message": "The NID cookie is set without Secure — normal for a cookie a script has to read, so nothing needs fixing.",
+        "fix": "Optional: add Secure to NID if nothing on the page reads it."
+      }
+    ],
+    "evidence": [
+      {
+        "label": "cookies",
+        "value": "__Secure-STRP (HttpOnly, Secure, SameSite=strict), AEC (HttpOnly, Secure, SameSite=lax), NID (HttpOnly)"
+      }
+    ],
+    "clause": "its cookies are not session cookies"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "module": "hardening",
+  "fn": "describeIssuer",
+  "note": "live sifumail.com",
+  "args": [
+    {
+      "CN": "TRAEFIK DEFAULT CERT"
+    }
+  ],
+  "expected": "TRAEFIK DEFAULT CERT"
+}

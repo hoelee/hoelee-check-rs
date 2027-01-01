@@ -1,0 +1,58 @@
+{
+  "module": "mail-auth",
+  "fn": "parseSpf",
+  "note": "live microsoft.com",
+  "args": [
+    "v=spf1 include:_spf-a.microsoft.com include:_spf-b.microsoft.com include:_spf-ssg-a.msft.net include:_spf1-meo.microsoft.com -all"
+  ],
+  "expected": {
+    "record": "v=spf1 include:_spf-a.microsoft.com include:_spf-b.microsoft.com include:_spf-ssg-a.msft.net include:_spf1-meo.microsoft.com -all",
+    "valid": true,
+    "mechanisms": [
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "_spf-a.microsoft.com",
+        "cidr": null,
+        "raw": "include:_spf-a.microsoft.com"
+      },
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "_spf-b.microsoft.com",
+        "cidr": null,
+        "raw": "include:_spf-b.microsoft.com"
+      },
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "_spf-ssg-a.msft.net",
+        "cidr": null,
+        "raw": "include:_spf-ssg-a.msft.net"
+      },
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "_spf1-meo.microsoft.com",
+        "cidr": null,
+        "raw": "include:_spf1-meo.microsoft.com"
+      },
+      {
+        "qualifier": "-",
+        "name": "all",
+        "value": "",
+        "cidr": null,
+        "raw": "-all"
+      }
+    ],
+    "modifiers": {},
+    "lookups": 4,
+    "all": {
+      "qualifier": "-",
+      "raw": "-all"
+    },
+    "redirect": null,
+    "unknown": [],
+    "exp": null
+  }
+}

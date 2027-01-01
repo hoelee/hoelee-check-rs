@@ -1,0 +1,13 @@
+{
+  "module": "mail-auth",
+  "fn": "parseMx",
+  "note": "no MX records",
+  "args": [
+    []
+  ],
+  "expected": {
+    "records": [],
+    "nullMx": false,
+    "count": 0
+  }
+}

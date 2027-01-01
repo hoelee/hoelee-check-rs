@@ -1,0 +1,17 @@
+[package]
+name = "check-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+description = "Contract types, port data models and pure analysers for hoelee-check"
+
+[dependencies]
+serde.workspace = true
+schemars.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

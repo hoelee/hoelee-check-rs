@@ -1,0 +1,19 @@
+{
+  "module": "mail-transport",
+  "fn": "parseBimiTxt",
+  "note": "full BIMI",
+  "args": [
+    [
+      "v=BIMI1; l=https://example.com/logo.svg; a=https://example.com/vmc.pem"
+    ]
+  ],
+  "expected": {
+    "present": true,
+    "valid": true,
+    "record": "v=BIMI1; l=https://example.com/logo.svg; a=https://example.com/vmc.pem",
+    "location": "https://example.com/logo.svg",
+    "authority": "https://example.com/vmc.pem",
+    "count": 1,
+    "stray": 0
+  }
+}

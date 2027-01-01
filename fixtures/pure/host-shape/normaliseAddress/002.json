@@ -1,0 +1,9 @@
+{
+  "module": "host-shape",
+  "fn": "normaliseAddress",
+  "note": "bare mixed-case host",
+  "args": [
+    "WWW.Example.com"
+  ],
+  "expected": "WWW.Example.com"
+}

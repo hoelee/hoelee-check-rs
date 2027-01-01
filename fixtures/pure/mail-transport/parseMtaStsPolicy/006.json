@@ -1,0 +1,21 @@
+{
+  "module": "mail-transport",
+  "fn": "parseMtaStsPolicy",
+  "note": "unknown mode",
+  "args": [
+    "version: STSv1\nmode: strict\nmax_age: 86400\nmx: mx.example.com\n"
+  ],
+  "expected": {
+    "isPolicy": true,
+    "valid": false,
+    "version": "STSv1",
+    "mode": "strict",
+    "modeKnown": false,
+    "maxAge": 86400,
+    "mx": [
+      "mx.example.com"
+    ],
+    "unknown": {},
+    "lines": 4
+  }
+}

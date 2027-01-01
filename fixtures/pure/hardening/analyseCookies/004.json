@@ -1,0 +1,24 @@
+{
+  "module": "hardening",
+  "fn": "analyseCookies",
+  "note": "no cookies",
+  "args": [
+    []
+  ],
+  "expected": {
+    "findings": [
+      {
+        "level": "info",
+        "code": "hardening_cookies_none",
+        "message": "This response set no cookies, so there was nothing to check here."
+      }
+    ],
+    "evidence": [
+      {
+        "label": "cookies",
+        "value": "none set on this response"
+      }
+    ],
+    "clause": "no cookies were set"
+  }
+}

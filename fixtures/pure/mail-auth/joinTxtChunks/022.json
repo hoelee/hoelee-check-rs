@@ -1,0 +1,15 @@
+{
+  "module": "mail-auth",
+  "fn": "joinTxtChunks",
+  "note": "resolveTxt(_dmarc.microsoft.com)",
+  "args": [
+    [
+      [
+        "v=DMARC1; p=reject; pct=100; rua=mailto:itex-rua@microsoft.com; ruf=mailto:itex-ruf@microsoft.com; fo=1"
+      ]
+    ]
+  ],
+  "expected": [
+    "v=DMARC1; p=reject; pct=100; rua=mailto:itex-rua@microsoft.com; ruf=mailto:itex-ruf@microsoft.com; fo=1"
+  ]
+}

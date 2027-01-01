@@ -1,0 +1,406 @@
+{
+  "domain": "expired.badssl.com",
+  "capturedAt": "2027-01-01T04:30:00.033Z",
+  "now": 1798804800000,
+  "nowIso": "2027-01-01T12:00:00.000Z",
+  "lookup": {
+    "expired.badssl.com": {
+      "addresses": [
+        {
+          "address": "104.154.89.105",
+          "family": 4
+        }
+      ]
+    },
+    "badssl.com": {
+      "addresses": [
+        {
+          "address": "104.154.89.105",
+          "family": 4
+        }
+      ]
+    }
+  },
+  "dns": [
+    {
+      "op": "resolveMx",
+      "name": "expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "_dmarc.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "s1._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "s2._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "smtp._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "default._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "selector1._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "google._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "dkim._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "k2._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "mail._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "k1._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "mandrill._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "selector2._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "amazonses._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "_dmarc.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "_mta-sts.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "default._bimi.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "_smtp._tls.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveCaa",
+      "name": "expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveCaa",
+      "name": "badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    }
+  ],
+  "http": [
+    {
+      "method": "HEAD",
+      "url": "https://expired.badssl.com/",
+      "options": {
+        "method": "HEAD",
+        "timeoutMs": 5000
+      },
+      "error": {
+        "name": "NetGuardError",
+        "code": "request_failed",
+        "message": "read ECONNRESET"
+      }
+    },
+    {
+      "method": "HEAD",
+      "url": "http://expired.badssl.com/",
+      "options": {
+        "method": "HEAD",
+        "timeoutMs": 5000
+      },
+      "ok": {
+        "status": 301,
+        "headers": {
+          "server": [
+            "nginx/1.10.3 (Ubuntu)"
+          ],
+          "date": [
+            "Fri, 01 Jan 2027 04:30:05 GMT"
+          ],
+          "content-type": [
+            "text/html"
+          ],
+          "content-length": [
+            "194"
+          ],
+          "connection": [
+            "close"
+          ],
+          "location": [
+            "https://expired.badssl.com/"
+          ]
+        },
+        "body": "",
+        "bodyBytes": 0,
+        "decodedBytes": 0,
+        "contentEncoding": null,
+        "url": "http://expired.badssl.com/",
+        "address": "104.154.89.105",
+        "family": 4,
+        "truncated": false,
+        "tls": null
+      }
+    },
+    {
+      "method": "HEAD",
+      "url": "https://badssl.com/",
+      "options": {
+        "method": "HEAD",
+        "timeoutMs": 5000
+      },
+      "error": {
+        "name": "NetGuardError",
+        "code": "request_failed",
+        "message": "read ECONNRESET"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://expired.badssl.com/",
+      "options": {
+        "maxBytes": 262144,
+        "timeoutMs": 8000,
+        "accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5",
+        "acceptEncoding": "br, gzip"
+      },
+      "error": {
+        "name": "NetGuardError",
+        "code": "tls_expired",
+        "message": "The certificate on that site has expired."
+      }
+    }
+  ],
+  "tls": [
+    {
+      "host": "expired.badssl.com",
+      "error": {
+        "name": "NetGuardError",
+        "code": "request_failed",
+        "message": "read ECONNRESET"
+      }
+    }
+  ],
+  "httpPage": {
+    "error": {
+      "name": "NetGuardError",
+      "code": "request_failed",
+      "message": "read ECONNRESET"
+    }
+  },
+  "results": {
+    "mail-auth": {
+      "state": "ok",
+      "summary": "This host does not send or receive email of its own. Email for badssl.com is what matters — check badssl.com.",
+      "evidence": [
+        {
+          "label": "SPF record",
+          "value": "none"
+        },
+        {
+          "label": "DMARC record",
+          "value": "none"
+        },
+        {
+          "label": "DKIM key",
+          "value": "none of 13 selectors"
+        },
+        {
+          "label": "MX records",
+          "value": "none"
+        }
+      ],
+      "findings": [
+        {
+          "level": "info",
+          "code": "subdomain_no_mail",
+          "message": "expired.badssl.com publishes no mail servers and no email records, which is normal for a subdomain that only hosts a website or an app.",
+          "fix": "Check badssl.com for SPF, DKIM and DMARC — that is the domain your mail is actually sent from."
+        }
+      ]
+    },
+    "mail-transport": {
+      "state": "ok",
+      "summary": "This host does not send or receive email of its own, so MTA-STS, TLS-RPT and BIMI for badssl.com are what matter — check badssl.com.",
+      "evidence": [
+        {
+          "label": "MTA-STS record",
+          "value": "none"
+        },
+        {
+          "label": "TLS-RPT record",
+          "value": "none"
+        },
+        {
+          "label": "BIMI record",
+          "value": "none"
+        },
+        {
+          "label": "DMARC policy",
+          "value": "none",
+          "note": "read only to judge whether BIMI counts"
+        }
+      ],
+      "findings": [
+        {
+          "level": "info",
+          "code": "subdomain_no_mail",
+          "message": "expired.badssl.com publishes no MTA-STS, TLS-RPT or BIMI record, which is normal for a subdomain that only hosts a website or an app.",
+          "fix": "Check badssl.com: that is the domain your mail is actually sent from."
+        }
+      ]
+    },
+    "tls": {
+      "state": "not-evaluated",
+      "summary": "The certificate could not be read: read ECONNRESET",
+      "evidence": [
+        {
+          "label": "address",
+          "value": "expired.badssl.com"
+        }
+      ],
+      "findings": []
+    },
+    "http": {
+      "state": "not-evaluated",
+      "summary": "The page could not be loaded: read ECONNRESET",
+      "evidence": [
+        {
+          "label": "address",
+          "value": "expired.badssl.com"
+        }
+      ],
+      "findings": []
+    },
+    "host-shape": {
+      "state": "not-evaluated",
+      "summary": "expired.badssl.com could not be reached, so nothing was judged about its two addresses.",
+      "evidence": [
+        {
+          "label": "https://expired.badssl.com/",
+          "value": "not judged -- the request failed"
+        },
+        {
+          "label": "https://badssl.com/",
+          "value": "not judged -- the request failed"
+        }
+      ],
+      "findings": [
+        {
+          "level": "info",
+          "code": "host_form_unjudged",
+          "message": "expired.badssl.com could not be judged -- the request failed."
+        },
+        {
+          "level": "info",
+          "code": "host_form_unjudged",
+          "message": "badssl.com could not be judged -- the request failed."
+        }
+      ]
+    },
+    "hardening": {
+      "state": "not-evaluated",
+      "summary": "The certificate has expired, so the page was not read and nothing was judged.",
+      "evidence": [
+        {
+          "label": "address",
+          "value": "https://expired.badssl.com/"
+        },
+        {
+          "label": "reason",
+          "value": "tls_expired"
+        }
+      ],
+      "findings": []
+    }
+  }
+}

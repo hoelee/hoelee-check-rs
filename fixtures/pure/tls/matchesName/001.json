@@ -1,0 +1,10 @@
+{
+  "module": "tls",
+  "fn": "matchesName",
+  "note": "exact",
+  "args": [
+    "example.com",
+    "example.com"
+  ],
+  "expected": true
+}

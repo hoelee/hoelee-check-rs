@@ -1,0 +1,22 @@
+{
+  "module": "mail-transport",
+  "fn": "parseMtaStsPolicy",
+  "note": "canonical enforce policy",
+  "args": [
+    "version: STSv1\nmode: enforce\nmax_age: 86400\nmx: mx.zoho.com\nmx: mx2.zoho.com\n"
+  ],
+  "expected": {
+    "isPolicy": true,
+    "valid": true,
+    "version": "STSv1",
+    "mode": "enforce",
+    "modeKnown": true,
+    "maxAge": 86400,
+    "mx": [
+      "mx.zoho.com",
+      "mx2.zoho.com"
+    ],
+    "unknown": {},
+    "lines": 5
+  }
+}

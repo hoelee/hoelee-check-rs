@@ -1,0 +1,18 @@
+{
+  "module": "tls",
+  "fn": "parseSanList",
+  "note": "live example.com",
+  "args": [
+    "DNS:example.com, DNS:*.example.com"
+  ],
+  "expected": [
+    {
+      "type": "DNS",
+      "value": "example.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.example.com"
+    }
+  ]
+}

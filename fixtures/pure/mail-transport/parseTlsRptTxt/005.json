@@ -1,0 +1,18 @@
+{
+  "module": "mail-transport",
+  "fn": "parseTlsRptTxt",
+  "note": "wrong version",
+  "args": [
+    [
+      "v=TLSRPTv2; rua=mailto:tls@example.com"
+    ]
+  ],
+  "expected": {
+    "present": true,
+    "valid": false,
+    "record": null,
+    "rua": [],
+    "count": 0,
+    "stray": 1
+  }
+}

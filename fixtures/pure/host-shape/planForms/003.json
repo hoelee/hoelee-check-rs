@@ -1,0 +1,16 @@
+{
+  "module": "host-shape",
+  "fn": "planForms",
+  "note": "multi-label suffix",
+  "args": [
+    "shop.example.co.uk"
+  ],
+  "expected": {
+    "typed": "shop.example.co.uk",
+    "forms": [
+      "shop.example.co.uk",
+      "example.co.uk"
+    ],
+    "single": null
+  }
+}

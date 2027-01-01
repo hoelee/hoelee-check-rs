@@ -1,0 +1,81 @@
+{
+  "module": "mail-auth",
+  "fn": "parseSpf",
+  "note": "every mechanism and modifier at once",
+  "args": [
+    "v=spf1 ip4:203.0.113.0/24 ip6:2001:db8::/32 a:mail.example.my/24 mx ptr exists:%{i}.example.my include:_spf.example.my redirect=_spf2.example.my ~all"
+  ],
+  "expected": {
+    "record": "v=spf1 ip4:203.0.113.0/24 ip6:2001:db8::/32 a:mail.example.my/24 mx ptr exists:%{i}.example.my include:_spf.example.my redirect=_spf2.example.my ~all",
+    "valid": true,
+    "mechanisms": [
+      {
+        "qualifier": "+",
+        "name": "ip4",
+        "value": "203.0.113.0",
+        "cidr": "24",
+        "raw": "ip4:203.0.113.0/24"
+      },
+      {
+        "qualifier": "+",
+        "name": "ip6",
+        "value": "2001:db8::",
+        "cidr": "32",
+        "raw": "ip6:2001:db8::/32"
+      },
+      {
+        "qualifier": "+",
+        "name": "a",
+        "value": "mail.example.my",
+        "cidr": "24",
+        "raw": "a:mail.example.my/24"
+      },
+      {
+        "qualifier": "+",
+        "name": "mx",
+        "value": "",
+        "cidr": null,
+        "raw": "mx"
+      },
+      {
+        "qualifier": "+",
+        "name": "ptr",
+        "value": "",
+        "cidr": null,
+        "raw": "ptr"
+      },
+      {
+        "qualifier": "+",
+        "name": "exists",
+        "value": "%{i}.example.my",
+        "cidr": null,
+        "raw": "exists:%{i}.example.my"
+      },
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "_spf.example.my",
+        "cidr": null,
+        "raw": "include:_spf.example.my"
+      },
+      {
+        "qualifier": "~",
+        "name": "all",
+        "value": "",
+        "cidr": null,
+        "raw": "~all"
+      }
+    ],
+    "modifiers": {
+      "redirect": "_spf2.example.my"
+    },
+    "lookups": 6,
+    "all": {
+      "qualifier": "~",
+      "raw": "~all"
+    },
+    "redirect": "_spf2.example.my",
+    "unknown": [],
+    "exp": null
+  }
+}

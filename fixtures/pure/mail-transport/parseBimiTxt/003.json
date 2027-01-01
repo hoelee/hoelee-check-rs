@@ -1,0 +1,19 @@
+{
+  "module": "mail-transport",
+  "fn": "parseBimiTxt",
+  "note": "no logo",
+  "args": [
+    [
+      "v=BIMI1; l="
+    ]
+  ],
+  "expected": {
+    "present": true,
+    "valid": false,
+    "record": "v=BIMI1; l=",
+    "location": null,
+    "authority": null,
+    "count": 1,
+    "stray": 0
+  }
+}

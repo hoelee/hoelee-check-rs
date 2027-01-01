@@ -1,0 +1,15 @@
+[package]
+name = "check-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+description = "HTTP server for hoelee-check"
+
+[[bin]]
+name = "hoelee-check-server"
+path = "src/main.rs"
+
+[dependencies]

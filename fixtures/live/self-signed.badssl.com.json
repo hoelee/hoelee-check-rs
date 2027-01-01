@@ -1,0 +1,509 @@
+{
+  "domain": "self-signed.badssl.com",
+  "capturedAt": "2027-01-01T04:30:08.011Z",
+  "now": 1798804800000,
+  "nowIso": "2027-01-01T12:00:00.000Z",
+  "lookup": {
+    "self-signed.badssl.com": {
+      "addresses": [
+        {
+          "address": "104.154.89.105",
+          "family": 4
+        }
+      ]
+    },
+    "badssl.com": {
+      "addresses": [
+        {
+          "address": "104.154.89.105",
+          "family": 4
+        }
+      ]
+    }
+  },
+  "dns": [
+    {
+      "op": "resolveMx",
+      "name": "self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "_dmarc.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "default._domainkey.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "k1._domainkey.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "mandrill._domainkey.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "dkim._domainkey.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "k2._domainkey.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "s2._domainkey.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "s1._domainkey.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "amazonses._domainkey.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "mail._domainkey.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "selector1._domainkey.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "selector2._domainkey.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "smtp._domainkey.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "google._domainkey.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "_dmarc.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "default._bimi.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "_mta-sts.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "_smtp._tls.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveCaa",
+      "name": "self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveCaa",
+      "name": "badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    }
+  ],
+  "http": [
+    {
+      "method": "HEAD",
+      "url": "https://self-signed.badssl.com/",
+      "options": {
+        "method": "HEAD",
+        "timeoutMs": 5000
+      },
+      "error": {
+        "name": "NetGuardError",
+        "code": "timeout",
+        "message": "The site did not answer in time."
+      }
+    },
+    {
+      "method": "HEAD",
+      "url": "http://self-signed.badssl.com/",
+      "options": {
+        "method": "HEAD",
+        "timeoutMs": 5000
+      },
+      "ok": {
+        "status": 301,
+        "headers": {
+          "server": [
+            "nginx/1.10.3 (Ubuntu)"
+          ],
+          "date": [
+            "Fri, 01 Jan 2027 04:30:30 GMT"
+          ],
+          "content-type": [
+            "text/html"
+          ],
+          "content-length": [
+            "194"
+          ],
+          "connection": [
+            "close"
+          ],
+          "location": [
+            "https://self-signed.badssl.com/"
+          ]
+        },
+        "body": "",
+        "bodyBytes": 0,
+        "decodedBytes": 0,
+        "contentEncoding": null,
+        "url": "http://self-signed.badssl.com/",
+        "address": "104.154.89.105",
+        "family": 4,
+        "truncated": false,
+        "tls": null
+      }
+    },
+    {
+      "method": "HEAD",
+      "url": "https://badssl.com/",
+      "options": {
+        "method": "HEAD",
+        "timeoutMs": 5000
+      },
+      "ok": {
+        "status": 200,
+        "headers": {
+          "server": [
+            "nginx/1.10.3 (Ubuntu)"
+          ],
+          "date": [
+            "Fri, 01 Jan 2027 04:30:31 GMT"
+          ],
+          "content-type": [
+            "text/html"
+          ],
+          "content-length": [
+            "11673"
+          ],
+          "last-modified": [
+            "Tue, 29 Dec 2026 21:00:40 GMT"
+          ],
+          "connection": [
+            "close"
+          ],
+          "etag": [
+            "\"6b341f78-2d99\""
+          ],
+          "cache-control": [
+            "no-store"
+          ],
+          "accept-ranges": [
+            "bytes"
+          ]
+        },
+        "body": "",
+        "bodyBytes": 0,
+        "decodedBytes": 0,
+        "contentEncoding": null,
+        "url": "https://badssl.com/",
+        "address": "104.154.89.105",
+        "family": 4,
+        "truncated": false,
+        "tls": {
+          "alpn": null,
+          "cipher": null,
+          "cert": null,
+          "chain": [
+            {
+              "subject": {
+                "CN": "*.badssl.com"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "Let's Encrypt",
+                "CN": "YR2"
+              },
+              "validFrom": "Dec  1 20:02:53 2026 GMT",
+              "validTo": "Mar  1 20:02:52 2027 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "8D:EA:B5:2F:11:B0:C1:4F:BB:23:E1:69:1A:DB:30:D6:ED:63:C0:FE:C5:07:1C:90:3B:92:C9:9F:E4:AD:71:38",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "Let's Encrypt",
+                "CN": "YR2"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "ISRG",
+                "CN": "Root YR"
+              },
+              "validFrom": "Sep  3 00:00:00 2025 GMT",
+              "validTo": "Sep  2 23:59:59 2028 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "23:8B:85:A0:09:9C:65:B9:70:47:7D:57:24:F1:A1:D4:75:CE:50:58:CF:FE:4E:FA:87:33:89:9B:DB:86:3C:47",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "ISRG",
+                "CN": "Root YR"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "Internet Security Research Group",
+                "CN": "ISRG Root X1"
+              },
+              "validFrom": "May 13 00:00:00 2026 GMT",
+              "validTo": "Sep  2 23:59:59 2032 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "07:26:39:D0:B1:40:D5:BF:FA:E1:6A:D9:C3:F6:CC:60:86:04:06:21:F5:1E:E6:1A:6D:46:A8:91:5C:07:CF:76",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "Internet Security Research Group",
+                "CN": "ISRG Root X1"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "Internet Security Research Group",
+                "CN": "ISRG Root X1"
+              },
+              "validFrom": "Jun  4 11:04:38 2015 GMT",
+              "validTo": "Jun  4 11:04:38 2035 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "96:BC:EC:06:26:49:76:F3:74:60:77:9A:CF:28:C5:A7:CF:E8:A3:C0:AA:E1:1A:8F:FC:EE:05:C0:BD:DF:08:C6",
+              "selfSigned": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://self-signed.badssl.com/",
+      "options": {
+        "maxBytes": 262144,
+        "timeoutMs": 8000,
+        "accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5",
+        "acceptEncoding": "br, gzip"
+      },
+      "error": {
+        "name": "NetGuardError",
+        "code": "tls_invalid",
+        "message": "The certificate on that site could not be verified."
+      }
+    }
+  ],
+  "tls": [
+    {
+      "host": "self-signed.badssl.com",
+      "error": {
+        "name": "NetGuardError",
+        "code": "timeout",
+        "message": "That took too long."
+      }
+    }
+  ],
+  "httpPage": {
+    "error": {
+      "name": "NetGuardError",
+      "code": "timeout",
+      "message": "The site did not answer in time."
+    }
+  },
+  "results": {
+    "mail-auth": {
+      "state": "ok",
+      "summary": "This host does not send or receive email of its own. Email for badssl.com is what matters — check badssl.com.",
+      "evidence": [
+        {
+          "label": "SPF record",
+          "value": "none"
+        },
+        {
+          "label": "DMARC record",
+          "value": "none"
+        },
+        {
+          "label": "DKIM key",
+          "value": "none of 13 selectors"
+        },
+        {
+          "label": "MX records",
+          "value": "none"
+        }
+      ],
+      "findings": [
+        {
+          "level": "info",
+          "code": "subdomain_no_mail",
+          "message": "self-signed.badssl.com publishes no mail servers and no email records, which is normal for a subdomain that only hosts a website or an app.",
+          "fix": "Check badssl.com for SPF, DKIM and DMARC — that is the domain your mail is actually sent from."
+        }
+      ]
+    },
+    "mail-transport": {
+      "state": "ok",
+      "summary": "This host does not send or receive email of its own, so MTA-STS, TLS-RPT and BIMI for badssl.com are what matter — check badssl.com.",
+      "evidence": [
+        {
+          "label": "MTA-STS record",
+          "value": "none"
+        },
+        {
+          "label": "TLS-RPT record",
+          "value": "none"
+        },
+        {
+          "label": "BIMI record",
+          "value": "none"
+        },
+        {
+          "label": "DMARC policy",
+          "value": "none",
+          "note": "read only to judge whether BIMI counts"
+        }
+      ],
+      "findings": [
+        {
+          "level": "info",
+          "code": "subdomain_no_mail",
+          "message": "self-signed.badssl.com publishes no MTA-STS, TLS-RPT or BIMI record, which is normal for a subdomain that only hosts a website or an app.",
+          "fix": "Check badssl.com: that is the domain your mail is actually sent from."
+        }
+      ]
+    },
+    "tls": {
+      "state": "not-evaluated",
+      "summary": "The TLS handshake did not finish in time — the server may be down or filtering port 443. Nothing was judged about its certificate.",
+      "evidence": [
+        {
+          "label": "address",
+          "value": "self-signed.badssl.com"
+        }
+      ],
+      "findings": []
+    },
+    "http": {
+      "state": "not-evaluated",
+      "summary": "The site did not answer in time. Nothing was judged about it.",
+      "evidence": [
+        {
+          "label": "address",
+          "value": "self-signed.badssl.com"
+        }
+      ],
+      "findings": []
+    },
+    "host-shape": {
+      "state": "not-evaluated",
+      "summary": "self-signed.badssl.com did not answer in time, so nothing was judged about its two addresses.",
+      "evidence": [
+        {
+          "label": "https://self-signed.badssl.com/",
+          "value": "not judged -- it did not answer in time"
+        },
+        {
+          "label": "https://badssl.com/",
+          "value": "https://badssl.com/ (200)"
+        }
+      ],
+      "findings": [
+        {
+          "level": "info",
+          "code": "host_form_unjudged",
+          "message": "self-signed.badssl.com could not be judged -- it did not answer in time."
+        }
+      ]
+    },
+    "hardening": {
+      "state": "not-evaluated",
+      "summary": "The certificate could not be verified, so the page was not read and nothing was judged.",
+      "evidence": [
+        {
+          "label": "address",
+          "value": "https://self-signed.badssl.com/"
+        },
+        {
+          "label": "reason",
+          "value": "tls_invalid"
+        }
+      ],
+      "findings": []
+    }
+  }
+}

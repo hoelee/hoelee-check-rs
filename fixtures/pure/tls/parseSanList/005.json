@@ -1,0 +1,18 @@
+{
+  "module": "tls",
+  "fn": "parseSanList",
+  "note": "live http.badssl.com",
+  "args": [
+    "DNS:*.badssl.com, DNS:badssl.com"
+  ],
+  "expected": [
+    {
+      "type": "DNS",
+      "value": "*.badssl.com"
+    },
+    {
+      "type": "DNS",
+      "value": "badssl.com"
+    }
+  ]
+}

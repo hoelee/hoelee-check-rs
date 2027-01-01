@@ -1,0 +1,18 @@
+{
+  "module": "mail-transport",
+  "fn": "parseMtaStsTxt",
+  "note": "valid",
+  "args": [
+    [
+      "v=STSv1; id=20240101T000000"
+    ]
+  ],
+  "expected": {
+    "present": true,
+    "valid": true,
+    "id": "20240101T000000",
+    "record": "v=STSv1; id=20240101T000000",
+    "count": 1,
+    "stray": 0
+  }
+}

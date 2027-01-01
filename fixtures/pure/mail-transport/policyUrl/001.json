@@ -1,0 +1,9 @@
+{
+  "module": "mail-transport",
+  "fn": "policyUrl",
+  "note": "policy URL builder",
+  "args": [
+    "example.com"
+  ],
+  "expected": "https://mta-sts.example.com/.well-known/mta-sts.txt"
+}

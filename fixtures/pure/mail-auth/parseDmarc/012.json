@@ -1,0 +1,26 @@
+{
+  "module": "mail-auth",
+  "fn": "parseDmarc",
+  "note": "pct zero",
+  "args": [
+    "v=DMARC1; p=reject; pct=0"
+  ],
+  "expected": {
+    "record": "v=DMARC1; p=reject; pct=0",
+    "valid": true,
+    "version": "DMARC1",
+    "p": "reject",
+    "sp": null,
+    "pct": 0,
+    "rua": [],
+    "ruf": [],
+    "adkim": null,
+    "aspf": null,
+    "fo": null,
+    "tags": {
+      "v": "DMARC1",
+      "p": "reject",
+      "pct": "0"
+    }
+  }
+}

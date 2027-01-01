@@ -1,0 +1,16 @@
+{
+  "module": "host-shape",
+  "fn": "planForms",
+  "note": "IP literal",
+  "args": [
+    "127.0.0.1"
+  ],
+  "expected": {
+    "typed": "127.0.0.1",
+    "forms": [
+      "127.0.0.1",
+      "0.1"
+    ],
+    "single": null
+  }
+}

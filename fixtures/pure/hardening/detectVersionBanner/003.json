@@ -1,0 +1,16 @@
+{
+  "module": "hardening",
+  "fn": "detectVersionBanner",
+  "note": "x-powered-by",
+  "args": [
+    {
+      "x-powered-by": "PHP/8.1.2"
+    }
+  ],
+  "expected": [
+    {
+      "header": "X-Powered-By",
+      "value": "PHP/8.1.2"
+    }
+  ]
+}

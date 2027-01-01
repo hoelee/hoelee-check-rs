@@ -1,0 +1,9 @@
+{
+  "module": "tls",
+  "fn": "isWeakSignature",
+  "note": "SHA-1 is weak",
+  "args": [
+    "sha1WithRSAEncryption"
+  ],
+  "expected": true
+}

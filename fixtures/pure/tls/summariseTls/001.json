@@ -1,0 +1,205 @@
+{
+  "module": "tls",
+  "fn": "summariseTls",
+  "note": "live inspect digikedai.com",
+  "args": [
+    {
+      "host": "digikedai.com",
+      "port": 443,
+      "address": "104.21.6.75",
+      "alpn": "http/1.1",
+      "cipher": {
+        "name": "TLS_AES_256_GCM_SHA384",
+        "standardName": "TLS_AES_256_GCM_SHA384",
+        "version": "TLSv1.3"
+      },
+      "cert": {
+        "subject": {
+          "CN": "digikedai.com"
+        },
+        "issuer": {
+          "C": "US",
+          "O": "Google Trust Services",
+          "CN": "WE6"
+        },
+        "validFrom": "Dec 20 02:48:23 2026 GMT",
+        "validTo": "Feb 18 01:47:02 2027 GMT",
+        "subjectAltName": "DNS:digikedai.com, DNS:*.digikedai.com",
+        "serialNumber": "64DC8078D3A85C4413FFEE7A52FA1864",
+        "fingerprint256": "B2:51:21:E1:70:7D:B1:33:69:8E:1F:76:14:AD:65:C2:E5:39:14:96:EB:C3:4F:9A:5A:44:06:39:5A:22:B0:6F",
+        "signatureAlgorithm": null,
+        "authorized": true,
+        "authorizationError": null,
+        "protocol": "TLSv1.3",
+        "chain": [
+          {
+            "subject": {
+              "CN": "digikedai.com"
+            },
+            "issuer": {
+              "C": "US",
+              "O": "Google Trust Services",
+              "CN": "WE6"
+            },
+            "validFrom": "Dec 20 02:48:23 2026 GMT",
+            "validTo": "Feb 18 01:47:02 2027 GMT",
+            "signatureAlgorithm": null,
+            "fingerprint256": "B2:51:21:E1:70:7D:B1:33:69:8E:1F:76:14:AD:65:C2:E5:39:14:96:EB:C3:4F:9A:5A:44:06:39:5A:22:B0:6F",
+            "selfSigned": false
+          },
+          {
+            "subject": {
+              "C": "US",
+              "O": "Google Trust Services",
+              "CN": "WE6"
+            },
+            "issuer": {
+              "C": "US",
+              "O": "Google Trust Services LLC",
+              "CN": "GTS Root R4"
+            },
+            "validFrom": "Dec 15 09:00:00 2026 GMT",
+            "validTo": "Oct 24 14:00:00 2029 GMT",
+            "signatureAlgorithm": null,
+            "fingerprint256": "92:49:89:44:0A:69:30:0E:66:25:2E:AA:E1:AC:CC:72:FB:2C:BA:FF:F3:16:07:7F:2A:FB:78:4C:5A:41:C5:24",
+            "selfSigned": false
+          },
+          {
+            "subject": {
+              "C": "US",
+              "O": "Google Trust Services LLC",
+              "CN": "GTS Root R4"
+            },
+            "issuer": {
+              "C": "BE",
+              "O": "GlobalSign nv-sa",
+              "OU": "Root CA",
+              "CN": "GlobalSign Root CA"
+            },
+            "validFrom": "Nov 15 03:43:21 2023 GMT",
+            "validTo": "Jan 28 00:00:42 2028 GMT",
+            "signatureAlgorithm": null,
+            "fingerprint256": "76:B2:7B:80:A5:80:27:DC:3C:F1:DA:68:DA:C1:70:10:ED:93:99:7D:0B:60:3E:2F:AD:BE:85:01:24:93:B5:A7",
+            "selfSigned": false
+          }
+        ]
+      },
+      "chain": [
+        {
+          "subject": {
+            "CN": "digikedai.com"
+          },
+          "issuer": {
+            "C": "US",
+            "O": "Google Trust Services",
+            "CN": "WE6"
+          },
+          "validFrom": "Dec 20 02:48:23 2026 GMT",
+          "validTo": "Feb 18 01:47:02 2027 GMT",
+          "signatureAlgorithm": null,
+          "fingerprint256": "B2:51:21:E1:70:7D:B1:33:69:8E:1F:76:14:AD:65:C2:E5:39:14:96:EB:C3:4F:9A:5A:44:06:39:5A:22:B0:6F",
+          "selfSigned": false
+        },
+        {
+          "subject": {
+            "C": "US",
+            "O": "Google Trust Services",
+            "CN": "WE6"
+          },
+          "issuer": {
+            "C": "US",
+            "O": "Google Trust Services LLC",
+            "CN": "GTS Root R4"
+          },
+          "validFrom": "Dec 15 09:00:00 2026 GMT",
+          "validTo": "Oct 24 14:00:00 2029 GMT",
+          "signatureAlgorithm": null,
+          "fingerprint256": "92:49:89:44:0A:69:30:0E:66:25:2E:AA:E1:AC:CC:72:FB:2C:BA:FF:F3:16:07:7F:2A:FB:78:4C:5A:41:C5:24",
+          "selfSigned": false
+        },
+        {
+          "subject": {
+            "C": "US",
+            "O": "Google Trust Services LLC",
+            "CN": "GTS Root R4"
+          },
+          "issuer": {
+            "C": "BE",
+            "O": "GlobalSign nv-sa",
+            "OU": "Root CA",
+            "CN": "GlobalSign Root CA"
+          },
+          "validFrom": "Nov 15 03:43:21 2023 GMT",
+          "validTo": "Jan 28 00:00:42 2028 GMT",
+          "signatureAlgorithm": null,
+          "fingerprint256": "76:B2:7B:80:A5:80:27:DC:3C:F1:DA:68:DA:C1:70:10:ED:93:99:7D:0B:60:3E:2F:AD:BE:85:01:24:93:B5:A7",
+          "selfSigned": false
+        }
+      ]
+    },
+    {
+      "host": "digikedai.com",
+      "now": 1798804800000
+    }
+  ],
+  "expected": {
+    "state": "ok",
+    "summary": "The certificate for digikedai.com is valid, covers the name, and expires in 47 days.",
+    "findings": [
+      {
+        "level": "ok",
+        "code": "tls_valid",
+        "message": "The certificate is valid and expires in 47 days."
+      },
+      {
+        "level": "ok",
+        "code": "tls_name_match",
+        "message": "The certificate covers digikedai.com."
+      }
+    ],
+    "evidence": [
+      {
+        "label": "chain",
+        "value": "3 certificates, site certificate first"
+      },
+      {
+        "label": "issued to",
+        "value": "digikedai.com"
+      },
+      {
+        "label": "issued by",
+        "value": "WE6, Google Trust Services"
+      },
+      {
+        "label": "valid until",
+        "value": "2027-02-18T01:47:02.000Z"
+      },
+      {
+        "label": "days left",
+        "value": "47"
+      },
+      {
+        "label": "names on certificate",
+        "value": "digikedai.com, *.digikedai.com"
+      },
+      {
+        "label": "protocol",
+        "value": "TLSv1.3"
+      },
+      {
+        "label": "cipher",
+        "value": "TLS_AES_256_GCM_SHA384"
+      },
+      {
+        "label": "address",
+        "value": "104.21.6.75"
+      }
+    ],
+    "daysToExpiry": 47,
+    "san": [
+      "digikedai.com",
+      "*.digikedai.com"
+    ],
+    "chainLength": 3
+  }
+}

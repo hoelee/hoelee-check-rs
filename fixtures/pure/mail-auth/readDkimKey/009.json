@@ -1,0 +1,13 @@
+{
+  "module": "mail-auth",
+  "fn": "readDkimKey",
+  "note": "no records",
+  "args": [
+    []
+  ],
+  "expected": {
+    "key": false,
+    "revoked": false,
+    "tags": {}
+  }
+}

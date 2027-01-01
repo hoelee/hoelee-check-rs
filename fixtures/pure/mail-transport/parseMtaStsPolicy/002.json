@@ -1,0 +1,21 @@
+{
+  "module": "mail-transport",
+  "fn": "parseMtaStsPolicy",
+  "note": "CRLF, comments, uppercase",
+  "args": [
+    "# generated\r\nversion: STSv1\r\nmode: TESTING\r\nmax_age: 604800\r\nmx: MX.Example.COM.\r\n"
+  ],
+  "expected": {
+    "isPolicy": true,
+    "valid": true,
+    "version": "STSv1",
+    "mode": "testing",
+    "modeKnown": true,
+    "maxAge": 604800,
+    "mx": [
+      "mx.example.com"
+    ],
+    "unknown": {},
+    "lines": 4
+  }
+}

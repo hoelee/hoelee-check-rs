@@ -1,0 +1,278 @@
+{
+  "module": "tls",
+  "fn": "parseSanList",
+  "note": "live google.com",
+  "args": [
+    "DNS:*.google.com, DNS:*.admin.google.com, DNS:*.appengine.google.com, DNS:*.bdn.dev, DNS:*.origin-test.bdn.dev, DNS:*.cloud.google.com, DNS:*.crowdsource.google.com, DNS:*.datacompute.google.com, DNS:*.google.ca, DNS:*.google.cl, DNS:*.google.co.in, DNS:*.google.co.jp, DNS:*.google.co.uk, DNS:*.google.com.ar, DNS:*.google.com.au, DNS:*.google.com.br, DNS:*.google.com.co, DNS:*.google.com.mx, DNS:*.google.com.tr, DNS:*.google.com.vn, DNS:*.google.de, DNS:*.google.es, DNS:*.google.fr, DNS:*.google.hu, DNS:*.google.it, DNS:*.google.nl, DNS:*.google.pl, DNS:*.google.pt, DNS:*.gemini.cloud.google.com, DNS:*.gstatic.com, DNS:*.metric.gstatic.com, DNS:*.gvt1.com, DNS:*.gcpcdn.gvt1.com, DNS:*.gvt2.com, DNS:*.gcp.gvt2.com, DNS:*.url.google.com, DNS:*.youtube-nocookie.com, DNS:*.ytimg.com, DNS:ai.android, DNS:android.com, DNS:*.android.com, DNS:*.flash.android.com, DNS:g.co, DNS:*.g.co, DNS:goo.gl, DNS:www.goo.gl, DNS:google-analytics.com, DNS:*.google-analytics.com, DNS:google.com, DNS:googlecommerce.com, DNS:*.googlecommerce.com, DNS:urchin.com, DNS:*.urchin.com, DNS:youtu.be, DNS:youtube.com, DNS:*.youtube.com, DNS:music.youtube.com, DNS:*.music.youtube.com, DNS:youtubeeducation.com, DNS:*.youtubeeducation.com, DNS:youtubekids.com, DNS:*.youtubekids.com, DNS:yt.be, DNS:*.yt.be, DNS:android.clients.google.com, DNS:*.aistudio.google.com, DNS:*.labs.google.com"
+  ],
+  "expected": [
+    {
+      "type": "DNS",
+      "value": "*.google.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.admin.google.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.appengine.google.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.bdn.dev"
+    },
+    {
+      "type": "DNS",
+      "value": "*.origin-test.bdn.dev"
+    },
+    {
+      "type": "DNS",
+      "value": "*.cloud.google.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.crowdsource.google.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.datacompute.google.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.google.ca"
+    },
+    {
+      "type": "DNS",
+      "value": "*.google.cl"
+    },
+    {
+      "type": "DNS",
+      "value": "*.google.co.in"
+    },
+    {
+      "type": "DNS",
+      "value": "*.google.co.jp"
+    },
+    {
+      "type": "DNS",
+      "value": "*.google.co.uk"
+    },
+    {
+      "type": "DNS",
+      "value": "*.google.com.ar"
+    },
+    {
+      "type": "DNS",
+      "value": "*.google.com.au"
+    },
+    {
+      "type": "DNS",
+      "value": "*.google.com.br"
+    },
+    {
+      "type": "DNS",
+      "value": "*.google.com.co"
+    },
+    {
+      "type": "DNS",
+      "value": "*.google.com.mx"
+    },
+    {
+      "type": "DNS",
+      "value": "*.google.com.tr"
+    },
+    {
+      "type": "DNS",
+      "value": "*.google.com.vn"
+    },
+    {
+      "type": "DNS",
+      "value": "*.google.de"
+    },
+    {
+      "type": "DNS",
+      "value": "*.google.es"
+    },
+    {
+      "type": "DNS",
+      "value": "*.google.fr"
+    },
+    {
+      "type": "DNS",
+      "value": "*.google.hu"
+    },
+    {
+      "type": "DNS",
+      "value": "*.google.it"
+    },
+    {
+      "type": "DNS",
+      "value": "*.google.nl"
+    },
+    {
+      "type": "DNS",
+      "value": "*.google.pl"
+    },
+    {
+      "type": "DNS",
+      "value": "*.google.pt"
+    },
+    {
+      "type": "DNS",
+      "value": "*.gemini.cloud.google.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.gstatic.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.metric.gstatic.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.gvt1.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.gcpcdn.gvt1.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.gvt2.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.gcp.gvt2.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.url.google.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.youtube-nocookie.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.ytimg.com"
+    },
+    {
+      "type": "DNS",
+      "value": "ai.android"
+    },
+    {
+      "type": "DNS",
+      "value": "android.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.android.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.flash.android.com"
+    },
+    {
+      "type": "DNS",
+      "value": "g.co"
+    },
+    {
+      "type": "DNS",
+      "value": "*.g.co"
+    },
+    {
+      "type": "DNS",
+      "value": "goo.gl"
+    },
+    {
+      "type": "DNS",
+      "value": "www.goo.gl"
+    },
+    {
+      "type": "DNS",
+      "value": "google-analytics.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.google-analytics.com"
+    },
+    {
+      "type": "DNS",
+      "value": "google.com"
+    },
+    {
+      "type": "DNS",
+      "value": "googlecommerce.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.googlecommerce.com"
+    },
+    {
+      "type": "DNS",
+      "value": "urchin.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.urchin.com"
+    },
+    {
+      "type": "DNS",
+      "value": "youtu.be"
+    },
+    {
+      "type": "DNS",
+      "value": "youtube.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.youtube.com"
+    },
+    {
+      "type": "DNS",
+      "value": "music.youtube.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.music.youtube.com"
+    },
+    {
+      "type": "DNS",
+      "value": "youtubeeducation.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.youtubeeducation.com"
+    },
+    {
+      "type": "DNS",
+      "value": "youtubekids.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.youtubekids.com"
+    },
+    {
+      "type": "DNS",
+      "value": "yt.be"
+    },
+    {
+      "type": "DNS",
+      "value": "*.yt.be"
+    },
+    {
+      "type": "DNS",
+      "value": "android.clients.google.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.aistudio.google.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.labs.google.com"
+    }
+  ]
+}

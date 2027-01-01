@@ -1,0 +1,9 @@
+{
+  "module": "mail-auth",
+  "fn": "registrableApex",
+  "note": "www under apex",
+  "args": [
+    "www.hoelee.com"
+  ],
+  "expected": "hoelee.com"
+}

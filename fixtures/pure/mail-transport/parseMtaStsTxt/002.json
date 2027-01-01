@@ -1,0 +1,18 @@
+{
+  "module": "mail-transport",
+  "fn": "parseMtaStsTxt",
+  "note": "live _mta-sts.microsoft.com",
+  "args": [
+    [
+      "v=STSv1; id=20190225000000Z;"
+    ]
+  ],
+  "expected": {
+    "present": true,
+    "valid": true,
+    "id": "20190225000000Z",
+    "record": "v=STSv1; id=20190225000000Z;",
+    "count": 1,
+    "stray": 0
+  }
+}

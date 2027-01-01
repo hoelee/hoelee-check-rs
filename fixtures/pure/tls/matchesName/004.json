@@ -1,0 +1,10 @@
+{
+  "module": "tls",
+  "fn": "matchesName",
+  "note": "wildcard does not cover the apex",
+  "args": [
+    "example.com",
+    "*.example.com"
+  ],
+  "expected": false
+}

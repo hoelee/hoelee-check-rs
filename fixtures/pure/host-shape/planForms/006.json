@@ -1,0 +1,16 @@
+{
+  "module": "host-shape",
+  "fn": "planForms",
+  "note": "spaces",
+  "args": [
+    "not a domain"
+  ],
+  "expected": {
+    "typed": "not a domain",
+    "forms": [
+      "not a domain",
+      "www.not a domain"
+    ],
+    "single": null
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "module": "mail-auth",
+  "fn": "readDkimKey",
+  "note": "live dkim._domainkey.sifumail.com",
+  "args": [
+    [
+      "v=DKIM1;k=rsa;t=s;s=email;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3Ax/7ql0RZl8mUKlVLqqlyOmWTjrbpgocSYtDbBtEd359uGAtpIYAAHUheMuM94betSOfCf6L3wof1BkGpwATC27iVGwYqVJzWHkgQcvUBAAraMo+PSygdY8gPbuWw1s8NzfYVGNIkHxUkNNUcAjD8ZjLIkTD0QQk+4PjS07d7KfgDZi1puJq4X/gXG/+ME5JHH0keH3b9w3AhVbAj/Zq9D37q2w7CxOvf5jLszoIIULPccd2AhSuCHgGUzGjrFjRfjI9AnlOYlFXu4WFxmo58TZbc20LMbGtZUbyRU9w4QR2Mk3RGRE4bi7seVjJLlF7bquD+qI/FkzWxeUyS0X/wIDAQAB"
+    ]
+  ],
+  "expected": {
+    "key": true,
+    "revoked": false,
+    "tags": {
+      "v": "DKIM1",
+      "k": "rsa",
+      "t": "s",
+      "s": "email",
+      "p": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3Ax/7ql0RZl8mUKlVLqqlyOmWTjrbpgocSYtDbBtEd359uGAtpIYAAHUheMuM94betSOfCf6L3wof1BkGpwATC27iVGwYqVJzWHkgQcvUBAAraMo+PSygdY8gPbuWw1s8NzfYVGNIkHxUkNNUcAjD8ZjLIkTD0QQk+4PjS07d7KfgDZi1puJq4X/gXG/+ME5JHH0keH3b9w3AhVbAj/Zq9D37q2w7CxOvf5jLszoIIULPccd2AhSuCHgGUzGjrFjRfjI9AnlOYlFXu4WFxmo58TZbc20LMbGtZUbyRU9w4QR2Mk3RGRE4bi7seVjJLlF7bquD+qI/FkzWxeUyS0X/wIDAQAB"
+    }
+  }
+}

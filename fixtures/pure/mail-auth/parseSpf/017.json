@@ -1,0 +1,107 @@
+{
+  "module": "mail-auth",
+  "fn": "parseSpf",
+  "note": "live spf.protection.outlook.com",
+  "args": [
+    "v=spf1 ip4:40.92.0.0/15 ip4:40.107.0.0/16 ip4:52.100.0.0/15 ip4:52.102.0.0/16 ip4:52.103.0.0/17 ip4:104.47.0.0/17 ip6:2a01:111:f400::/48 ip6:2a01:111:f403::/49 ip6:2a01:111:f403:8000::/51 ip6:2a01:111:f403:c000::/51 ip6:2a01:111:f403:f000::/52 -all"
+  ],
+  "expected": {
+    "record": "v=spf1 ip4:40.92.0.0/15 ip4:40.107.0.0/16 ip4:52.100.0.0/15 ip4:52.102.0.0/16 ip4:52.103.0.0/17 ip4:104.47.0.0/17 ip6:2a01:111:f400::/48 ip6:2a01:111:f403::/49 ip6:2a01:111:f403:8000::/51 ip6:2a01:111:f403:c000::/51 ip6:2a01:111:f403:f000::/52 -all",
+    "valid": true,
+    "mechanisms": [
+      {
+        "qualifier": "+",
+        "name": "ip4",
+        "value": "40.92.0.0",
+        "cidr": "15",
+        "raw": "ip4:40.92.0.0/15"
+      },
+      {
+        "qualifier": "+",
+        "name": "ip4",
+        "value": "40.107.0.0",
+        "cidr": "16",
+        "raw": "ip4:40.107.0.0/16"
+      },
+      {
+        "qualifier": "+",
+        "name": "ip4",
+        "value": "52.100.0.0",
+        "cidr": "15",
+        "raw": "ip4:52.100.0.0/15"
+      },
+      {
+        "qualifier": "+",
+        "name": "ip4",
+        "value": "52.102.0.0",
+        "cidr": "16",
+        "raw": "ip4:52.102.0.0/16"
+      },
+      {
+        "qualifier": "+",
+        "name": "ip4",
+        "value": "52.103.0.0",
+        "cidr": "17",
+        "raw": "ip4:52.103.0.0/17"
+      },
+      {
+        "qualifier": "+",
+        "name": "ip4",
+        "value": "104.47.0.0",
+        "cidr": "17",
+        "raw": "ip4:104.47.0.0/17"
+      },
+      {
+        "qualifier": "+",
+        "name": "ip6",
+        "value": "2a01:111:f400::",
+        "cidr": "48",
+        "raw": "ip6:2a01:111:f400::/48"
+      },
+      {
+        "qualifier": "+",
+        "name": "ip6",
+        "value": "2a01:111:f403::",
+        "cidr": "49",
+        "raw": "ip6:2a01:111:f403::/49"
+      },
+      {
+        "qualifier": "+",
+        "name": "ip6",
+        "value": "2a01:111:f403:8000::",
+        "cidr": "51",
+        "raw": "ip6:2a01:111:f403:8000::/51"
+      },
+      {
+        "qualifier": "+",
+        "name": "ip6",
+        "value": "2a01:111:f403:c000::",
+        "cidr": "51",
+        "raw": "ip6:2a01:111:f403:c000::/51"
+      },
+      {
+        "qualifier": "+",
+        "name": "ip6",
+        "value": "2a01:111:f403:f000::",
+        "cidr": "52",
+        "raw": "ip6:2a01:111:f403:f000::/52"
+      },
+      {
+        "qualifier": "-",
+        "name": "all",
+        "value": "",
+        "cidr": null,
+        "raw": "-all"
+      }
+    ],
+    "modifiers": {},
+    "lookups": 0,
+    "all": {
+      "qualifier": "-",
+      "raw": "-all"
+    },
+    "redirect": null,
+    "unknown": [],
+    "exp": null
+  }
+}

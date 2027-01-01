@@ -1,0 +1,205 @@
+{
+  "module": "tls",
+  "fn": "summariseTls",
+  "note": "live inspect hoelee.com",
+  "args": [
+    {
+      "host": "hoelee.com",
+      "port": 443,
+      "address": "172.67.198.224",
+      "alpn": "http/1.1",
+      "cipher": {
+        "name": "TLS_AES_256_GCM_SHA384",
+        "standardName": "TLS_AES_256_GCM_SHA384",
+        "version": "TLSv1.3"
+      },
+      "cert": {
+        "subject": {
+          "CN": "hoelee.com"
+        },
+        "issuer": {
+          "C": "US",
+          "O": "Google Trust Services",
+          "CN": "WE6"
+        },
+        "validFrom": "Dec 31 13:40:17 2026 GMT",
+        "validTo": "Mar 31 14:38:29 2027 GMT",
+        "subjectAltName": "DNS:hoelee.com, DNS:*.hoelee.com",
+        "serialNumber": "EF3C902922FC01BC0E5B8699A8AB7D3E",
+        "fingerprint256": "44:E8:AE:09:41:32:A7:E2:33:5E:FC:2C:96:43:D3:18:A3:52:8A:44:44:B4:6B:34:02:14:38:3F:07:FE:7B:6C",
+        "signatureAlgorithm": null,
+        "authorized": true,
+        "authorizationError": null,
+        "protocol": "TLSv1.3",
+        "chain": [
+          {
+            "subject": {
+              "CN": "hoelee.com"
+            },
+            "issuer": {
+              "C": "US",
+              "O": "Google Trust Services",
+              "CN": "WE6"
+            },
+            "validFrom": "Dec 31 13:40:17 2026 GMT",
+            "validTo": "Mar 31 14:38:29 2027 GMT",
+            "signatureAlgorithm": null,
+            "fingerprint256": "44:E8:AE:09:41:32:A7:E2:33:5E:FC:2C:96:43:D3:18:A3:52:8A:44:44:B4:6B:34:02:14:38:3F:07:FE:7B:6C",
+            "selfSigned": false
+          },
+          {
+            "subject": {
+              "C": "US",
+              "O": "Google Trust Services",
+              "CN": "WE6"
+            },
+            "issuer": {
+              "C": "US",
+              "O": "Google Trust Services LLC",
+              "CN": "GTS Root R4"
+            },
+            "validFrom": "Dec 15 09:00:00 2026 GMT",
+            "validTo": "Oct 24 14:00:00 2029 GMT",
+            "signatureAlgorithm": null,
+            "fingerprint256": "92:49:89:44:0A:69:30:0E:66:25:2E:AA:E1:AC:CC:72:FB:2C:BA:FF:F3:16:07:7F:2A:FB:78:4C:5A:41:C5:24",
+            "selfSigned": false
+          },
+          {
+            "subject": {
+              "C": "US",
+              "O": "Google Trust Services LLC",
+              "CN": "GTS Root R4"
+            },
+            "issuer": {
+              "C": "BE",
+              "O": "GlobalSign nv-sa",
+              "OU": "Root CA",
+              "CN": "GlobalSign Root CA"
+            },
+            "validFrom": "Nov 15 03:43:21 2023 GMT",
+            "validTo": "Jan 28 00:00:42 2028 GMT",
+            "signatureAlgorithm": null,
+            "fingerprint256": "76:B2:7B:80:A5:80:27:DC:3C:F1:DA:68:DA:C1:70:10:ED:93:99:7D:0B:60:3E:2F:AD:BE:85:01:24:93:B5:A7",
+            "selfSigned": false
+          }
+        ]
+      },
+      "chain": [
+        {
+          "subject": {
+            "CN": "hoelee.com"
+          },
+          "issuer": {
+            "C": "US",
+            "O": "Google Trust Services",
+            "CN": "WE6"
+          },
+          "validFrom": "Dec 31 13:40:17 2026 GMT",
+          "validTo": "Mar 31 14:38:29 2027 GMT",
+          "signatureAlgorithm": null,
+          "fingerprint256": "44:E8:AE:09:41:32:A7:E2:33:5E:FC:2C:96:43:D3:18:A3:52:8A:44:44:B4:6B:34:02:14:38:3F:07:FE:7B:6C",
+          "selfSigned": false
+        },
+        {
+          "subject": {
+            "C": "US",
+            "O": "Google Trust Services",
+            "CN": "WE6"
+          },
+          "issuer": {
+            "C": "US",
+            "O": "Google Trust Services LLC",
+            "CN": "GTS Root R4"
+          },
+          "validFrom": "Dec 15 09:00:00 2026 GMT",
+          "validTo": "Oct 24 14:00:00 2029 GMT",
+          "signatureAlgorithm": null,
+          "fingerprint256": "92:49:89:44:0A:69:30:0E:66:25:2E:AA:E1:AC:CC:72:FB:2C:BA:FF:F3:16:07:7F:2A:FB:78:4C:5A:41:C5:24",
+          "selfSigned": false
+        },
+        {
+          "subject": {
+            "C": "US",
+            "O": "Google Trust Services LLC",
+            "CN": "GTS Root R4"
+          },
+          "issuer": {
+            "C": "BE",
+            "O": "GlobalSign nv-sa",
+            "OU": "Root CA",
+            "CN": "GlobalSign Root CA"
+          },
+          "validFrom": "Nov 15 03:43:21 2023 GMT",
+          "validTo": "Jan 28 00:00:42 2028 GMT",
+          "signatureAlgorithm": null,
+          "fingerprint256": "76:B2:7B:80:A5:80:27:DC:3C:F1:DA:68:DA:C1:70:10:ED:93:99:7D:0B:60:3E:2F:AD:BE:85:01:24:93:B5:A7",
+          "selfSigned": false
+        }
+      ]
+    },
+    {
+      "host": "hoelee.com",
+      "now": 1798804800000
+    }
+  ],
+  "expected": {
+    "state": "ok",
+    "summary": "The certificate for hoelee.com is valid, covers the name, and expires in 89 days.",
+    "findings": [
+      {
+        "level": "ok",
+        "code": "tls_valid",
+        "message": "The certificate is valid and expires in 89 days."
+      },
+      {
+        "level": "ok",
+        "code": "tls_name_match",
+        "message": "The certificate covers hoelee.com."
+      }
+    ],
+    "evidence": [
+      {
+        "label": "chain",
+        "value": "3 certificates, site certificate first"
+      },
+      {
+        "label": "issued to",
+        "value": "hoelee.com"
+      },
+      {
+        "label": "issued by",
+        "value": "WE6, Google Trust Services"
+      },
+      {
+        "label": "valid until",
+        "value": "2027-03-31T14:38:29.000Z"
+      },
+      {
+        "label": "days left",
+        "value": "89"
+      },
+      {
+        "label": "names on certificate",
+        "value": "hoelee.com, *.hoelee.com"
+      },
+      {
+        "label": "protocol",
+        "value": "TLSv1.3"
+      },
+      {
+        "label": "cipher",
+        "value": "TLS_AES_256_GCM_SHA384"
+      },
+      {
+        "label": "address",
+        "value": "172.67.198.224"
+      }
+    ],
+    "daysToExpiry": 89,
+    "san": [
+      "hoelee.com",
+      "*.hoelee.com"
+    ],
+    "chainLength": 3
+  }
+}

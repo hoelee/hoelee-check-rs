@@ -1,0 +1,17 @@
+{
+  "module": "mail-transport",
+  "fn": "parseBimiTxt",
+  "note": "no record",
+  "args": [
+    []
+  ],
+  "expected": {
+    "present": false,
+    "valid": false,
+    "record": null,
+    "location": null,
+    "authority": null,
+    "count": 0,
+    "stray": 0
+  }
+}

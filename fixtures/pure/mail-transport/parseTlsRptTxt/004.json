@@ -1,0 +1,18 @@
+{
+  "module": "mail-transport",
+  "fn": "parseTlsRptTxt",
+  "note": "no rua",
+  "args": [
+    [
+      "v=TLSRPTv1;"
+    ]
+  ],
+  "expected": {
+    "present": true,
+    "valid": false,
+    "record": "v=TLSRPTv1;",
+    "rua": [],
+    "count": 1,
+    "stray": 0
+  }
+}

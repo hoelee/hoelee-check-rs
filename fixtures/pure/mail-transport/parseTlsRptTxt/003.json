@@ -1,0 +1,21 @@
+{
+  "module": "mail-transport",
+  "fn": "parseTlsRptTxt",
+  "note": "valid TLS-RPT",
+  "args": [
+    [
+      "v=TLSRPTv1; rua=mailto:tls@example.com,mailto:ops@example.com"
+    ]
+  ],
+  "expected": {
+    "present": true,
+    "valid": true,
+    "record": "v=TLSRPTv1; rua=mailto:tls@example.com,mailto:ops@example.com",
+    "rua": [
+      "mailto:tls@example.com",
+      "mailto:ops@example.com"
+    ],
+    "count": 1,
+    "stray": 0
+  }
+}

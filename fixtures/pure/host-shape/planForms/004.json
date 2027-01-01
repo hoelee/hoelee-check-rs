@@ -1,0 +1,16 @@
+{
+  "module": "host-shape",
+  "fn": "planForms",
+  "note": "not a public domain",
+  "args": [
+    "localhost"
+  ],
+  "expected": {
+    "typed": "localhost",
+    "forms": [
+      "localhost",
+      "www.localhost"
+    ],
+    "single": null
+  }
+}

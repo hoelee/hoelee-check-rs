@@ -1,0 +1,9 @@
+{
+  "module": "host-shape",
+  "fn": "normaliseAddress",
+  "note": "URL with mixed case and path",
+  "args": [
+    "https://Example.COM/"
+  ],
+  "expected": "https://example.com/"
+}

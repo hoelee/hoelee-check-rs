@@ -1,0 +1,65 @@
+{
+  "module": "mail-auth",
+  "fn": "parseSpf",
+  "note": "live zoho.com",
+  "args": [
+    "v=spf1 include:spf.zoho.com include:zcsend.net include:spf.zohomail.com include:popspf.zohomail.com include:spf2.zoho.com -all"
+  ],
+  "expected": {
+    "record": "v=spf1 include:spf.zoho.com include:zcsend.net include:spf.zohomail.com include:popspf.zohomail.com include:spf2.zoho.com -all",
+    "valid": true,
+    "mechanisms": [
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "spf.zoho.com",
+        "cidr": null,
+        "raw": "include:spf.zoho.com"
+      },
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "zcsend.net",
+        "cidr": null,
+        "raw": "include:zcsend.net"
+      },
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "spf.zohomail.com",
+        "cidr": null,
+        "raw": "include:spf.zohomail.com"
+      },
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "popspf.zohomail.com",
+        "cidr": null,
+        "raw": "include:popspf.zohomail.com"
+      },
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "spf2.zoho.com",
+        "cidr": null,
+        "raw": "include:spf2.zoho.com"
+      },
+      {
+        "qualifier": "-",
+        "name": "all",
+        "value": "",
+        "cidr": null,
+        "raw": "-all"
+      }
+    ],
+    "modifiers": {},
+    "lookups": 5,
+    "all": {
+      "qualifier": "-",
+      "raw": "-all"
+    },
+    "redirect": null,
+    "unknown": [],
+    "exp": null
+  }
+}

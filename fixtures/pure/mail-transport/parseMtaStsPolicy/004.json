@@ -1,0 +1,21 @@
+{
+  "module": "mail-transport",
+  "fn": "parseMtaStsPolicy",
+  "note": "missing max_age",
+  "args": [
+    "version: STSv1\nmode: enforce\nmx: mx.example.com\n"
+  ],
+  "expected": {
+    "isPolicy": true,
+    "valid": false,
+    "version": "STSv1",
+    "mode": "enforce",
+    "modeKnown": true,
+    "maxAge": null,
+    "mx": [
+      "mx.example.com"
+    ],
+    "unknown": {},
+    "lines": 3
+  }
+}

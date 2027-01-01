@@ -1,0 +1,19 @@
+{
+  "module": "mail-auth",
+  "fn": "readDkimKey",
+  "note": "empty p=: revoked key",
+  "args": [
+    [
+      "v=DKIM1; k=rsa; p="
+    ]
+  ],
+  "expected": {
+    "key": false,
+    "revoked": true,
+    "tags": {
+      "v": "DKIM1",
+      "k": "rsa",
+      "p": ""
+    }
+  }
+}

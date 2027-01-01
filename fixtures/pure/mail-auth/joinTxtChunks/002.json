@@ -1,0 +1,15 @@
+{
+  "module": "mail-auth",
+  "fn": "joinTxtChunks",
+  "note": "resolveTxt(_dmarc.digikedai.com)",
+  "args": [
+    [
+      [
+        "v=DMARC1; p=none; rua=mailto:dmarc@digikedai.com"
+      ]
+    ]
+  ],
+  "expected": [
+    "v=DMARC1; p=none; rua=mailto:dmarc@digikedai.com"
+  ]
+}

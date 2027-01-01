@@ -1,0 +1,15 @@
+{
+  "module": "mail-auth",
+  "fn": "joinTxtChunks",
+  "note": "resolveTxt(_smtp._tls.google.com)",
+  "args": [
+    [
+      [
+        "v=TLSRPTv1;rua=mailto:sts-reports@google.com"
+      ]
+    ]
+  ],
+  "expected": [
+    "v=TLSRPTv1;rua=mailto:sts-reports@google.com"
+  ]
+}

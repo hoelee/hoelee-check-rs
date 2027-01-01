@@ -1,0 +1,9 @@
+{
+  "module": "tls",
+  "fn": "parseCertDate",
+  "note": "live hoelee.com",
+  "args": [
+    "Mar 31 14:38:29 2027 GMT"
+  ],
+  "expected": 1806503909000
+}

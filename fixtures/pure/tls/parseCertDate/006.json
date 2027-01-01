@@ -1,0 +1,9 @@
+{
+  "module": "tls",
+  "fn": "parseCertDate",
+  "note": "live microsoft.com",
+  "args": [
+    "Mar 17 09:37:14 2027 GMT"
+  ],
+  "expected": 1805276234000
+}

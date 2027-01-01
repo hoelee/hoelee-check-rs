@@ -1,0 +1,16 @@
+{
+  "module": "host-shape",
+  "fn": "planForms",
+  "note": "bare apex: plan both forms",
+  "args": [
+    "example.com"
+  ],
+  "expected": {
+    "typed": "example.com",
+    "forms": [
+      "example.com",
+      "www.example.com"
+    ],
+    "single": null
+  }
+}

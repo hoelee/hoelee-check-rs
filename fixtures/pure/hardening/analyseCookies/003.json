@@ -1,0 +1,34 @@
+{
+  "module": "hardening",
+  "fn": "analyseCookies",
+  "note": "one hardened, one bare",
+  "args": [
+    [
+      "sid=abc; HttpOnly; Secure; SameSite=Lax",
+      "theme=dark"
+    ]
+  ],
+  "expected": {
+    "findings": [
+      {
+        "level": "warn",
+        "code": "hardening_cookie_missing_flag",
+        "message": "The session cookie theme is set without HttpOnly and Secure, so any script running on the page can read it and it can travel over plain http.",
+        "fix": "Add HttpOnly; Secure to the Set-Cookie header for theme."
+      },
+      {
+        "level": "info",
+        "code": "hardening_cookie_no_samesite",
+        "message": "The session cookie theme has no SameSite setting, so the browser falls back to its own default (Lax in current Chrome, Firefox and Safari).",
+        "fix": "Optional: state SameSite=Lax (or Strict) explicitly so every browser agrees."
+      }
+    ],
+    "evidence": [
+      {
+        "label": "cookies",
+        "value": "sid (HttpOnly, Secure, SameSite=Lax), theme (no flags)"
+      }
+    ],
+    "clause": "the session cookie theme is missing a flag"
+  }
+}

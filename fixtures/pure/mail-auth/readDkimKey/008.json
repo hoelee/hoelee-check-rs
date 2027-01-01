@@ -1,0 +1,17 @@
+{
+  "module": "mail-auth",
+  "fn": "readDkimKey",
+  "note": "missing v=DKIM1",
+  "args": [
+    [
+      "p=abc"
+    ]
+  ],
+  "expected": {
+    "key": true,
+    "revoked": false,
+    "tags": {
+      "p": "abc"
+    }
+  }
+}

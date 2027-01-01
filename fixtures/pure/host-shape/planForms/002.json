@@ -1,0 +1,16 @@
+{
+  "module": "host-shape",
+  "fn": "planForms",
+  "note": "www input",
+  "args": [
+    "www.example.com"
+  ],
+  "expected": {
+    "typed": "www.example.com",
+    "forms": [
+      "www.example.com",
+      "example.com"
+    ],
+    "single": null
+  }
+}

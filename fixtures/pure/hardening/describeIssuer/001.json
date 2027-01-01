@@ -1,0 +1,13 @@
+{
+  "module": "hardening",
+  "fn": "describeIssuer",
+  "note": "live digikedai.com",
+  "args": [
+    {
+      "C": "US",
+      "O": "Google Trust Services",
+      "CN": "WE6"
+    }
+  ],
+  "expected": "Google Trust Services (WE6)"
+}

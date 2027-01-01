@@ -1,0 +1,13 @@
+{
+  "module": "hardening",
+  "fn": "caaNames",
+  "note": "CAA walk names",
+  "args": [
+    "www.shop.example.com"
+  ],
+  "expected": [
+    "www.shop.example.com",
+    "shop.example.com",
+    "example.com"
+  ]
+}

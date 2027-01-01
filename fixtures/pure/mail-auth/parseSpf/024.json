@@ -1,0 +1,19 @@
+{
+  "module": "mail-auth",
+  "fn": "parseSpf",
+  "note": "wrong version",
+  "args": [
+    "v=spf2.0/pra -all"
+  ],
+  "expected": {
+    "record": "v=spf2.0/pra -all",
+    "valid": false,
+    "mechanisms": [],
+    "modifiers": {},
+    "lookups": 0,
+    "all": null,
+    "redirect": null,
+    "unknown": [],
+    "exp": null
+  }
+}

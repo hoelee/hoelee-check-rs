@@ -1,0 +1,42 @@
+{
+  "module": "mail-auth",
+  "fn": "parseMx",
+  "note": "live hoelee.com",
+  "args": [
+    [
+      {
+        "exchange": "mx.zoho.com",
+        "priority": 10,
+        "type": "MX"
+      },
+      {
+        "exchange": "mx2.zoho.com",
+        "priority": 20,
+        "type": "MX"
+      },
+      {
+        "exchange": "mx3.zoho.com",
+        "priority": 50,
+        "type": "MX"
+      }
+    ]
+  ],
+  "expected": {
+    "records": [
+      {
+        "exchange": "mx.zoho.com",
+        "priority": 10
+      },
+      {
+        "exchange": "mx2.zoho.com",
+        "priority": 20
+      },
+      {
+        "exchange": "mx3.zoho.com",
+        "priority": 50
+      }
+    ],
+    "nullMx": false,
+    "count": 3
+  }
+}

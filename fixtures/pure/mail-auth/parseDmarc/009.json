@@ -1,0 +1,24 @@
+{
+  "module": "mail-auth",
+  "fn": "parseDmarc",
+  "note": "missing v=DMARC1",
+  "args": [
+    "p=reject"
+  ],
+  "expected": {
+    "record": "p=reject",
+    "valid": false,
+    "version": null,
+    "p": null,
+    "sp": null,
+    "pct": 100,
+    "rua": [],
+    "ruf": [],
+    "adkim": null,
+    "aspf": null,
+    "fo": null,
+    "tags": {
+      "p": "reject"
+    }
+  }
+}

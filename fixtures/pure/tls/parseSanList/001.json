@@ -1,0 +1,18 @@
+{
+  "module": "tls",
+  "fn": "parseSanList",
+  "note": "live digikedai.com",
+  "args": [
+    "DNS:digikedai.com, DNS:*.digikedai.com"
+  ],
+  "expected": [
+    {
+      "type": "DNS",
+      "value": "digikedai.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.digikedai.com"
+    }
+  ]
+}

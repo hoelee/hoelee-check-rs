@@ -1,0 +1,107 @@
+{
+  "module": "mail-auth",
+  "fn": "parseSpf",
+  "note": "11 includes: over the RFC 7208 ten-lookup limit",
+  "args": [
+    "v=spf1 include:a.my include:b.my include:c.my include:d.my include:e.my include:f.my include:g.my include:h.my include:i.my include:j.my include:k.my -all"
+  ],
+  "expected": {
+    "record": "v=spf1 include:a.my include:b.my include:c.my include:d.my include:e.my include:f.my include:g.my include:h.my include:i.my include:j.my include:k.my -all",
+    "valid": true,
+    "mechanisms": [
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "a.my",
+        "cidr": null,
+        "raw": "include:a.my"
+      },
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "b.my",
+        "cidr": null,
+        "raw": "include:b.my"
+      },
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "c.my",
+        "cidr": null,
+        "raw": "include:c.my"
+      },
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "d.my",
+        "cidr": null,
+        "raw": "include:d.my"
+      },
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "e.my",
+        "cidr": null,
+        "raw": "include:e.my"
+      },
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "f.my",
+        "cidr": null,
+        "raw": "include:f.my"
+      },
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "g.my",
+        "cidr": null,
+        "raw": "include:g.my"
+      },
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "h.my",
+        "cidr": null,
+        "raw": "include:h.my"
+      },
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "i.my",
+        "cidr": null,
+        "raw": "include:i.my"
+      },
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "j.my",
+        "cidr": null,
+        "raw": "include:j.my"
+      },
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "k.my",
+        "cidr": null,
+        "raw": "include:k.my"
+      },
+      {
+        "qualifier": "-",
+        "name": "all",
+        "value": "",
+        "cidr": null,
+        "raw": "-all"
+      }
+    ],
+    "modifiers": {},
+    "lookups": 11,
+    "all": {
+      "qualifier": "-",
+      "raw": "-all"
+    },
+    "redirect": null,
+    "unknown": [],
+    "exp": null
+  }
+}

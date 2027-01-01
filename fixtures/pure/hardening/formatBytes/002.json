@@ -1,0 +1,9 @@
+{
+  "module": "hardening",
+  "fn": "formatBytes",
+  "note": "bytes",
+  "args": [
+    512
+  ],
+  "expected": "512 bytes"
+}

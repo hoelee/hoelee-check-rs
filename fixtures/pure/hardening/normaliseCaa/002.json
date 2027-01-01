@@ -1,0 +1,15 @@
+{
+  "module": "hardening",
+  "fn": "normaliseCaa",
+  "note": "live microsoft.com",
+  "args": [
+    [
+      {
+        "critical": 0,
+        "type": "CAA",
+        "contactemail": "caarecordaware@microsoft.com"
+      }
+    ]
+  ],
+  "expected": []
+}

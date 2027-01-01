@@ -1,0 +1,13 @@
+{
+  "module": "hardening",
+  "fn": "describeIssuer",
+  "note": "live microsoft.com",
+  "args": [
+    {
+      "C": "US",
+      "O": "Microsoft Corporation",
+      "CN": "Microsoft TLS G2 RSA CA OCSP 10"
+    }
+  ],
+  "expected": "Microsoft Corporation (Microsoft TLS G2 RSA CA OCSP 10)"
+}

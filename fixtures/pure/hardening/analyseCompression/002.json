@@ -1,0 +1,19 @@
+{
+  "module": "hardening",
+  "fn": "analyseCompression",
+  "note": "nothing measured",
+  "args": [
+    {}
+  ],
+  "expected": {
+    "encoding": null,
+    "honoured": false,
+    "requested": null,
+    "vary": null,
+    "transferredBytes": null,
+    "plainBytes": null,
+    "measured": false,
+    "savedBytes": null,
+    "savingPercent": null
+  }
+}

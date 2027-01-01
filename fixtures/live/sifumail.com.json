@@ -1,0 +1,742 @@
+{
+  "domain": "sifumail.com",
+  "capturedAt": "2027-01-01T04:29:53.377Z",
+  "now": 1798804800000,
+  "nowIso": "2027-01-01T12:00:00.000Z",
+  "lookup": {
+    "mta-sts.sifumail.com": {
+      "addresses": [],
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    "sifumail.com": {
+      "addresses": [
+        {
+          "address": "41.216.187.102",
+          "family": 4
+        }
+      ]
+    },
+    "www.sifumail.com": {
+      "addresses": [
+        {
+          "address": "41.216.187.102",
+          "family": 4
+        }
+      ]
+    }
+  },
+  "dns": [
+    {
+      "op": "resolveMx",
+      "name": "sifumail.com",
+      "ok": [
+        {
+          "exchange": "mail.hoelee.com",
+          "priority": 10,
+          "type": "MX"
+        }
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "sifumail.com",
+      "ok": [
+        [
+          "google-site-verification=CGyH8fc4eiyLVGeFi4HrYVkIHDuut3Bm6x1q66ZJJDM"
+        ],
+        [
+          "v=spf1 mx include:spf.smtp2go.com -all"
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "_dmarc.sifumail.com",
+      "ok": [
+        [
+          "v=DMARC1; p=quarantine; sp=quarantine; pct=100; adkim=r; aspf=r; fo=1; rua=mailto:dmarc@sifumail.com"
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "s1._domainkey.sifumail.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "k2._domainkey.sifumail.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "k1._domainkey.sifumail.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "selector1._domainkey.sifumail.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "google._domainkey.sifumail.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "default._domainkey.sifumail.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "selector2._domainkey.sifumail.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "s2._domainkey.sifumail.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "mail._domainkey.sifumail.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "mandrill._domainkey.sifumail.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "amazonses._domainkey.sifumail.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "dkim._domainkey.sifumail.com",
+      "ok": [
+        [
+          "v=DKIM1;k=rsa;t=s;s=email;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3Ax/7ql0RZl8mUKlVLqqlyOmWTjrbpgocSYtDbBtEd359uGAtpIYAAHUheMuM94betSOfCf6L3wof1BkGpwATC27iVGwYqVJzWHkgQcvUBAAraMo+PSygdY8gPbuWw1s8NzfYVGNIkHxUkNNUcAjD8ZjLIkTD0QQk+4PjS07d7KfgDZi1puJq4X",
+          "/gXG/+ME5JHH0keH3b9w3AhVbAj/Zq9D37q2w7CxOvf5jLszoIIULPccd2AhSuCHgGUzGjrFjRfjI9AnlOYlFXu4WFxmo58TZbc20LMbGtZUbyRU9w4QR2Mk3RGRE4bi7seVjJLlF7bquD+qI/FkzWxeUyS0X/wIDAQAB"
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "smtp._domainkey.sifumail.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolve4",
+      "name": "mail.hoelee.com",
+      "ok": [
+        "41.216.187.102"
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "spf.smtp2go.com",
+      "ok": [
+        [
+          "v=spf1 ip4:207.58.147.64/28 ip4:216.22.15.224/27 ip4:43.228.184.0/22 ip4:103.47.204.0/22 ip4:103.2.140.0/22 ip4:203.31.36.0/22 ip4:170.10.68.0/22 ip4:158.120.80.0/21 ip4:66.235.120.0/21 ip4:194.195.251.175 ~all"
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "_dmarc.sifumail.com",
+      "ok": [
+        [
+          "v=DMARC1; p=quarantine; sp=quarantine; pct=100; adkim=r; aspf=r; fo=1; rua=mailto:dmarc@sifumail.com"
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "_smtp._tls.sifumail.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "_mta-sts.sifumail.com",
+      "ok": [
+        [
+          "v=STSv1; id=20260809"
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "default._bimi.sifumail.com",
+      "error": {
+        "code": "ENOTFOUND"
+      }
+    },
+    {
+      "op": "resolveCaa",
+      "name": "sifumail.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    }
+  ],
+  "http": [
+    {
+      "method": "GET",
+      "url": "https://mta-sts.sifumail.com/.well-known/mta-sts.txt",
+      "options": {
+        "method": "GET",
+        "maxBytes": 32768,
+        "timeoutMs": 3000,
+        "accept": "text/plain, text/*;q=0.9"
+      },
+      "error": {
+        "name": "Error",
+        "code": "ENOTFOUND",
+        "message": "ENOTFOUND"
+      }
+    },
+    {
+      "method": "HEAD",
+      "url": "https://sifumail.com",
+      "options": {
+        "method": "HEAD",
+        "maxBytes": 32768,
+        "timeoutMs": 3000
+      },
+      "error": {
+        "name": "NetGuardError",
+        "code": "tls_invalid",
+        "message": "The certificate on that site could not be verified."
+      }
+    },
+    {
+      "method": "HEAD",
+      "url": "https://sifumail.com/",
+      "options": {
+        "method": "HEAD",
+        "timeoutMs": 5000
+      },
+      "error": {
+        "name": "NetGuardError",
+        "code": "tls_invalid",
+        "message": "The certificate on that site could not be verified."
+      }
+    },
+    {
+      "method": "HEAD",
+      "url": "http://sifumail.com/",
+      "options": {
+        "method": "HEAD",
+        "timeoutMs": 5000
+      },
+      "ok": {
+        "status": 308,
+        "headers": {
+          "location": [
+            "https://sifumail.com/"
+          ],
+          "date": [
+            "Fri, 01 Jan 2027 04:29:56 GMT"
+          ],
+          "content-length": [
+            "18"
+          ],
+          "connection": [
+            "close"
+          ]
+        },
+        "body": "",
+        "bodyBytes": 0,
+        "decodedBytes": 0,
+        "contentEncoding": null,
+        "url": "http://sifumail.com/",
+        "address": "41.216.187.102",
+        "family": 4,
+        "truncated": false,
+        "tls": null
+      }
+    },
+    {
+      "method": "HEAD",
+      "url": "https://www.sifumail.com/",
+      "options": {
+        "method": "HEAD",
+        "timeoutMs": 5000
+      },
+      "ok": {
+        "status": 200,
+        "headers": {
+          "accept-ranges": [
+            "bytes"
+          ],
+          "cache-control": [
+            "public, max-age=0, must-revalidate"
+          ],
+          "content-length": [
+            "43426"
+          ],
+          "content-type": [
+            "text/html"
+          ],
+          "date": [
+            "Fri, 01 Jan 2027 04:29:56 GMT"
+          ],
+          "etag": [
+            "\"6af13a8e-a9a2\""
+          ],
+          "last-modified": [
+            "Mon, 09 Nov 2026 03:14:22 GMT"
+          ],
+          "referrer-policy": [
+            "strict-origin-when-cross-origin"
+          ],
+          "server": [
+            "nginx/1.31.8"
+          ],
+          "vary": [
+            "Accept-Encoding"
+          ],
+          "x-content-type-options": [
+            "nosniff"
+          ],
+          "connection": [
+            "close"
+          ]
+        },
+        "body": "",
+        "bodyBytes": 0,
+        "decodedBytes": 0,
+        "contentEncoding": null,
+        "url": "https://www.sifumail.com/",
+        "address": "41.216.187.102",
+        "family": 4,
+        "truncated": false,
+        "tls": {
+          "alpn": null,
+          "cipher": null,
+          "cert": null,
+          "chain": [
+            {
+              "subject": {
+                "CN": "www.sifumail.com"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "Let's Encrypt",
+                "CN": "YR2"
+              },
+              "validFrom": "Dec  7 23:14:45 2026 GMT",
+              "validTo": "Mar  7 23:14:44 2027 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "D8:14:4E:4B:6C:E1:A4:98:36:83:4D:ED:38:D2:03:FA:08:30:F1:C3:54:11:65:D5:4D:37:CA:4B:D1:0A:EF:F7",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "Let's Encrypt",
+                "CN": "YR2"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "ISRG",
+                "CN": "Root YR"
+              },
+              "validFrom": "Sep  3 00:00:00 2025 GMT",
+              "validTo": "Sep  2 23:59:59 2028 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "23:8B:85:A0:09:9C:65:B9:70:47:7D:57:24:F1:A1:D4:75:CE:50:58:CF:FE:4E:FA:87:33:89:9B:DB:86:3C:47",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "ISRG",
+                "CN": "Root YR"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "Internet Security Research Group",
+                "CN": "ISRG Root X1"
+              },
+              "validFrom": "May 13 00:00:00 2026 GMT",
+              "validTo": "Sep  2 23:59:59 2032 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "07:26:39:D0:B1:40:D5:BF:FA:E1:6A:D9:C3:F6:CC:60:86:04:06:21:F5:1E:E6:1A:6D:46:A8:91:5C:07:CF:76",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "Internet Security Research Group",
+                "CN": "ISRG Root X1"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "Internet Security Research Group",
+                "CN": "ISRG Root X1"
+              },
+              "validFrom": "Jun  4 11:04:38 2015 GMT",
+              "validTo": "Jun  4 11:04:38 2035 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "96:BC:EC:06:26:49:76:F3:74:60:77:9A:CF:28:C5:A7:CF:E8:A3:C0:AA:E1:1A:8F:FC:EE:05:C0:BD:DF:08:C6",
+              "selfSigned": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://sifumail.com/",
+      "options": {
+        "maxBytes": 262144,
+        "timeoutMs": 8000,
+        "accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5",
+        "acceptEncoding": "br, gzip"
+      },
+      "error": {
+        "name": "NetGuardError",
+        "code": "tls_invalid",
+        "message": "The certificate on that site could not be verified."
+      }
+    }
+  ],
+  "tls": [
+    {
+      "host": "sifumail.com",
+      "ok": {
+        "info": {
+          "host": "sifumail.com",
+          "port": 443,
+          "address": "41.216.187.102",
+          "alpn": "http/1.1",
+          "cipher": {
+            "name": "TLS_AES_128_GCM_SHA256",
+            "standardName": "TLS_AES_128_GCM_SHA256",
+            "version": "TLSv1.3"
+          },
+          "cert": {
+            "subject": {
+              "CN": "TRAEFIK DEFAULT CERT"
+            },
+            "issuer": {
+              "CN": "TRAEFIK DEFAULT CERT"
+            },
+            "validFrom": "Dec 22 00:13:15 2026 GMT",
+            "validTo": "Dec 22 00:13:15 2027 GMT",
+            "subjectAltName": "DNS:6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default",
+            "serialNumber": "2B85A8BED1E92E41F3C398D2F79DAA1D",
+            "fingerprint256": "7F:53:E6:D4:06:16:C8:EF:A7:B0:1E:04:F6:9F:38:B1:1F:25:36:3D:64:45:EC:CE:75:E9:B2:F4:55:D3:CE:2E",
+            "signatureAlgorithm": null,
+            "authorized": false,
+            "authorizationError": "DEPTH_ZERO_SELF_SIGNED_CERT",
+            "protocol": "TLSv1.3",
+            "chain": [
+              {
+                "subject": {
+                  "CN": "TRAEFIK DEFAULT CERT"
+                },
+                "issuer": {
+                  "CN": "TRAEFIK DEFAULT CERT"
+                },
+                "validFrom": "Dec 22 00:13:15 2026 GMT",
+                "validTo": "Dec 22 00:13:15 2027 GMT",
+                "signatureAlgorithm": null,
+                "fingerprint256": "7F:53:E6:D4:06:16:C8:EF:A7:B0:1E:04:F6:9F:38:B1:1F:25:36:3D:64:45:EC:CE:75:E9:B2:F4:55:D3:CE:2E",
+                "selfSigned": true
+              }
+            ]
+          },
+          "chain": [
+            {
+              "subject": {
+                "CN": "TRAEFIK DEFAULT CERT"
+              },
+              "issuer": {
+                "CN": "TRAEFIK DEFAULT CERT"
+              },
+              "validFrom": "Dec 22 00:13:15 2026 GMT",
+              "validTo": "Dec 22 00:13:15 2027 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "7F:53:E6:D4:06:16:C8:EF:A7:B0:1E:04:F6:9F:38:B1:1F:25:36:3D:64:45:EC:CE:75:E9:B2:F4:55:D3:CE:2E",
+              "selfSigned": true
+            }
+          ]
+        },
+        "chainDerBase64": [
+          "MIIDXTCCAkWgAwIBAgIQK4WovtHpLkHzw5jS952qHTANBgkqhkiG9w0BAQsFADAfMR0wGwYDVQQDExRUUkFFRklLIERFRkFVTFQgQ0VSVDAeFw0yNjEyMjIwMDEzMTVaFw0yNzEyMjIwMDEzMTVaMB8xHTAbBgNVBAMTFFRSQUVGSUsgREVGQVVMVCBDRVJUMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1JbJHDESkxCwh46bevZiA/VTSUJTxcXPDJxPMkoBU4jfV3vo2GbEz0ox4cO7AwCSAFslOVaK5LSEiYuf+p2Ht3tccEjzLJHY3IIR90eMzTnT4dAuytnyBLbXPF+Aq8tPtd3W95g7a6B6F1kGInSdlmbzuj2xQ3RQQ9yGwC1V7MmIz4G8ICxFk0LHaZ7KmrvWXuGgN7qsJhe9X/YGNogX9Xl6ChaixP6TETWgB8qgfDvvb0mHqmyLi9HaMDqi2H4eeUbFeVquuLY5BM+eAq3NrFUE6pCYxb+udTrzHr0fNAM5STCI65Yf7oGF6PHlwzsmV0KmWb4YKlmUW8eU2u9jTQIDAQABo4GUMIGRMA4GA1UdDwEB/wQEAwIDuDATBgNVHSUEDDAKBggrBgEFBQcDATAMBgNVHRMBAf8EAjAAMFwGA1UdEQRVMFOCUTZkOTI0YWIyYjg1NjQ4MWY1NjZjZGI0YWMwOTdiYTYyLmI0ZTNkYmY5NzgwOWY3YTEwMDRlMTk2OTEwMzU2NTYxLnRyYWVmaWsuZGVmYXVsdDANBgkqhkiG9w0BAQsFAAOCAQEAUkxCZUfnMCWEjjIg8G1NKjCVcpjIARQMID6UL49VRCZxfR72BRNYDkwwWM0EzZeFj1EifwMwtQpYBsl8v8AheRyFjlrRTKlOtgqbpRUhmZwIPmE1PygJDha2xBzoRSI/VMha20+c0r/9XwXiUW8BEeV7HkWwhvIYHGOvF8BRVAVPQZhtKP+4MeDwA2kh7/XUYGDd/tIVPc0MuYxpNny1HoEmDKumGT3Zi9g5h6JKbeLjtSRAYhYFjvbolbXFqyJwLcj1kOujmWiQlZwPeVVyQLvzwQ7iF04GwQQ1NjRIom41GK/IIOc/dlx3lcV9gyynnwrC300gjg57YmoEBCyeeA=="
+        ]
+      }
+    }
+  ],
+  "httpPage": {
+    "error": {
+      "name": "NetGuardError",
+      "code": "tls_invalid",
+      "message": "The certificate on that site could not be verified."
+    }
+  },
+  "results": {
+    "mail-auth": {
+      "state": "ok",
+      "summary": "Mail can be delivered, and only your own servers can send as your domain.",
+      "evidence": [
+        {
+          "label": "SPF record",
+          "value": "v=spf1 mx include:spf.smtp2go.com -all"
+        },
+        {
+          "label": "SPF lookups",
+          "value": "2 of 10",
+          "note": "Counts include, a, mx, ptr, exists and redirect across the whole chain."
+        },
+        {
+          "label": "DMARC record",
+          "value": "v=DMARC1; p=quarantine; sp=quarantine; pct=100; adkim=r; aspf=r; fo=1; rua=mailto:dmarc@sifumail.com"
+        },
+        {
+          "label": "DMARC policy",
+          "value": "p=quarantine",
+          "note": "pct=100, sp=quarantine, rua=mailto:dmarc@sifumail.com"
+        },
+        {
+          "label": "DKIM key",
+          "value": "dkim",
+          "note": "Found among the 13 common selectors."
+        },
+        {
+          "label": "MX records",
+          "value": "10 mail.hoelee.com"
+        },
+        {
+          "label": "MX address",
+          "value": "mail.hoelee.com → 41.216.187.102"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "spf_all_hardfail",
+          "message": "SPF ends in -all: servers you did not list are told to fail."
+        },
+        {
+          "level": "ok",
+          "code": "dmarc_quarantine",
+          "message": "DMARC is set to p=quarantine: failing mail is sent to spam."
+        },
+        {
+          "level": "ok",
+          "code": "dkim_key_found",
+          "message": "A DKIM key is published at dkim."
+        },
+        {
+          "level": "ok",
+          "code": "mx_present",
+          "message": "1 mail server(s) listed, lowest priority tried first."
+        }
+      ]
+    },
+    "mail-transport": {
+      "state": "not-evaluated",
+      "summary": "Your _mta-sts record is published, but the policy file at https://mta-sts.sifumail.com/.well-known/mta-sts.txt could not be read from here (enotfound), so its mode is unchecked and this is not a verdict.",
+      "evidence": [
+        {
+          "label": "MTA-STS record",
+          "value": "v=STSv1; id=20260809",
+          "note": "id=20260809; this record only points at the policy file"
+        },
+        {
+          "label": "MTA-STS policy",
+          "value": "not read (enotfound)",
+          "note": "the policy file could not be read"
+        },
+        {
+          "label": "TLS-RPT record",
+          "value": "none"
+        },
+        {
+          "label": "BIMI record",
+          "value": "none"
+        },
+        {
+          "label": "DMARC policy",
+          "value": "p=quarantine",
+          "note": "read only to judge whether BIMI counts"
+        }
+      ],
+      "findings": [
+        {
+          "level": "info",
+          "code": "mta_sts_policy_not_read",
+          "message": "The policy file at https://mta-sts.sifumail.com/.well-known/mta-sts.txt could not be read from here (enotfound), so its mode is unknown rather than absent."
+        },
+        {
+          "level": "info",
+          "code": "tls_rpt_absent",
+          "message": "No TLS-RPT record is published, so nobody tells you when TLS delivery to your domain fails — the failures are silent.",
+          "fix": "Publish a TXT record at _smtp._tls.sifumail.com: v=TLSRPTv1; rua=mailto:tls-reports@sifumail.com"
+        },
+        {
+          "level": "info",
+          "code": "bimi_absent",
+          "message": "No BIMI record is published, so mail from your domain shows no logo in the inbox — optional, and only worth doing after DMARC is enforced.",
+          "fix": "After DMARC is at p=quarantine or p=reject, publish default._bimi.sifumail.com: v=BIMI1; l=https://<your logo>.svg"
+        }
+      ]
+    },
+    "tls": {
+      "state": "fail",
+      "summary": "The certificate is issued for 6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default, not sifumail.com — visitors see a security warning.",
+      "evidence": [
+        {
+          "label": "checked at",
+          "value": "https://sifumail.com"
+        },
+        {
+          "label": "chain",
+          "value": "1 certificate, site certificate first"
+        },
+        {
+          "label": "issued to",
+          "value": "TRAEFIK DEFAULT CERT"
+        },
+        {
+          "label": "issued by",
+          "value": "TRAEFIK DEFAULT CERT"
+        },
+        {
+          "label": "valid until",
+          "value": "2027-12-22T00:13:15.000Z"
+        },
+        {
+          "label": "days left",
+          "value": "354"
+        },
+        {
+          "label": "names on certificate",
+          "value": "6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default"
+        },
+        {
+          "label": "protocol",
+          "value": "TLSv1.3"
+        },
+        {
+          "label": "cipher",
+          "value": "TLS_AES_128_GCM_SHA256"
+        },
+        {
+          "label": "address",
+          "value": "41.216.187.102"
+        },
+        {
+          "label": "redirects",
+          "value": "none"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "tls_valid",
+          "message": "The certificate is valid and expires in 354 days."
+        },
+        {
+          "level": "fail",
+          "code": "tls_name_mismatch",
+          "message": "The certificate is issued for 6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default, not sifumail.com — visitors see a security warning.",
+          "fix": "Reissue the certificate to include this hostname. A wildcard covers one label only."
+        },
+        {
+          "level": "fail",
+          "code": "tls_self_signed_leaf",
+          "message": "The site is using a self-signed certificate, so no browser can confirm it belongs to the business — visitors get a warning page.",
+          "fix": "Install a certificate from a public certificate authority. Free ones exist."
+        },
+        {
+          "level": "fail",
+          "code": "tls_untrusted_chain",
+          "message": "Browsers cannot verify the certificate chain: the intermediate certificate that proves the site certificate is not being sent.",
+          "fix": "Serve the complete chain from a public certificate authority and make sure the hostname is on the certificate."
+        }
+      ]
+    },
+    "http": {
+      "state": "not-evaluated",
+      "summary": "The certificate could not be verified, so the page could not be loaded and nothing was judged about it.",
+      "evidence": [
+        {
+          "label": "address",
+          "value": "sifumail.com"
+        }
+      ],
+      "findings": []
+    },
+    "host-shape": {
+      "state": "not-evaluated",
+      "summary": "sifumail.com would not complete a secure connection, so nothing was judged about its two addresses.",
+      "evidence": [
+        {
+          "label": "https://sifumail.com/",
+          "value": "not judged -- its certificate could not be verified"
+        },
+        {
+          "label": "https://www.sifumail.com/",
+          "value": "https://www.sifumail.com/ (200)"
+        }
+      ],
+      "findings": [
+        {
+          "level": "info",
+          "code": "host_form_unjudged",
+          "message": "sifumail.com could not be judged -- its certificate could not be verified."
+        }
+      ]
+    },
+    "hardening": {
+      "state": "not-evaluated",
+      "summary": "The certificate could not be verified, so the page was not read and nothing was judged.",
+      "evidence": [
+        {
+          "label": "address",
+          "value": "https://sifumail.com/"
+        },
+        {
+          "label": "reason",
+          "value": "tls_invalid"
+        }
+      ],
+      "findings": []
+    }
+  }
+}

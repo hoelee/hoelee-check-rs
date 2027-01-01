@@ -1,0 +1,9 @@
+{
+  "module": "tls",
+  "fn": "isWeakSignature",
+  "note": "MD5 is weak",
+  "args": [
+    "md5WithRSAEncryption"
+  ],
+  "expected": true
+}

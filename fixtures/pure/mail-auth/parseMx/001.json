@@ -1,0 +1,24 @@
+{
+  "module": "mail-auth",
+  "fn": "parseMx",
+  "note": "live digikedai.com",
+  "args": [
+    [
+      {
+        "exchange": "mail.hoelee.com",
+        "priority": 10,
+        "type": "MX"
+      }
+    ]
+  ],
+  "expected": {
+    "records": [
+      {
+        "exchange": "mail.hoelee.com",
+        "priority": 10
+      }
+    ],
+    "nullMx": false,
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "module": "hardening",
+  "fn": "detectVersionBanner",
+  "note": "nginx with version",
+  "args": [
+    {
+      "server": "nginx/1.24.0"
+    }
+  ],
+  "expected": [
+    {
+      "header": "Server",
+      "value": "nginx/1.24.0"
+    }
+  ]
+}

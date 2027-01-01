@@ -1,0 +1,12 @@
+{
+  "module": "tls",
+  "fn": "sanNames",
+  "note": "live digikedai.com",
+  "args": [
+    "DNS:digikedai.com, DNS:*.digikedai.com"
+  ],
+  "expected": [
+    "digikedai.com",
+    "*.digikedai.com"
+  ]
+}

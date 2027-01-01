@@ -1,0 +1,9 @@
+{
+  "module": "tls",
+  "fn": "parseCertDate",
+  "note": "live sifumail.com",
+  "args": [
+    "Dec 22 00:13:15 2027 GMT"
+  ],
+  "expected": 1829434395000
+}

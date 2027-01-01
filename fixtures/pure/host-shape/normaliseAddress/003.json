@@ -1,0 +1,9 @@
+{
+  "module": "host-shape",
+  "fn": "normaliseAddress",
+  "note": "trailing dot",
+  "args": [
+    "example.com."
+  ],
+  "expected": "example.com."
+}

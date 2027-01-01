@@ -1,0 +1,17 @@
+{
+  "module": "mail-auth",
+  "fn": "findSpfRecords",
+  "note": "findSpfRecords expects joined strings, not chunk arrays",
+  "args": [
+    [
+      [
+        "v=spf1 -all"
+      ]
+    ]
+  ],
+  "expected": [
+    [
+      "v=spf1 -all"
+    ]
+  ]
+}

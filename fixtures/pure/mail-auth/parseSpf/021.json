@@ -1,0 +1,37 @@
+{
+  "module": "mail-auth",
+  "fn": "parseSpf",
+  "note": "a realistic Malaysian SME",
+  "args": [
+    "v=spf1 include:spf.mailhost.my -all"
+  ],
+  "expected": {
+    "record": "v=spf1 include:spf.mailhost.my -all",
+    "valid": true,
+    "mechanisms": [
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "spf.mailhost.my",
+        "cidr": null,
+        "raw": "include:spf.mailhost.my"
+      },
+      {
+        "qualifier": "-",
+        "name": "all",
+        "value": "",
+        "cidr": null,
+        "raw": "-all"
+      }
+    ],
+    "modifiers": {},
+    "lookups": 1,
+    "all": {
+      "qualifier": "-",
+      "raw": "-all"
+    },
+    "redirect": null,
+    "unknown": [],
+    "exp": null
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "module": "mail-auth",
+  "fn": "joinTxtChunks",
+  "note": "resolveTxt(dkim._domainkey.digikedai.com)",
+  "args": [
+    [
+      [
+        "v=DKIM1;k=rsa;t=s;s=email;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxh3djuCidMLPTR2ImKvuLJKyOwTnQOww5udoQtrpys+iao1P9Q/jQC6dcAQDmsQ5KUc12bEWqemKILMVmO+iSNUbScvZneSqDYD8Hh1MzxDUMEIUkQQU0ZgQJhgvguUek4B6HQCa4Aj4v8amthTmHFhHD3vYQ8Ph59vMWNp2PZFZAxy24sqSOUn",
+        "wUv/6Tsm37ixeMs+dSnXjQiNBcTXhBMqocc7diA6zPmt4bShXJ0XrgIgPFf6uJdx/7LeTIl/di+6LbJFg7EjERpeKK6t5yF8Hju9gm/riW8i0I49PnoJgfBQszeiZ935ehkOAHtxvwQTOp0UNn9VAxe0ldVecIQIDAQAB"
+      ]
+    ]
+  ],
+  "expected": [
+    "v=DKIM1;k=rsa;t=s;s=email;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxh3djuCidMLPTR2ImKvuLJKyOwTnQOww5udoQtrpys+iao1P9Q/jQC6dcAQDmsQ5KUc12bEWqemKILMVmO+iSNUbScvZneSqDYD8Hh1MzxDUMEIUkQQU0ZgQJhgvguUek4B6HQCa4Aj4v8amthTmHFhHD3vYQ8Ph59vMWNp2PZFZAxy24sqSOUnwUv/6Tsm37ixeMs+dSnXjQiNBcTXhBMqocc7diA6zPmt4bShXJ0XrgIgPFf6uJdx/7LeTIl/di+6LbJFg7EjERpeKK6t5yF8Hju9gm/riW8i0I49PnoJgfBQszeiZ935ehkOAHtxvwQTOp0UNn9VAxe0ldVecIQIDAQAB"
+  ]
+}

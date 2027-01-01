@@ -1,0 +1,44 @@
+{
+  "module": "mail-auth",
+  "fn": "parseSpf",
+  "note": "live sifumail.com",
+  "args": [
+    "v=spf1 mx include:spf.smtp2go.com -all"
+  ],
+  "expected": {
+    "record": "v=spf1 mx include:spf.smtp2go.com -all",
+    "valid": true,
+    "mechanisms": [
+      {
+        "qualifier": "+",
+        "name": "mx",
+        "value": "",
+        "cidr": null,
+        "raw": "mx"
+      },
+      {
+        "qualifier": "+",
+        "name": "include",
+        "value": "spf.smtp2go.com",
+        "cidr": null,
+        "raw": "include:spf.smtp2go.com"
+      },
+      {
+        "qualifier": "-",
+        "name": "all",
+        "value": "",
+        "cidr": null,
+        "raw": "-all"
+      }
+    ],
+    "modifiers": {},
+    "lookups": 2,
+    "all": {
+      "qualifier": "-",
+      "raw": "-all"
+    },
+    "redirect": null,
+    "unknown": [],
+    "exp": null
+  }
+}

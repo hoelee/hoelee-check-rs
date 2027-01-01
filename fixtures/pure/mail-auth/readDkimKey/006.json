@@ -1,0 +1,19 @@
+{
+  "module": "mail-auth",
+  "fn": "readDkimKey",
+  "note": "rsa key present",
+  "args": [
+    [
+      "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A"
+    ]
+  ],
+  "expected": {
+    "key": true,
+    "revoked": false,
+    "tags": {
+      "v": "DKIM1",
+      "k": "rsa",
+      "p": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A"
+    }
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "module": "tls",
+  "fn": "summariseTls",
+  "note": "live inspect google.com",
+  "args": [
+    {
+      "host": "google.com",
+      "port": 443,
+      "address": "173.194.41.113",
+      "alpn": "http/1.1",
+      "cipher": {
+        "name": "TLS_AES_256_GCM_SHA384",
+        "standardName": "TLS_AES_256_GCM_SHA384",
+        "version": "TLSv1.3"
+      },
+      "cert": {
+        "subject": {
+          "CN": "*.google.com"
+        },
+        "issuer": {
+          "C": "US",
+          "O": "Google Trust Services",
+          "CN": "WR2"
+        },
+        "validFrom": "Nov 30 08:34:09 2026 GMT",
+        "validTo": "Feb 22 08:34:08 2027 GMT",
+        "subjectAltName": "DNS:*.google.com, DNS:*.admin.google.com, DNS:*.appengine.google.com, DNS:*.bdn.dev, DNS:*.origin-test.bdn.dev, DNS:*.cloud.google.com, DNS:*.crowdsource.google.com, DNS:*.datacompute.google.com, DNS:*.google.ca, DNS:*.google.cl, DNS:*.google.co.in, DNS:*.google.co.jp, DNS:*.google.co.uk, DNS:*.google.com.ar, DNS:*.google.com.au, DNS:*.google.com.br, DNS:*.google.com.co, DNS:*.google.com.mx, DNS:*.google.com.tr, DNS:*.google.com.vn, DNS:*.google.de, DNS:*.google.es, DNS:*.google.fr, DNS:*.google.hu, DNS:*.google.it, DNS:*.google.nl, DNS:*.google.pl, DNS:*.google.pt, DNS:*.gemini.cloud.google.com, DNS:*.gstatic.com, DNS:*.metric.gstatic.com, DNS:*.gvt1.com, DNS:*.gcpcdn.gvt1.com, DNS:*.gvt2.com, DNS:*.gcp.gvt2.com, DNS:*.url.google.com, DNS:*.youtube-nocookie.com, DNS:*.ytimg.com, DNS:ai.android, DNS:android.com, DNS:*.android.com, DNS:*.flash.android.com, DNS:g.co, DNS:*.g.co, DNS:goo.gl, DNS:www.goo.gl, DNS:google-analytics.com, DNS:*.google-analytics.com, DNS:google.com, DNS:googlecommerce.com, DNS:*.googlecommerce.com, DNS:urchin.com, DNS:*.urchin.com, DNS:youtu.be, DNS:youtube.com, DNS:*.youtube.com, DNS:music.youtube.com, DNS:*.music.youtube.com, DNS:youtubeeducation.com, DNS:*.youtubeeducation.com, DNS:youtubekids.com, DNS:*.youtubekids.com, DNS:yt.be, DNS:*.yt.be, DNS:android.clients.google.com, DNS:*.aistudio.google.com, DNS:*.labs.google.com",
+        "serialNumber": "E2201C38C0FF99F510EDE27DD0585F03",
+        "fingerprint256": "C2:D6:D8:83:12:A0:ED:3F:96:8A:B2:D6:3C:E1:3E:E0:5A:3B:5B:CE:AB:9C:8C:29:91:6A:B3:87:0D:14:AB:5D",
+        "signatureAlgorithm": null,
+        "authorized": true,
+        "authorizationError": null,
+        "protocol": "TLSv1.3",
+        "chain": [
+          {
+            "subject": {
+              "CN": "*.google.com"
+            },
+            "issuer": {
+              "C": "US",
+              "O": "Google Trust Services",
+              "CN": "WR2"
+            },
+            "validFrom": "Nov 30 08:34:09 2026 GMT",
+            "validTo": "Feb 22 08:34:08 2027 GMT",
+            "signatureAlgorithm": null,
+            "fingerprint256": "C2:D6:D8:83:12:A0:ED:3F:96:8A:B2:D6:3C:E1:3E:E0:5A:3B:5B:CE:AB:9C:8C:29:91:6A:B3:87:0D:14:AB:5D",
+            "selfSigned": false
+          },
+          {
+            "subject": {
+              "C": "US",
+              "O": "Google Trust Services",
+              "CN": "WR2"
+            },
+            "issuer": {
+              "C": "US",
+              "O": "Google Trust Services LLC",
+              "CN": "GTS Root R1"
+            },
+            "validFrom": "Dec 13 09:00:00 2023 GMT",
+            "validTo": "Feb 20 14:00:00 2029 GMT",
+            "signatureAlgorithm": null,
+            "fingerprint256": "E6:FE:22:BF:45:E4:F0:D3:B8:5C:59:E0:2C:0F:49:54:18:E1:EB:8D:32:10:F7:88:D4:8C:D5:E1:CB:54:7C:D4",
+            "selfSigned": false
+          },
+          {
+            "subject": {
+              "C": "US",
+              "O": "Google Trust Services LLC",
+              "CN": "GTS Root R1"
+            },
+            "issuer": {
+              "C": "BE",
+              "O": "GlobalSign nv-sa",
+              "OU": "Root CA",
+              "CN": "GlobalSign Root CA"
+            },
+            "validFrom": "Jun 19 00:00:42 2020 GMT",
+            "validTo": "Jan 28 00:00:42 2028 GMT",
+            "signatureAlgorithm": null,
+            "fingerprint256": "3E:E0:27:8D:F7:1F:A3:C1:25:C4:CD:48:7F:01:D7:74:69:4E:6F:C5:7E:0C:D9:4C:24:EF:D7:69:13:39:18:E5",
+            "selfSigned": false
+          }
+        ]
+      },
+      "chain": [
+        {
+          "subject": {
+            "CN": "*.google.com"
+          },
+          "issuer": {
+            "C": "US",
+            "O": "Google Trust Services",
+            "CN": "WR2"
+          },
+          "validFrom": "Nov 30 08:34:09 2026 GMT",
+          "validTo": "Feb 22 08:34:08 2027 GMT",
+          "signatureAlgorithm": null,
+          "fingerprint256": "C2:D6:D8:83:12:A0:ED:3F:96:8A:B2:D6:3C:E1:3E:E0:5A:3B:5B:CE:AB:9C:8C:29:91:6A:B3:87:0D:14:AB:5D",
+          "selfSigned": false
+        },
+        {
+          "subject": {
+            "C": "US",
+            "O": "Google Trust Services",
+            "CN": "WR2"
+          },
+          "issuer": {
+            "C": "US",
+            "O": "Google Trust Services LLC",
+            "CN": "GTS Root R1"
+          },
+          "validFrom": "Dec 13 09:00:00 2023 GMT",
+          "validTo": "Feb 20 14:00:00 2029 GMT",
+          "signatureAlgorithm": null,
+          "fingerprint256": "E6:FE:22:BF:45:E4:F0:D3:B8:5C:59:E0:2C:0F:49:54:18:E1:EB:8D:32:10:F7:88:D4:8C:D5:E1:CB:54:7C:D4",
+          "selfSigned": false
+        },
+        {
+          "subject": {
+            "C": "US",
+            "O": "Google Trust Services LLC",
+            "CN": "GTS Root R1"
+          },
+          "issuer": {
+            "C": "BE",
+            "O": "GlobalSign nv-sa",
+            "OU": "Root CA",
+            "CN": "GlobalSign Root CA"
+          },
+          "validFrom": "Jun 19 00:00:42 2020 GMT",
+          "validTo": "Jan 28 00:00:42 2028 GMT",
+          "signatureAlgorithm": null,
+          "fingerprint256": "3E:E0:27:8D:F7:1F:A3:C1:25:C4:CD:48:7F:01:D7:74:69:4E:6F:C5:7E:0C:D9:4C:24:EF:D7:69:13:39:18:E5",
+          "selfSigned": false
+        }
+      ]
+    },
+    {
+      "host": "google.com",
+      "now": 1798804800000
+    }
+  ],
+  "expected": {
+    "state": "ok",
+    "summary": "The certificate for google.com is valid, covers the name, and expires in 51 days.",
+    "findings": [
+      {
+        "level": "ok",
+        "code": "tls_valid",
+        "message": "The certificate is valid and expires in 51 days."
+      },
+      {
+        "level": "ok",
+        "code": "tls_name_match",
+        "message": "The certificate covers google.com."
+      }
+    ],
+    "evidence": [
+      {
+        "label": "chain",
+        "value": "3 certificates, site certificate first"
+      },
+      {
+        "label": "issued to",
+        "value": "*.google.com"
+      },
+      {
+        "label": "issued by",
+        "value": "WR2, Google Trust Services"
+      },
+      {
+        "label": "valid until",
+        "value": "2027-02-22T08:34:08.000Z"
+      },
+      {
+        "label": "days left",
+        "value": "51"
+      },
+      {
+        "label": "names on certificate",
+        "value": "*.google.com, *.admin.google.com, *.appengine.google.com, *.bdn.dev, *.origin-test.bdn.dev, *.cloud.google.com, *.crowdsource.google.com, *.datacompute.google.com, *.google.ca, *.google.cl, *.google.co.in, *.google.co.jp, *.google.co.uk, *.google.com.ar, *.google.com.au, *.google.com.br, *.google.com.co, *.google.com.mx, *.google.com.tr, *.google.com.vn, *.google.de, *.google.es, *.google.fr, *.google.hu, *.google.it, *.google.nl, *.google.pl, *.google.pt, *.gemini.cloud.google.com, *.gstatic.com, *.metric.gstatic.com, *.gvt1.com, *.gcpcdn.gvt1.com, *.gvt2.com, *.gcp.gvt2.com, *.url.google.com, *.youtube-nocookie.com, *.ytimg.com, ai.android, android.com, *.android.com, *.flash.android.com, g.co, *.g.co, goo.gl, www.goo.gl, google-analytics.com, *.google-analytics.com, google.com, googlecommerce.com, *.googlecommerce.com, urchin.com, *.urchin.com, youtu.be, youtube.com, *.youtube.com, music.youtube.com, *.music.youtube.com, youtubeeducation.com, *.youtubeeducation.com, youtubekids.com, *.youtubekids.com, yt.be, *.yt.be, android.clients.google.com, *.aistudio.google.com, *.labs.google.com"
+      },
+      {
+        "label": "protocol",
+        "value": "TLSv1.3"
+      },
+      {
+        "label": "cipher",
+        "value": "TLS_AES_256_GCM_SHA384"
+      },
+      {
+        "label": "address",
+        "value": "173.194.41.113"
+      }
+    ],
+    "daysToExpiry": 51,
+    "san": [
+      "*.google.com",
+      "*.admin.google.com",
+      "*.appengine.google.com",
+      "*.bdn.dev",
+      "*.origin-test.bdn.dev",
+      "*.cloud.google.com",
+      "*.crowdsource.google.com",
+      "*.datacompute.google.com",
+      "*.google.ca",
+      "*.google.cl",
+      "*.google.co.in",
+      "*.google.co.jp",
+      "*.google.co.uk",
+      "*.google.com.ar",
+      "*.google.com.au",
+      "*.google.com.br",
+      "*.google.com.co",
+      "*.google.com.mx",
+      "*.google.com.tr",
+      "*.google.com.vn",
+      "*.google.de",
+      "*.google.es",
+      "*.google.fr",
+      "*.google.hu",
+      "*.google.it",
+      "*.google.nl",
+      "*.google.pl",
+      "*.google.pt",
+      "*.gemini.cloud.google.com",
+      "*.gstatic.com",
+      "*.metric.gstatic.com",
+      "*.gvt1.com",
+      "*.gcpcdn.gvt1.com",
+      "*.gvt2.com",
+      "*.gcp.gvt2.com",
+      "*.url.google.com",
+      "*.youtube-nocookie.com",
+      "*.ytimg.com",
+      "ai.android",
+      "android.com",
+      "*.android.com",
+      "*.flash.android.com",
+      "g.co",
+      "*.g.co",
+      "goo.gl",
+      "www.goo.gl",
+      "google-analytics.com",
+      "*.google-analytics.com",
+      "google.com",
+      "googlecommerce.com",
+      "*.googlecommerce.com",
+      "urchin.com",
+      "*.urchin.com",
+      "youtu.be",
+      "youtube.com",
+      "*.youtube.com",
+      "music.youtube.com",
+      "*.music.youtube.com",
+      "youtubeeducation.com",
+      "*.youtubeeducation.com",
+      "youtubekids.com",
+      "*.youtubekids.com",
+      "yt.be",
+      "*.yt.be",
+      "android.clients.google.com",
+      "*.aistudio.google.com",
+      "*.labs.google.com"
+    ],
+    "chainLength": 3
+  }
+}

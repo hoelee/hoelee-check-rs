@@ -1,0 +1,9 @@
+{
+  "module": "tls",
+  "fn": "isWeakSignature",
+  "note": "ECDSA SHA-256 is fine",
+  "args": [
+    "ecdsa-with-SHA256"
+  ],
+  "expected": false
+}

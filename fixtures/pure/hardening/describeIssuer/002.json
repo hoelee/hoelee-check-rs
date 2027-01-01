@@ -1,0 +1,13 @@
+{
+  "module": "hardening",
+  "fn": "describeIssuer",
+  "note": "live example.com",
+  "args": [
+    {
+      "C": "US",
+      "O": "SSL Corporation",
+      "CN": "Cloudflare TLS Issuing ECC CA 3"
+    }
+  ],
+  "expected": "SSL Corporation (Cloudflare TLS Issuing ECC CA 3)"
+}

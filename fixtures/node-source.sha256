@@ -1,0 +1,32 @@
+# node repo : D:\dev\hoelee-check
+# git head  : 85ec724928637f75d3fe98f4d692ff74bf1b0ec3 (dirty: false)
+# node      : v24.18.1
+# captured  : 2027-01-01T04:30:56.533Z
+# files     : 27
+41c26e74bcbf5845c1157331a1f488c700aef895d5a41f83b11bc95e7a8d49b2  SPEC.md
+8bca057d7c5182fdf5c861a16b2d0982b2b5628b625c4bb93bf426b3698f633b  package.json
+a2f90446a2e50b4af5b78638a08ea811a736e4b2a4864f652c879db3cc3d7051  src/checks/hardening.mjs
+0a12324e4d6fb270c8ec89e04af32a1c81bcd048e1ba1875acab8774adf6833c  src/checks/host-shape.mjs
+8b0c080cafd33a198d1fc3ed0a7d204731472d09fb4f738d85704d502bd54094  src/checks/http.mjs
+08e3b6fcef665ce62d7d297a0bea952d05b694e504edcbc76e7a2574a6c3fd2e  src/checks/mail-auth.mjs
+a7febbd1c119673b3c361b7afa382e722afdf0bddcfcc743d452685ff9b8453d  src/checks/mail-transport.mjs
+a862708576622c63c2cf0751edd7357717520cfb07d708eb182646545336caaf  src/checks/tls.mjs
+3b8b2a404ea0b52552b7949e6968c37847d0f308508d7bfc545db756b656ea6e  src/checks/who-holds.mjs
+390e0c4dcbc76e3bfc5c7887fbf2ad9f05fab6a7ff0ad42d2d49250729f6dc93  src/lib/cache.mjs
+df79646e55caea55dc1abd4ec716b75fdba79ca7b3ac722bce75e10a3b08b351  src/lib/html.mjs
+fcf57acb0e8a33f70ed1d49706082708705da82cd52050d037611b538fca2586  src/lib/net-guard.mjs
+9943ff7e62f3207209008ae79ecaf1236331262e794762c9f795546fe5ec9917  src/lib/ratelimit.mjs
+a9f04aaa1452c9c6ad387b5fedc32035340aca3e44f2da300c489529eb143b5e  src/pages.mjs
+285063bfe4e8cedd680f0b1cb87929fd40db25cf7b835621d1a1dde090ac8d46  src/server.mjs
+c7c7648076d4716bef784db47d468db5fe602e946ab4371855404decb0924070  test/hardening.test.mjs
+fc4c93a519f6394a45fc8b5a922df11e0111ced54cd99b93c404e477fd87ac06  test/host-role.test.mjs
+1c48ea865707220d57d60aff6d1f66e58cc288d30204aaa2f5ec488aa9d28384  test/host-shape.test.mjs
+b1754af57ebced1c2ad78b06d2c528a782f1ef14c3cb6f94b0bb4e6c33f9c4b5  test/http-boundary.test.mjs
+2c9dbe41b2b492637a88dd7ba18dacd1a6220588ba5601a4273cf864664aa0b2  test/http.test.mjs
+c19c7a827f50576b4ab95ee5b21702228e28b873a19723a4011da243af499d6f  test/mail-auth.test.mjs
+93ad034a6eb01518f6fba1ab364d63efadd73e4958d565e505d821227c3ba23c  test/mail-transport.test.mjs
+e0e6e864b8360c3f5139cdb2fcf35387f2b202f0638ba83a7b1bb74ebb898814  test/net-guard.test.mjs
+a07deab718a84a8d21ebfea829e022a91660899ec99da08d41b8e9cf1c4412bc  test/preview-asset.test.mjs
+43c57c13d112907315a125eef14d24ddc95c8ed25159317771a4f47106358da8  test/tls-hop.test.mjs
+1d473ab6bc90b8cfecb368618942ec042f71fc8985cf2a04c243ea2ddef1a40c  test/tls.test.mjs
+7eac6e02c9a76cc4d6eb3381f9937f4279f9614eaee480d6423169263ffaa506  test/who-holds.test.mjs

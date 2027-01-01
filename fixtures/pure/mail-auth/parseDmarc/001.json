@@ -1,0 +1,28 @@
+{
+  "module": "mail-auth",
+  "fn": "parseDmarc",
+  "note": "live _dmarc.digikedai.com",
+  "args": [
+    "v=DMARC1; p=none; rua=mailto:dmarc@digikedai.com"
+  ],
+  "expected": {
+    "record": "v=DMARC1; p=none; rua=mailto:dmarc@digikedai.com",
+    "valid": true,
+    "version": "DMARC1",
+    "p": "none",
+    "sp": null,
+    "pct": 100,
+    "rua": [
+      "mailto:dmarc@digikedai.com"
+    ],
+    "ruf": [],
+    "adkim": null,
+    "aspf": null,
+    "fo": null,
+    "tags": {
+      "v": "DMARC1",
+      "p": "none",
+      "rua": "mailto:dmarc@digikedai.com"
+    }
+  }
+}

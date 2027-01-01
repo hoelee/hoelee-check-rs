@@ -1,0 +1,638 @@
+{
+  "module": "tls",
+  "fn": "parseSanList",
+  "note": "live microsoft.com",
+  "args": [
+    "DNS:microsoft.com, DNS:s.microsoft.com, DNS:ga.microsoft.com, DNS:aep.microsoft.com, DNS:aer.microsoft.com, DNS:grv.microsoft.com, DNS:hup.microsoft.com, DNS:mac.microsoft.com, DNS:mkb.microsoft.com, DNS:pme.microsoft.com, DNS:pmi.microsoft.com, DNS:rss.microsoft.com, DNS:sar.microsoft.com, DNS:tco.microsoft.com, DNS:fuse.microsoft.com, DNS:ieak.microsoft.com, DNS:mac2.microsoft.com, DNS:mcsp.microsoft.com, DNS:open.microsoft.com, DNS:shop.microsoft.com, DNS:spur.microsoft.com, DNS:itpro.microsoft.com, DNS:mango.microsoft.com, DNS:music.microsoft.com, DNS:pymes.microsoft.com, DNS:store.microsoft.com, DNS:aether.microsoft.com, DNS:alerts.microsoft.com, DNS:design.microsoft.com, DNS:garage.microsoft.com, DNS:gigjam.microsoft.com, DNS:msctec.microsoft.com, DNS:online.microsoft.com, DNS:stream.microsoft.com, DNS:afflink.microsoft.com, DNS:connect.microsoft.com, DNS:develop.microsoft.com, DNS:domains.microsoft.com, DNS:example.microsoft.com, DNS:madeira.microsoft.com, DNS:msdnisv.microsoft.com, DNS:mspress.microsoft.com, DNS:www.aep.microsoft.com, DNS:www.aer.microsoft.com, DNS:wwwbeta.microsoft.com, DNS:business.microsoft.com, DNS:empresas.microsoft.com, DNS:learning.microsoft.com, DNS:msdnwiki.microsoft.com, DNS:openness.microsoft.com, DNS:pinpoint.microsoft.com, DNS:snackbox.microsoft.com, DNS:sponsors.microsoft.com, DNS:stationq.microsoft.com, DNS:aistories.microsoft.com, DNS:community.microsoft.com, DNS:crawlmsdn.microsoft.com, DNS:iotschool.microsoft.com, DNS:messenger.microsoft.com, DNS:backoffice.microsoft.com, DNS:enterprise.microsoft.com, DNS:iotcentral.microsoft.com, DNS:pinunblock.microsoft.com, DNS:reroute443.microsoft.com, DNS:communities.microsoft.com, DNS:explore-smb.microsoft.com, DNS:expressions.microsoft.com, DNS:ondernemers.microsoft.com, DNS:techacademy.microsoft.com, DNS:terraserver.microsoft.com, DNS:communities2.microsoft.com, DNS:connectevent.microsoft.com, DNS:dataplatform.microsoft.com, DNS:entrepreneur.microsoft.com, DNS:hxd.research.microsoft.com, DNS:mspartnerira.microsoft.com, DNS:mydatahealth.microsoft.com, DNS:oemcommunity.microsoft.com, DNS:real-stories.microsoft.com, DNS:futuredecoded.microsoft.com, DNS:upgradecenter.microsoft.com, DNS:learnanalytics.microsoft.com, DNS:onlinelearning.microsoft.com, DNS:businesscentral.microsoft.com, DNS:cloud-immersion.microsoft.com, DNS:studentpartners.microsoft.com, DNS:analyticspartner.microsoft.com, DNS:businessplatform.microsoft.com, DNS:explore-security.microsoft.com, DNS:kleinunternehmen.microsoft.com, DNS:partnercommunity.microsoft.com, DNS:explore-marketing.microsoft.com, DNS:innovationcontest.microsoft.com, DNS:partnerincentives.microsoft.com, DNS:phoenixcataloguat.microsoft.com, DNS:szkolyprzyszlosci.microsoft.com, DNS:www.powerautomate.microsoft.com, DNS:successionplanning.microsoft.com, DNS:lumiaconversationsuk.microsoft.com, DNS:successionplanninguat.microsoft.com, DNS:businessmobilitycenter.microsoft.com, DNS:skypeandteams.fasttrack.microsoft.com, DNS:www.microsoftdlapartnerow.microsoft.com, DNS:commercialappcertification.microsoft.com, DNS:www.skypeandteams.fasttrack.microsoft.com, DNS:ceoconnections.event.microsoft.com, DNS:cashback.microsoft.com, DNS:www.cashback.microsoft.com, DNS:visio.microsoft.com, DNS:insidemsr.microsoft.com, DNS:developervelocityassessment.com, DNS:www.developervelocityassessment.com, DNS:gears5.com, DNS:www.gears5.com, DNS:www.gearstactics.com, DNS:gearstactics.com, DNS:m12.microsoft.com, DNS:seeingai.com, DNS:yourchoice.microsoft.com, DNS:mvtd.events.microsoft.com, DNS:imagine.microsoft.com, DNS:microsoft.com.au, DNS:www.microsoft.com.au, DNS:dynamics.microsoft.com, DNS:powerplatform.microsoft.com, DNS:powerapps.microsoft.com, DNS:powerautomate.microsoft.com, DNS:powervirtualagents.microsoft.com, DNS:powerpages.microsoft.com, DNS:test.ideas.fabric.microsoft.com, DNS:sds.microsoft.com, DNS:ppe.sds.microsoft.com, DNS:www.microsoft365copilot.com, DNS:techinnovatorsspotlight.com, DNS:www.techinnovatorsspotlight.com, DNS:copilot.ai, DNS:getlicensingready.com, DNS:www.getlicensingready.com, DNS:jpn.delve.office.com, DNS:aus.delve.office.com, DNS:ind.delve.office.com, DNS:kor.delve.office.com, DNS:cobra.me.microsoft.com, DNS:www.businesscentral.com, DNS:businesscentral.com, DNS:msaidatastudio.officeppe.net, DNS:ideas.fabric.microsoft.com, DNS:www.cpt.link, DNS:cpt.link, DNS:yarp.dot.net, DNS:microsoftstream.com, DNS:www.microsoftstream.com, DNS:web.microsoftstream.com, DNS:discover.copilot.ai, DNS:discover.copilot.com, DNS:researchforum.microsoft.com, DNS:cdn.techcommunity.microsoft.com"
+  ],
+  "expected": [
+    {
+      "type": "DNS",
+      "value": "microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "s.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "ga.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "aep.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "aer.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "grv.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "hup.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "mac.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "mkb.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "pme.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "pmi.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "rss.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "sar.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "tco.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "fuse.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "ieak.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "mac2.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "mcsp.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "open.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "shop.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "spur.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "itpro.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "mango.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "music.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "pymes.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "store.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "aether.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "alerts.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "design.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "garage.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "gigjam.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "msctec.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "online.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "stream.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "afflink.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "connect.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "develop.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "domains.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "example.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "madeira.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "msdnisv.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "mspress.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "www.aep.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "www.aer.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "wwwbeta.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "business.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "empresas.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "learning.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "msdnwiki.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "openness.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "pinpoint.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "snackbox.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "sponsors.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "stationq.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "aistories.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "community.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "crawlmsdn.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "iotschool.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "messenger.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "backoffice.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "enterprise.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "iotcentral.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "pinunblock.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "reroute443.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "communities.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "explore-smb.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "expressions.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "ondernemers.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "techacademy.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "terraserver.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "communities2.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "connectevent.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "dataplatform.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "entrepreneur.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "hxd.research.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "mspartnerira.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "mydatahealth.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "oemcommunity.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "real-stories.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "futuredecoded.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "upgradecenter.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "learnanalytics.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "onlinelearning.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "businesscentral.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "cloud-immersion.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "studentpartners.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "analyticspartner.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "businessplatform.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "explore-security.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "kleinunternehmen.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "partnercommunity.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "explore-marketing.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "innovationcontest.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "partnerincentives.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "phoenixcataloguat.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "szkolyprzyszlosci.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "www.powerautomate.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "successionplanning.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "lumiaconversationsuk.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "successionplanninguat.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "businessmobilitycenter.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "skypeandteams.fasttrack.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "www.microsoftdlapartnerow.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "commercialappcertification.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "www.skypeandteams.fasttrack.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "ceoconnections.event.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "cashback.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "www.cashback.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "visio.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "insidemsr.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "developervelocityassessment.com"
+    },
+    {
+      "type": "DNS",
+      "value": "www.developervelocityassessment.com"
+    },
+    {
+      "type": "DNS",
+      "value": "gears5.com"
+    },
+    {
+      "type": "DNS",
+      "value": "www.gears5.com"
+    },
+    {
+      "type": "DNS",
+      "value": "www.gearstactics.com"
+    },
+    {
+      "type": "DNS",
+      "value": "gearstactics.com"
+    },
+    {
+      "type": "DNS",
+      "value": "m12.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "seeingai.com"
+    },
+    {
+      "type": "DNS",
+      "value": "yourchoice.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "mvtd.events.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "imagine.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "microsoft.com.au"
+    },
+    {
+      "type": "DNS",
+      "value": "www.microsoft.com.au"
+    },
+    {
+      "type": "DNS",
+      "value": "dynamics.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "powerplatform.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "powerapps.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "powerautomate.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "powervirtualagents.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "powerpages.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "test.ideas.fabric.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "sds.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "ppe.sds.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "www.microsoft365copilot.com"
+    },
+    {
+      "type": "DNS",
+      "value": "techinnovatorsspotlight.com"
+    },
+    {
+      "type": "DNS",
+      "value": "www.techinnovatorsspotlight.com"
+    },
+    {
+      "type": "DNS",
+      "value": "copilot.ai"
+    },
+    {
+      "type": "DNS",
+      "value": "getlicensingready.com"
+    },
+    {
+      "type": "DNS",
+      "value": "www.getlicensingready.com"
+    },
+    {
+      "type": "DNS",
+      "value": "jpn.delve.office.com"
+    },
+    {
+      "type": "DNS",
+      "value": "aus.delve.office.com"
+    },
+    {
+      "type": "DNS",
+      "value": "ind.delve.office.com"
+    },
+    {
+      "type": "DNS",
+      "value": "kor.delve.office.com"
+    },
+    {
+      "type": "DNS",
+      "value": "cobra.me.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "www.businesscentral.com"
+    },
+    {
+      "type": "DNS",
+      "value": "businesscentral.com"
+    },
+    {
+      "type": "DNS",
+      "value": "msaidatastudio.officeppe.net"
+    },
+    {
+      "type": "DNS",
+      "value": "ideas.fabric.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "www.cpt.link"
+    },
+    {
+      "type": "DNS",
+      "value": "cpt.link"
+    },
+    {
+      "type": "DNS",
+      "value": "yarp.dot.net"
+    },
+    {
+      "type": "DNS",
+      "value": "microsoftstream.com"
+    },
+    {
+      "type": "DNS",
+      "value": "www.microsoftstream.com"
+    },
+    {
+      "type": "DNS",
+      "value": "web.microsoftstream.com"
+    },
+    {
+      "type": "DNS",
+      "value": "discover.copilot.ai"
+    },
+    {
+      "type": "DNS",
+      "value": "discover.copilot.com"
+    },
+    {
+      "type": "DNS",
+      "value": "researchforum.microsoft.com"
+    },
+    {
+      "type": "DNS",
+      "value": "cdn.techcommunity.microsoft.com"
+    }
+  ]
+}

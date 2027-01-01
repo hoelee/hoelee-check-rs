@@ -1,0 +1,12 @@
+{
+  "module": "hardening",
+  "fn": "describeIssuer",
+  "note": "O + CN",
+  "args": [
+    {
+      "O": "Let's Encrypt",
+      "CN": "R3"
+    }
+  ],
+  "expected": "Let's Encrypt (R3)"
+}

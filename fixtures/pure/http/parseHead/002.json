@@ -1,0 +1,14 @@
+{
+  "module": "http",
+  "fn": "parseHead",
+  "note": "nothing to find",
+  "args": [
+    "<html><head></head><body>no head tags</body></html>"
+  ],
+  "expected": {
+    "head": "<html><head>",
+    "title": null,
+    "metas": {},
+    "favicon": null
+  }
+}

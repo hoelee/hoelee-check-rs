@@ -1,0 +1,10 @@
+{
+  "module": "tls",
+  "fn": "matchesName",
+  "note": "no wildcard on parent",
+  "args": [
+    "www.example.com",
+    "example.com"
+  ],
+  "expected": false
+}

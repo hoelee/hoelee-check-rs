@@ -1,0 +1,20 @@
+{
+  "module": "mail-transport",
+  "fn": "parseTlsRptTxt",
+  "note": "live _smtp._tls.google.com",
+  "args": [
+    [
+      "v=TLSRPTv1;rua=mailto:sts-reports@google.com"
+    ]
+  ],
+  "expected": {
+    "present": true,
+    "valid": true,
+    "record": "v=TLSRPTv1;rua=mailto:sts-reports@google.com",
+    "rua": [
+      "mailto:sts-reports@google.com"
+    ],
+    "count": 1,
+    "stray": 0
+  }
+}

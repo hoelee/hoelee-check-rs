@@ -1,0 +1,21 @@
+{
+  "module": "hardening",
+  "fn": "caaIssueValues",
+  "note": "live google.com",
+  "args": [
+    [
+      {
+        "critical": 0,
+        "type": "CAA",
+        "issue": "pki.goog"
+      }
+    ]
+  ],
+  "expected": [
+    {
+      "key": "issue",
+      "tag": "pki.goog",
+      "domain": "pki.goog"
+    }
+  ]
+}

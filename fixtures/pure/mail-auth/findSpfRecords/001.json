@@ -1,0 +1,14 @@
+{
+  "module": "mail-auth",
+  "fn": "findSpfRecords",
+  "note": "resolveTxt(digikedai.com)",
+  "args": [
+    [
+      "google-site-verification=GURNtQ9SSytJHcMKro7445a12h6mBmU1remvFH9flUc",
+      "v=spf1 mx -all"
+    ]
+  ],
+  "expected": [
+    "v=spf1 mx -all"
+  ]
+}

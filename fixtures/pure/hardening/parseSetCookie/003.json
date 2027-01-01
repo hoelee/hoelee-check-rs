@@ -1,0 +1,18 @@
+{
+  "module": "hardening",
+  "fn": "parseSetCookie",
+  "note": "max-age session cookie",
+  "args": [
+    "x=y; Max-Age=3600; SameSite=None"
+  ],
+  "expected": {
+    "name": "x",
+    "value": "y",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "None",
+    "maxAge": 3600,
+    "expires": null,
+    "domain": null
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "module": "mail-transport",
+  "fn": "parseTags",
+  "note": "generic tag parser",
+  "args": [
+    "v=DMARC1; p=reject; rua=mailto:a@b.c"
+  ],
+  "expected": {
+    "v": "DMARC1",
+    "p": "reject",
+    "rua": "mailto:a@b.c"
+  }
+}

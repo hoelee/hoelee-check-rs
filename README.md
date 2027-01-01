@@ -1,0 +1,77 @@
+# hoelee-check-rs
+
+Rust rewrite of the engine behind [`www.hoelee.com/check/`](https://www.hoelee.com/check/) — a free
+domain health check for Malaysian small businesses: certificate, SPF/DKIM/DMARC, MTA-STS/TLS-RPT/BIMI,
+redirect/HSTS/security headers, apex-vs-www consistency, compression/CAA/cookies/banner.
+
+The Node 24 implementation (`hoelee-check`, zero npm dependencies) stays the **golden oracle**: its
+recorded inputs and outputs are in [`fixtures/`](fixtures/), and the Rust code is diffed against it
+field by field. See [`docs/adr/ADR-002-keep-node-as-oracle.md`](docs/adr/ADR-002-keep-node-as-oracle.md).
+
+**Status: W1 of 6 done** — workspace, wire contract, golden fixtures, CI. No network code yet
+(`netguard` is a documented skeleton; the six analysers land in W3/W4, the axum server in W5).
+
+## Workspace
+
+| crate | what | lands |
+|---|---|---|
+| `crates/netguard` | the only way out: SSRF-pinned DNS/HTTP/TLS connector | W2 |
+| `crates/check-core` | wire contract (`model`), port data models (`ports`), six pure analysers | W1 contract, W3/W4 analysers |
+| `crates/check-cli` | `hoelee-check` — CLI; `hoelee-check schema` prints the contract schema | W1 (`schema`), W3+ |
+| `crates/check-server` | `hoelee-check-server` — axum server, same routes and headers as Node | W5 |
+
+v1 ships **six** checks — `mail-auth`, `mail-transport`, `tls`, `http`, `host-shape`, `hardening`.
+`who-holds` (RDAP/WHOIS registrar prose) is deferred to Phase 2 and stays in the Node oracle's
+recorded set only where a fixture already includes it (it does not; the recorder calls six checks).
+
+## Wire contract
+
+`crates/check-core/src/model.rs` is the contract, exported as JSON Schema in
+[`docs/contract.schema.json`](docs/contract.schema.json) (`hoelee-check schema > docs/contract.schema.json`):
+
+- `State` — `ok | warn | fail | not-evaluated`. `not-evaluated` is **not** an ordering over the
+  other three; Node decides it per check (WAF 403, timeout, policy file unreadable).
+  `State::worst_of(&findings)` mirrors Node `worstLevel(findings)` (`info` is a level, not a state).
+- `Finding { level, code, message, fix? }`, `Evidence { label, value, note? }`.
+- `CheckResult { id, state, summary, evidence, findings, checkedAt, fromCache, ms? }` — camelCase
+  exactly like the Node object; `serde(flatten)` on the output; `ms` is timing, never in a golden diff.
+
+## Golden fixtures
+
+```
+fixtures/
+  live/<domain>.json       9 domains: every lookup/DNS answer, HTTP exchange, TLS handshake (with DER
+                           chain) + the six check outputs the oracle produced at `now` = 2027-01-01T12:00Z
+  pure/<module>/<fn>/NNN.json   244 pure-function calls (args + oracle output), 31 functions
+  node-source.sha256       sha256 of the oracle source at capture time (drift detection)
+```
+
+Re-record (network needed; the oracle repo is only read):
+
+```bash
+HOELEE_CHECK_NODE=~/src/hoelee-check node tools/record-fixtures.mjs
+node tools/record-fixtures.mjs --pure-only     # pure cases against the existing live captures
+```
+
+Notes baked into the fixtures:
+
+- `http` exchanges keep Node's own `maxBytes` (`DEFAULT_MAX_BYTES` = 2 MB) — nothing is truncated by
+  the recorder. `set-cookie` values are replaced with `REDACTED` (flags survive; the checks read flags).
+- `httpPage` (what `checkHttp` fetched via `fetchFollowing`, which is not injectable) stores the body
+  once at the top level, not a second time inside `final`.
+- `timing` is dropped; `checkedAt` is not stored in `results` (the oracle mixes frozen and wall clock).
+
+## Dev
+
+```bash
+cargo fmt --all --check
+cargo clippy --locked --offline --workspace --all-targets -- -D warnings
+cargo test --locked --offline --workspace     # tests never touch the network
+cargo deny check
+```
+
+CI (`.github/workflows/ci.yml`): `cargo fetch --locked` first, then everything `--locked --offline`.
+
+## Licence
+
+MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`).

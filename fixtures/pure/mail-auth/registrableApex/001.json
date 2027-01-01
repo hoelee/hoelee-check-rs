@@ -1,0 +1,9 @@
+{
+  "module": "mail-auth",
+  "fn": "registrableApex",
+  "note": "multi-label public suffix",
+  "args": [
+    "mail.example.co.uk"
+  ],
+  "expected": "example.co.uk"
+}

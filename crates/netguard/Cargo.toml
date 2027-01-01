@@ -1,0 +1,13 @@
+[package]
+name = "netguard"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+description = "SSRF-pinned DNS/HTTP/TLS connector for hoelee-check"
+
+[dependencies]
+
+[dev-dependencies]

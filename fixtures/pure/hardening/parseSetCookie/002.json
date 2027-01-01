@@ -1,0 +1,18 @@
+{
+  "module": "hardening",
+  "fn": "parseSetCookie",
+  "note": "bare name=value",
+  "args": [
+    "a=b"
+  ],
+  "expected": {
+    "name": "a",
+    "value": "b",
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": null,
+    "maxAge": null,
+    "expires": null,
+    "domain": null
+  }
+}

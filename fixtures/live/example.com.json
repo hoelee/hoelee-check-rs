@@ -1,0 +1,1417 @@
+{
+  "domain": "example.com",
+  "capturedAt": "2027-01-01T04:29:59.645Z",
+  "now": 1798804800000,
+  "nowIso": "2027-01-01T12:00:00.000Z",
+  "lookup": {
+    "example.com": {
+      "addresses": [
+        {
+          "address": "2606:4700:10::ac42:93f3",
+          "family": 6
+        },
+        {
+          "address": "2606:4700:10::6814:179a",
+          "family": 6
+        },
+        {
+          "address": "104.20.23.154",
+          "family": 4
+        },
+        {
+          "address": "172.66.147.243",
+          "family": 4
+        }
+      ]
+    },
+    "www.example.com": {
+      "addresses": [
+        {
+          "address": "2606:4700:10::ac42:93f3",
+          "family": 6
+        },
+        {
+          "address": "2606:4700:10::6814:179a",
+          "family": 6
+        },
+        {
+          "address": "104.20.23.154",
+          "family": 4
+        },
+        {
+          "address": "172.66.147.243",
+          "family": 4
+        }
+      ]
+    }
+  },
+  "dns": [
+    {
+      "op": "resolveMx",
+      "name": "example.com",
+      "ok": [
+        {
+          "exchange": "",
+          "priority": 0,
+          "type": "MX"
+        }
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "example.com",
+      "ok": [
+        [
+          "v=spf1 -all"
+        ],
+        [
+          "_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9"
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "_dmarc.example.com",
+      "ok": [
+        [
+          "v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s"
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "default._domainkey.example.com",
+      "ok": [
+        [
+          "v=DKIM1; p="
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "selector1._domainkey.example.com",
+      "ok": [
+        [
+          "v=DKIM1; p="
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "k2._domainkey.example.com",
+      "ok": [
+        [
+          "v=DKIM1; p="
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "selector2._domainkey.example.com",
+      "ok": [
+        [
+          "v=DKIM1; p="
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "mail._domainkey.example.com",
+      "ok": [
+        [
+          "v=DKIM1; p="
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "google._domainkey.example.com",
+      "ok": [
+        [
+          "v=DKIM1; p="
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "k1._domainkey.example.com",
+      "ok": [
+        [
+          "v=DKIM1; p="
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "s2._domainkey.example.com",
+      "ok": [
+        [
+          "v=DKIM1; p="
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "dkim._domainkey.example.com",
+      "ok": [
+        [
+          "v=DKIM1; p="
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "s1._domainkey.example.com",
+      "ok": [
+        [
+          "v=DKIM1; p="
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "mandrill._domainkey.example.com",
+      "ok": [
+        [
+          "v=DKIM1; p="
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "amazonses._domainkey.example.com",
+      "ok": [
+        [
+          "v=DKIM1; p="
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "smtp._domainkey.example.com",
+      "ok": [
+        [
+          "v=DKIM1; p="
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "_dmarc.example.com",
+      "ok": [
+        [
+          "v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s"
+        ]
+      ]
+    },
+    {
+      "op": "resolveTxt",
+      "name": "_mta-sts.example.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "default._bimi.example.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "_smtp._tls.example.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveCaa",
+      "name": "example.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    }
+  ],
+  "http": [
+    {
+      "method": "HEAD",
+      "url": "https://example.com",
+      "options": {
+        "method": "HEAD",
+        "maxBytes": 32768,
+        "timeoutMs": 3000
+      },
+      "ok": {
+        "status": 200,
+        "headers": {
+          "date": [
+            "Fri, 01 Jan 2027 04:30:00 GMT"
+          ],
+          "content-type": [
+            "text/html; charset=utf-8"
+          ],
+          "connection": [
+            "close"
+          ],
+          "server": [
+            "cloudflare"
+          ],
+          "last-modified": [
+            "Wed, 30 Dec 2026 18:21:43 GMT"
+          ],
+          "allow": [
+            "GET, HEAD"
+          ],
+          "accept-ranges": [
+            "bytes"
+          ],
+          "age": [
+            "7"
+          ],
+          "cf-cache-status": [
+            "HIT"
+          ],
+          "cf-ray": [
+            "a72ec9434c6337f4-SIN"
+          ],
+          "alt-svc": [
+            "h3=\":443\"; ma=86400"
+          ]
+        },
+        "body": "",
+        "bodyBytes": 0,
+        "decodedBytes": 0,
+        "contentEncoding": null,
+        "url": "https://example.com/",
+        "address": "104.20.23.154",
+        "family": 4,
+        "truncated": false,
+        "tls": {
+          "alpn": null,
+          "cipher": null,
+          "cert": null,
+          "chain": [
+            {
+              "subject": {
+                "CN": "example.com"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "Cloudflare TLS Issuing ECC CA 3"
+              },
+              "validFrom": "Nov 24 23:48:34 2026 GMT",
+              "validTo": "Feb 22 23:53:08 2027 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "56:98:69:96:43:6E:5E:FD:8E:93:55:47:9C:92:C9:7A:C3:A5:C1:D2:56:99:78:32:39:67:4C:B4:4D:0C:52:20",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "Cloudflare TLS Issuing ECC CA 3"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS Transit ECC CA R2"
+              },
+              "validFrom": "May 29 19:49:45 2025 GMT",
+              "validTo": "May 27 19:49:44 2035 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "F1:5F:29:AB:EF:73:AA:4D:D9:AB:75:4B:AE:AE:36:85:BD:D3:87:4B:46:B5:25:07:11:77:62:86:85:71:80:26",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS Transit ECC CA R2"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS ECC Root CA 2022"
+              },
+              "validFrom": "Oct 21 17:02:23 2022 GMT",
+              "validTo": "Oct 17 17:02:22 2037 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "5D:1B:C3:99:27:4E:64:9E:1C:72:69:7D:E9:1A:54:AD:72:50:88:C5:22:1C:B6:1E:17:EE:9C:29:0B:C4:2A:92",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS ECC Root CA 2022"
+              },
+              "issuer": {
+                "C": "GB",
+                "ST": "Greater Manchester",
+                "L": "Salford",
+                "O": "Comodo CA Limited",
+                "CN": "AAA Certificate Services"
+              },
+              "validFrom": "Aug  1 00:00:00 2025 GMT",
+              "validTo": "Dec 31 23:59:59 2028 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "BA:06:D3:D3:E3:48:FC:E7:47:8C:C8:4B:42:2D:0E:63:8E:9E:22:1E:F1:A0:B5:3A:DC:14:CC:70:E0:4B:8A:B8",
+              "selfSigned": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "HEAD",
+      "url": "https://example.com/",
+      "options": {
+        "method": "HEAD",
+        "timeoutMs": 5000
+      },
+      "ok": {
+        "status": 200,
+        "headers": {
+          "date": [
+            "Fri, 01 Jan 2027 04:30:00 GMT"
+          ],
+          "content-type": [
+            "text/html; charset=utf-8"
+          ],
+          "connection": [
+            "close"
+          ],
+          "server": [
+            "cloudflare"
+          ],
+          "last-modified": [
+            "Wed, 30 Dec 2026 18:21:43 GMT"
+          ],
+          "allow": [
+            "GET, HEAD"
+          ],
+          "accept-ranges": [
+            "bytes"
+          ],
+          "age": [
+            "3"
+          ],
+          "cf-cache-status": [
+            "HIT"
+          ],
+          "cf-ray": [
+            "a72ec9440bb6eba0-SIN"
+          ],
+          "alt-svc": [
+            "h3=\":443\"; ma=86400"
+          ]
+        },
+        "body": "",
+        "bodyBytes": 0,
+        "decodedBytes": 0,
+        "contentEncoding": null,
+        "url": "https://example.com/",
+        "address": "104.20.23.154",
+        "family": 4,
+        "truncated": false,
+        "tls": {
+          "alpn": null,
+          "cipher": null,
+          "cert": null,
+          "chain": [
+            {
+              "subject": {
+                "CN": "example.com"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "Cloudflare TLS Issuing ECC CA 3"
+              },
+              "validFrom": "Nov 24 23:48:34 2026 GMT",
+              "validTo": "Feb 22 23:53:08 2027 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "56:98:69:96:43:6E:5E:FD:8E:93:55:47:9C:92:C9:7A:C3:A5:C1:D2:56:99:78:32:39:67:4C:B4:4D:0C:52:20",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "Cloudflare TLS Issuing ECC CA 3"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS Transit ECC CA R2"
+              },
+              "validFrom": "May 29 19:49:45 2025 GMT",
+              "validTo": "May 27 19:49:44 2035 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "F1:5F:29:AB:EF:73:AA:4D:D9:AB:75:4B:AE:AE:36:85:BD:D3:87:4B:46:B5:25:07:11:77:62:86:85:71:80:26",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS Transit ECC CA R2"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS ECC Root CA 2022"
+              },
+              "validFrom": "Oct 21 17:02:23 2022 GMT",
+              "validTo": "Oct 17 17:02:22 2037 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "5D:1B:C3:99:27:4E:64:9E:1C:72:69:7D:E9:1A:54:AD:72:50:88:C5:22:1C:B6:1E:17:EE:9C:29:0B:C4:2A:92",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS ECC Root CA 2022"
+              },
+              "issuer": {
+                "C": "GB",
+                "ST": "Greater Manchester",
+                "L": "Salford",
+                "O": "Comodo CA Limited",
+                "CN": "AAA Certificate Services"
+              },
+              "validFrom": "Aug  1 00:00:00 2025 GMT",
+              "validTo": "Dec 31 23:59:59 2028 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "BA:06:D3:D3:E3:48:FC:E7:47:8C:C8:4B:42:2D:0E:63:8E:9E:22:1E:F1:A0:B5:3A:DC:14:CC:70:E0:4B:8A:B8",
+              "selfSigned": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "HEAD",
+      "url": "https://www.example.com/",
+      "options": {
+        "method": "HEAD",
+        "timeoutMs": 5000
+      },
+      "ok": {
+        "status": 200,
+        "headers": {
+          "date": [
+            "Fri, 01 Jan 2027 04:30:00 GMT"
+          ],
+          "content-type": [
+            "text/html; charset=utf-8"
+          ],
+          "connection": [
+            "close"
+          ],
+          "server": [
+            "cloudflare"
+          ],
+          "last-modified": [
+            "Wed, 30 Dec 2026 18:21:43 GMT"
+          ],
+          "allow": [
+            "GET, HEAD"
+          ],
+          "accept-ranges": [
+            "bytes"
+          ],
+          "age": [
+            "13123"
+          ],
+          "cf-cache-status": [
+            "HIT"
+          ],
+          "cf-ray": [
+            "a72ec9445d79b865-SIN"
+          ],
+          "alt-svc": [
+            "h3=\":443\"; ma=86400"
+          ]
+        },
+        "body": "",
+        "bodyBytes": 0,
+        "decodedBytes": 0,
+        "contentEncoding": null,
+        "url": "https://www.example.com/",
+        "address": "104.20.23.154",
+        "family": 4,
+        "truncated": false,
+        "tls": {
+          "alpn": null,
+          "cipher": null,
+          "cert": null,
+          "chain": [
+            {
+              "subject": {
+                "CN": "example.com"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "Cloudflare TLS Issuing ECC CA 3"
+              },
+              "validFrom": "Nov 24 23:48:34 2026 GMT",
+              "validTo": "Feb 22 23:53:08 2027 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "56:98:69:96:43:6E:5E:FD:8E:93:55:47:9C:92:C9:7A:C3:A5:C1:D2:56:99:78:32:39:67:4C:B4:4D:0C:52:20",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "Cloudflare TLS Issuing ECC CA 3"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS Transit ECC CA R2"
+              },
+              "validFrom": "May 29 19:49:45 2025 GMT",
+              "validTo": "May 27 19:49:44 2035 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "F1:5F:29:AB:EF:73:AA:4D:D9:AB:75:4B:AE:AE:36:85:BD:D3:87:4B:46:B5:25:07:11:77:62:86:85:71:80:26",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS Transit ECC CA R2"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS ECC Root CA 2022"
+              },
+              "validFrom": "Oct 21 17:02:23 2022 GMT",
+              "validTo": "Oct 17 17:02:22 2037 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "5D:1B:C3:99:27:4E:64:9E:1C:72:69:7D:E9:1A:54:AD:72:50:88:C5:22:1C:B6:1E:17:EE:9C:29:0B:C4:2A:92",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS ECC Root CA 2022"
+              },
+              "issuer": {
+                "C": "GB",
+                "ST": "Greater Manchester",
+                "L": "Salford",
+                "O": "Comodo CA Limited",
+                "CN": "AAA Certificate Services"
+              },
+              "validFrom": "Aug  1 00:00:00 2025 GMT",
+              "validTo": "Dec 31 23:59:59 2028 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "BA:06:D3:D3:E3:48:FC:E7:47:8C:C8:4B:42:2D:0E:63:8E:9E:22:1E:F1:A0:B5:3A:DC:14:CC:70:E0:4B:8A:B8",
+              "selfSigned": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://example.com/",
+      "options": {
+        "maxBytes": 262144,
+        "timeoutMs": 8000,
+        "accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5",
+        "acceptEncoding": "br, gzip"
+      },
+      "ok": {
+        "status": 200,
+        "headers": {
+          "date": [
+            "Fri, 01 Jan 2027 04:30:00 GMT"
+          ],
+          "content-type": [
+            "text/html; charset=utf-8"
+          ],
+          "transfer-encoding": [
+            "chunked"
+          ],
+          "connection": [
+            "close"
+          ],
+          "server": [
+            "cloudflare"
+          ],
+          "last-modified": [
+            "Wed, 30 Dec 2026 18:21:43 GMT"
+          ],
+          "allow": [
+            "GET, HEAD"
+          ],
+          "age": [
+            "0"
+          ],
+          "cf-cache-status": [
+            "HIT"
+          ],
+          "content-encoding": [
+            "br"
+          ],
+          "cf-ray": [
+            "a72ec944bd4b0a14-SIN"
+          ],
+          "alt-svc": [
+            "h3=\":443\"; ma=86400"
+          ]
+        },
+        "body": "<!doctype html><html lang=en><head><meta charset=utf-8><link rel=icon href=data:,><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Example Domain</title><style>html{color-scheme:light dark;background:light-dark(#eee,#222)}body{font:16px/1.6 system-ui,sans-serif;max-width:26em;margin:auto;padding:25vh 2em 2em;text-align:center}</style></head><body><p>This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.</p><script src=/s.js></script></body></html>\n",
+        "bodyBytes": 334,
+        "decodedBytes": 577,
+        "contentEncoding": "br",
+        "url": "https://example.com/",
+        "address": "104.20.23.154",
+        "family": 4,
+        "truncated": false,
+        "tls": {
+          "alpn": null,
+          "cipher": null,
+          "cert": null,
+          "chain": [
+            {
+              "subject": {
+                "CN": "example.com"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "Cloudflare TLS Issuing ECC CA 3"
+              },
+              "validFrom": "Nov 24 23:48:34 2026 GMT",
+              "validTo": "Feb 22 23:53:08 2027 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "56:98:69:96:43:6E:5E:FD:8E:93:55:47:9C:92:C9:7A:C3:A5:C1:D2:56:99:78:32:39:67:4C:B4:4D:0C:52:20",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "Cloudflare TLS Issuing ECC CA 3"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS Transit ECC CA R2"
+              },
+              "validFrom": "May 29 19:49:45 2025 GMT",
+              "validTo": "May 27 19:49:44 2035 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "F1:5F:29:AB:EF:73:AA:4D:D9:AB:75:4B:AE:AE:36:85:BD:D3:87:4B:46:B5:25:07:11:77:62:86:85:71:80:26",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS Transit ECC CA R2"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS ECC Root CA 2022"
+              },
+              "validFrom": "Oct 21 17:02:23 2022 GMT",
+              "validTo": "Oct 17 17:02:22 2037 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "5D:1B:C3:99:27:4E:64:9E:1C:72:69:7D:E9:1A:54:AD:72:50:88:C5:22:1C:B6:1E:17:EE:9C:29:0B:C4:2A:92",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS ECC Root CA 2022"
+              },
+              "issuer": {
+                "C": "GB",
+                "ST": "Greater Manchester",
+                "L": "Salford",
+                "O": "Comodo CA Limited",
+                "CN": "AAA Certificate Services"
+              },
+              "validFrom": "Aug  1 00:00:00 2025 GMT",
+              "validTo": "Dec 31 23:59:59 2028 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "BA:06:D3:D3:E3:48:FC:E7:47:8C:C8:4B:42:2D:0E:63:8E:9E:22:1E:F1:A0:B5:3A:DC:14:CC:70:E0:4B:8A:B8",
+              "selfSigned": false
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "tls": [
+    {
+      "host": "example.com",
+      "ok": {
+        "info": {
+          "host": "example.com",
+          "port": 443,
+          "address": "104.20.23.154",
+          "alpn": "http/1.1",
+          "cipher": {
+            "name": "TLS_AES_256_GCM_SHA384",
+            "standardName": "TLS_AES_256_GCM_SHA384",
+            "version": "TLSv1.3"
+          },
+          "cert": {
+            "subject": {
+              "CN": "example.com"
+            },
+            "issuer": {
+              "C": "US",
+              "O": "SSL Corporation",
+              "CN": "Cloudflare TLS Issuing ECC CA 3"
+            },
+            "validFrom": "Nov 24 23:48:34 2026 GMT",
+            "validTo": "Feb 22 23:53:08 2027 GMT",
+            "subjectAltName": "DNS:example.com, DNS:*.example.com",
+            "serialNumber": "77288510DF7E2B1D5B1EBC349A11DB61",
+            "fingerprint256": "56:98:69:96:43:6E:5E:FD:8E:93:55:47:9C:92:C9:7A:C3:A5:C1:D2:56:99:78:32:39:67:4C:B4:4D:0C:52:20",
+            "signatureAlgorithm": null,
+            "authorized": true,
+            "authorizationError": null,
+            "protocol": "TLSv1.3",
+            "chain": [
+              {
+                "subject": {
+                  "CN": "example.com"
+                },
+                "issuer": {
+                  "C": "US",
+                  "O": "SSL Corporation",
+                  "CN": "Cloudflare TLS Issuing ECC CA 3"
+                },
+                "validFrom": "Nov 24 23:48:34 2026 GMT",
+                "validTo": "Feb 22 23:53:08 2027 GMT",
+                "signatureAlgorithm": null,
+                "fingerprint256": "56:98:69:96:43:6E:5E:FD:8E:93:55:47:9C:92:C9:7A:C3:A5:C1:D2:56:99:78:32:39:67:4C:B4:4D:0C:52:20",
+                "selfSigned": false
+              },
+              {
+                "subject": {
+                  "C": "US",
+                  "O": "SSL Corporation",
+                  "CN": "Cloudflare TLS Issuing ECC CA 3"
+                },
+                "issuer": {
+                  "C": "US",
+                  "O": "SSL Corporation",
+                  "CN": "SSL.com TLS Transit ECC CA R2"
+                },
+                "validFrom": "May 29 19:49:45 2025 GMT",
+                "validTo": "May 27 19:49:44 2035 GMT",
+                "signatureAlgorithm": null,
+                "fingerprint256": "F1:5F:29:AB:EF:73:AA:4D:D9:AB:75:4B:AE:AE:36:85:BD:D3:87:4B:46:B5:25:07:11:77:62:86:85:71:80:26",
+                "selfSigned": false
+              },
+              {
+                "subject": {
+                  "C": "US",
+                  "O": "SSL Corporation",
+                  "CN": "SSL.com TLS Transit ECC CA R2"
+                },
+                "issuer": {
+                  "C": "US",
+                  "O": "SSL Corporation",
+                  "CN": "SSL.com TLS ECC Root CA 2022"
+                },
+                "validFrom": "Oct 21 17:02:23 2022 GMT",
+                "validTo": "Oct 17 17:02:22 2037 GMT",
+                "signatureAlgorithm": null,
+                "fingerprint256": "5D:1B:C3:99:27:4E:64:9E:1C:72:69:7D:E9:1A:54:AD:72:50:88:C5:22:1C:B6:1E:17:EE:9C:29:0B:C4:2A:92",
+                "selfSigned": false
+              },
+              {
+                "subject": {
+                  "C": "US",
+                  "O": "SSL Corporation",
+                  "CN": "SSL.com TLS ECC Root CA 2022"
+                },
+                "issuer": {
+                  "C": "GB",
+                  "ST": "Greater Manchester",
+                  "L": "Salford",
+                  "O": "Comodo CA Limited",
+                  "CN": "AAA Certificate Services"
+                },
+                "validFrom": "Aug  1 00:00:00 2025 GMT",
+                "validTo": "Dec 31 23:59:59 2028 GMT",
+                "signatureAlgorithm": null,
+                "fingerprint256": "BA:06:D3:D3:E3:48:FC:E7:47:8C:C8:4B:42:2D:0E:63:8E:9E:22:1E:F1:A0:B5:3A:DC:14:CC:70:E0:4B:8A:B8",
+                "selfSigned": false
+              }
+            ]
+          },
+          "chain": [
+            {
+              "subject": {
+                "CN": "example.com"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "Cloudflare TLS Issuing ECC CA 3"
+              },
+              "validFrom": "Nov 24 23:48:34 2026 GMT",
+              "validTo": "Feb 22 23:53:08 2027 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "56:98:69:96:43:6E:5E:FD:8E:93:55:47:9C:92:C9:7A:C3:A5:C1:D2:56:99:78:32:39:67:4C:B4:4D:0C:52:20",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "Cloudflare TLS Issuing ECC CA 3"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS Transit ECC CA R2"
+              },
+              "validFrom": "May 29 19:49:45 2025 GMT",
+              "validTo": "May 27 19:49:44 2035 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "F1:5F:29:AB:EF:73:AA:4D:D9:AB:75:4B:AE:AE:36:85:BD:D3:87:4B:46:B5:25:07:11:77:62:86:85:71:80:26",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS Transit ECC CA R2"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS ECC Root CA 2022"
+              },
+              "validFrom": "Oct 21 17:02:23 2022 GMT",
+              "validTo": "Oct 17 17:02:22 2037 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "5D:1B:C3:99:27:4E:64:9E:1C:72:69:7D:E9:1A:54:AD:72:50:88:C5:22:1C:B6:1E:17:EE:9C:29:0B:C4:2A:92",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS ECC Root CA 2022"
+              },
+              "issuer": {
+                "C": "GB",
+                "ST": "Greater Manchester",
+                "L": "Salford",
+                "O": "Comodo CA Limited",
+                "CN": "AAA Certificate Services"
+              },
+              "validFrom": "Aug  1 00:00:00 2025 GMT",
+              "validTo": "Dec 31 23:59:59 2028 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "BA:06:D3:D3:E3:48:FC:E7:47:8C:C8:4B:42:2D:0E:63:8E:9E:22:1E:F1:A0:B5:3A:DC:14:CC:70:E0:4B:8A:B8",
+              "selfSigned": false
+            }
+          ]
+        },
+        "chainDerBase64": [
+          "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"
+        ]
+      }
+    }
+  ],
+  "httpPage": {
+    "ok": {
+      "hops": [
+        {
+          "url": "https://example.com/",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "final": {
+        "status": 200,
+        "headers": {
+          "date": [
+            "Fri, 01 Jan 2027 04:30:00 GMT"
+          ],
+          "content-type": [
+            "text/html; charset=utf-8"
+          ],
+          "transfer-encoding": [
+            "chunked"
+          ],
+          "connection": [
+            "close"
+          ],
+          "server": [
+            "cloudflare"
+          ],
+          "last-modified": [
+            "Wed, 30 Dec 2026 18:21:43 GMT"
+          ],
+          "allow": [
+            "GET, HEAD"
+          ],
+          "accept-ranges": [
+            "bytes"
+          ],
+          "age": [
+            "3"
+          ],
+          "cf-cache-status": [
+            "HIT"
+          ],
+          "cf-ray": [
+            "a72ec943a8049e35-SIN"
+          ],
+          "alt-svc": [
+            "h3=\":443\"; ma=86400"
+          ]
+        },
+        "bodyBytes": 577,
+        "decodedBytes": 577,
+        "contentEncoding": null,
+        "url": "https://example.com/",
+        "address": "104.20.23.154",
+        "family": 4,
+        "truncated": false,
+        "tls": {
+          "alpn": null,
+          "cipher": null,
+          "cert": null,
+          "chain": [
+            {
+              "subject": {
+                "CN": "example.com"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "Cloudflare TLS Issuing ECC CA 3"
+              },
+              "validFrom": "Nov 24 23:48:34 2026 GMT",
+              "validTo": "Feb 22 23:53:08 2027 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "56:98:69:96:43:6E:5E:FD:8E:93:55:47:9C:92:C9:7A:C3:A5:C1:D2:56:99:78:32:39:67:4C:B4:4D:0C:52:20",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "Cloudflare TLS Issuing ECC CA 3"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS Transit ECC CA R2"
+              },
+              "validFrom": "May 29 19:49:45 2025 GMT",
+              "validTo": "May 27 19:49:44 2035 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "F1:5F:29:AB:EF:73:AA:4D:D9:AB:75:4B:AE:AE:36:85:BD:D3:87:4B:46:B5:25:07:11:77:62:86:85:71:80:26",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS Transit ECC CA R2"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS ECC Root CA 2022"
+              },
+              "validFrom": "Oct 21 17:02:23 2022 GMT",
+              "validTo": "Oct 17 17:02:22 2037 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "5D:1B:C3:99:27:4E:64:9E:1C:72:69:7D:E9:1A:54:AD:72:50:88:C5:22:1C:B6:1E:17:EE:9C:29:0B:C4:2A:92",
+              "selfSigned": false
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "SSL Corporation",
+                "CN": "SSL.com TLS ECC Root CA 2022"
+              },
+              "issuer": {
+                "C": "GB",
+                "ST": "Greater Manchester",
+                "L": "Salford",
+                "O": "Comodo CA Limited",
+                "CN": "AAA Certificate Services"
+              },
+              "validFrom": "Aug  1 00:00:00 2025 GMT",
+              "validTo": "Dec 31 23:59:59 2028 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "BA:06:D3:D3:E3:48:FC:E7:47:8C:C8:4B:42:2D:0E:63:8E:9E:22:1E:F1:A0:B5:3A:DC:14:CC:70:E0:4B:8A:B8",
+              "selfSigned": false
+            }
+          ]
+        }
+      },
+      "body": "<!doctype html><html lang=en><head><meta charset=utf-8><link rel=icon href=data:,><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Example Domain</title><style>html{color-scheme:light dark;background:light-dark(#eee,#222)}body{font:16px/1.6 system-ui,sans-serif;max-width:26em;margin:auto;padding:25vh 2em 2em;text-align:center}</style></head><body><p>This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.</p><script src=/s.js></script></body></html>\n",
+      "headers": {
+        "date": [
+          "Fri, 01 Jan 2027 04:30:00 GMT"
+        ],
+        "content-type": [
+          "text/html; charset=utf-8"
+        ],
+        "transfer-encoding": [
+          "chunked"
+        ],
+        "connection": [
+          "close"
+        ],
+        "server": [
+          "cloudflare"
+        ],
+        "last-modified": [
+          "Wed, 30 Dec 2026 18:21:43 GMT"
+        ],
+        "allow": [
+          "GET, HEAD"
+        ],
+        "accept-ranges": [
+          "bytes"
+        ],
+        "age": [
+          "3"
+        ],
+        "cf-cache-status": [
+          "HIT"
+        ],
+        "cf-ray": [
+          "a72ec943a8049e35-SIN"
+        ],
+        "alt-svc": [
+          "h3=\":443\"; ma=86400"
+        ]
+      },
+      "truncated": false
+    }
+  },
+  "results": {
+    "mail-auth": {
+      "state": "ok",
+      "summary": "This domain deliberately accepts no mail, and only your own servers can send as it.",
+      "evidence": [
+        {
+          "label": "SPF record",
+          "value": "v=spf1 -all"
+        },
+        {
+          "label": "SPF lookups",
+          "value": "0 of 10",
+          "note": "Counts include, a, mx, ptr, exists and redirect across the whole chain."
+        },
+        {
+          "label": "DMARC record",
+          "value": "v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s"
+        },
+        {
+          "label": "DMARC policy",
+          "value": "p=reject",
+          "note": "pct=100, sp=reject, no rua"
+        },
+        {
+          "label": "DKIM key",
+          "value": "none of 13 selectors",
+          "note": "Revoked key at default, google, selector1, selector2, s1, s2, k1, k2, mail, dkim, mandrill, amazonses, smtp."
+        },
+        {
+          "label": "MX records",
+          "value": "0 . (null MX — no mail accepted)"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "spf_all_hardfail",
+          "message": "SPF ends in -all: servers you did not list are told to fail."
+        },
+        {
+          "level": "ok",
+          "code": "dmarc_reject",
+          "message": "DMARC is set to p=reject: failing mail is refused outright."
+        },
+        {
+          "level": "info",
+          "code": "dmarc_no_rua",
+          "message": "DMARC has no rua= address, so nobody collects the reports and you cannot see who is spoofing you."
+        },
+        {
+          "level": "info",
+          "code": "dkim_no_key_found",
+          "message": "No key found among the 13 common selectors; a custom selector cannot be found from DNS alone."
+        },
+        {
+          "level": "ok",
+          "code": "mx_null",
+          "message": "A null MX record (0 .) is published: this domain explicitly accepts no email. That is a deliberate, valid setup, not a fault."
+        }
+      ]
+    },
+    "mail-transport": {
+      "state": "ok",
+      "summary": "No MTA-STS, TLS-RPT or BIMI record is published, which is normal for a small business — MTA-STS is the one worth adding first, because it stops a silent downgrade to plain text.",
+      "evidence": [
+        {
+          "label": "MTA-STS record",
+          "value": "none"
+        },
+        {
+          "label": "TLS-RPT record",
+          "value": "none"
+        },
+        {
+          "label": "BIMI record",
+          "value": "none"
+        },
+        {
+          "label": "DMARC policy",
+          "value": "p=reject",
+          "note": "read only to judge whether BIMI counts"
+        }
+      ],
+      "findings": [
+        {
+          "level": "info",
+          "code": "mail_transport_none",
+          "message": "None of MTA-STS, TLS-RPT or BIMI is published. That is the normal state of a small business, and all three are optional hardening rather than a fault.",
+          "fix": "Start with MTA-STS: a TXT record at _mta-sts.example.com plus a policy file at https://mta-sts.example.com/.well-known/mta-sts.txt."
+        }
+      ]
+    },
+    "tls": {
+      "state": "ok",
+      "summary": "The certificate for example.com is valid, covers the name, and expires in 52 days.",
+      "evidence": [
+        {
+          "label": "checked at",
+          "value": "https://example.com/"
+        },
+        {
+          "label": "chain",
+          "value": "4 certificates, site certificate first"
+        },
+        {
+          "label": "issued to",
+          "value": "example.com"
+        },
+        {
+          "label": "issued by",
+          "value": "Cloudflare TLS Issuing ECC CA 3, SSL Corporation"
+        },
+        {
+          "label": "valid until",
+          "value": "2027-02-22T23:53:08.000Z"
+        },
+        {
+          "label": "days left",
+          "value": "52"
+        },
+        {
+          "label": "names on certificate",
+          "value": "example.com, *.example.com"
+        },
+        {
+          "label": "protocol",
+          "value": "TLSv1.3"
+        },
+        {
+          "label": "cipher",
+          "value": "TLS_AES_256_GCM_SHA384"
+        },
+        {
+          "label": "address",
+          "value": "104.20.23.154"
+        },
+        {
+          "label": "redirects",
+          "value": "none"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "tls_valid",
+          "message": "The certificate is valid and expires in 52 days."
+        },
+        {
+          "level": "ok",
+          "code": "tls_name_match",
+          "message": "The certificate covers example.com."
+        }
+      ]
+    },
+    "http": {
+      "state": "warn",
+      "summary": "HTTPS works but browsers are not told to always use it — add a Strict-Transport-Security header.",
+      "evidence": [
+        {
+          "label": "hop 1",
+          "value": "200 https://example.com/"
+        },
+        {
+          "label": "final address",
+          "value": "https://example.com/"
+        },
+        {
+          "label": "requests",
+          "value": "1 (0 redirects)"
+        },
+        {
+          "label": "preview title",
+          "value": "Example Domain"
+        },
+        {
+          "label": "favicon",
+          "value": "data:,"
+        }
+      ],
+      "findings": [
+        {
+          "level": "warn",
+          "code": "hsts_missing",
+          "message": "HTTPS works but browsers are not told to always use it — add a Strict-Transport-Security header.",
+          "fix": "Strict-Transport-Security: max-age=31536000; includeSubDomains"
+        },
+        {
+          "level": "info",
+          "code": "csp_missing",
+          "message": "Content-Security-Policy is not set — optional hardening not present.",
+          "fix": "Start with default-src 'self' and widen only where a third-party script is genuinely needed."
+        },
+        {
+          "level": "info",
+          "code": "x_content_type_options_missing",
+          "message": "X-Content-Type-Options is not set — optional hardening not present.",
+          "fix": "X-Content-Type-Options: nosniff"
+        },
+        {
+          "level": "info",
+          "code": "frame_ancestors_missing",
+          "message": "X-Frame-Options / frame-ancestors is not set — optional hardening not present.",
+          "fix": "X-Frame-Options: DENY (or Content-Security-Policy: frame-ancestors 'none')"
+        },
+        {
+          "level": "info",
+          "code": "referrer_policy_missing",
+          "message": "Referrer-Policy is not set — optional hardening not present.",
+          "fix": "Referrer-Policy: strict-origin-when-cross-origin"
+        },
+        {
+          "level": "info",
+          "code": "permissions_policy_missing",
+          "message": "Permissions-Policy is not set — optional hardening not present.",
+          "fix": "Permissions-Policy: camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "level": "warn",
+          "code": "og_image_missing",
+          "message": "There is no og:image, so a link to this page shows a blank card in WhatsApp, Telegram and Facebook.",
+          "fix": "Add <meta property=\"og:image\" content=\"https://…/card.png\"> — 1200×630 works everywhere."
+        }
+      ]
+    },
+    "host-shape": {
+      "state": "warn",
+      "summary": "example.com ends on https://example.com/ but www.example.com ends on https://www.example.com/, so the same site has two addresses and a shared link can land on the wrong one.",
+      "evidence": [
+        {
+          "label": "https://example.com/",
+          "value": "https://example.com/ (200)"
+        },
+        {
+          "label": "https://www.example.com/",
+          "value": "https://www.example.com/ (200)"
+        }
+      ],
+      "findings": [
+        {
+          "level": "warn",
+          "code": "host_forms_split",
+          "message": "example.com ends on https://example.com/ but www.example.com ends on https://www.example.com/, so the same site has two addresses.",
+          "fix": "Redirect one form to the other with a permanent (301) redirect so both land on the same page."
+        }
+      ]
+    },
+    "hardening": {
+      "state": "ok",
+      "summary": "Checked how this page is served: the page arrives compressed; no CAA record is published (not a fault); no cookies were set; it does not advertise its software version.",
+      "evidence": [
+        {
+          "label": "address",
+          "value": "https://example.com/"
+        },
+        {
+          "label": "page",
+          "value": "200 https://example.com/ (334 bytes received)"
+        },
+        {
+          "label": "compression",
+          "value": "br — 334 bytes on the wire instead of 577 bytes (about 42% smaller)"
+        },
+        {
+          "label": "CAA",
+          "value": "none published"
+        },
+        {
+          "label": "cookies",
+          "value": "none set on this response"
+        },
+        {
+          "label": "version banner",
+          "value": "none"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "hardening_compression_on",
+          "message": "The page arrives br-compressed: 334 bytes on the wire instead of 577 bytes, about 42% smaller."
+        },
+        {
+          "level": "info",
+          "code": "hardening_caa_absent",
+          "message": "No CAA record is published for this domain, which means any certificate authority may issue for it — not a fault, just no lock on the door.",
+          "fix": "Optional: add a CAA record naming the CA that issues your certificate."
+        },
+        {
+          "level": "info",
+          "code": "hardening_cookies_none",
+          "message": "This response set no cookies, so there was nothing to check here."
+        },
+        {
+          "level": "ok",
+          "code": "hardening_no_version_banner",
+          "message": "The server does not advertise its software version in the response headers."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "module": "mail-transport",
+  "fn": "parseMtaStsPolicy",
+  "note": "not a policy file at all",
+  "args": [
+    "<html><body>Welcome to nginx</body></html>"
+  ],
+  "expected": {
+    "isPolicy": false,
+    "valid": false,
+    "version": null,
+    "mode": null,
+    "modeKnown": false,
+    "maxAge": null,
+    "mx": [],
+    "unknown": {},
+    "lines": 0
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "module": "mail-transport",
+  "fn": "parseTlsRptTxt",
+  "note": "live _smtp._tls.microsoft.com",
+  "args": [
+    [
+      "v=TLSRPTv1;rua=https://tlsrpt.azurewebsites.net/report"
+    ]
+  ],
+  "expected": {
+    "present": true,
+    "valid": true,
+    "record": "v=TLSRPTv1;rua=https://tlsrpt.azurewebsites.net/report",
+    "rua": [
+      "https://tlsrpt.azurewebsites.net/report"
+    ],
+    "count": 1,
+    "stray": 0
+  }
+}

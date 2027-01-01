@@ -1,0 +1,28 @@
+{
+  "module": "mail-auth",
+  "fn": "parseDmarc",
+  "note": "live _dmarc.google.com",
+  "args": [
+    "v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.com"
+  ],
+  "expected": {
+    "record": "v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.com",
+    "valid": true,
+    "version": "DMARC1",
+    "p": "reject",
+    "sp": null,
+    "pct": 100,
+    "rua": [
+      "mailto:mailauth-reports@google.com"
+    ],
+    "ruf": [],
+    "adkim": null,
+    "aspf": null,
+    "fo": null,
+    "tags": {
+      "v": "DMARC1",
+      "p": "reject",
+      "rua": "mailto:mailauth-reports@google.com"
+    }
+  }
+}

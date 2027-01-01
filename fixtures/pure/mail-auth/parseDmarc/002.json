@@ -1,0 +1,28 @@
+{
+  "module": "mail-auth",
+  "fn": "parseDmarc",
+  "note": "live _dmarc.example.com",
+  "args": [
+    "v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s"
+  ],
+  "expected": {
+    "record": "v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s",
+    "valid": true,
+    "version": "DMARC1",
+    "p": "reject",
+    "sp": "reject",
+    "pct": 100,
+    "rua": [],
+    "ruf": [],
+    "adkim": "s",
+    "aspf": "s",
+    "fo": null,
+    "tags": {
+      "v": "DMARC1",
+      "p": "reject",
+      "sp": "reject",
+      "adkim": "s",
+      "aspf": "s"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "module": "hardening",
+  "fn": "analyseCompression",
+  "note": "gzip 4x shrink",
+  "args": [
+    {
+      "contentEncoding": "gzip",
+      "contentLength": 4096,
+      "decodedBytes": 16384
+    }
+  ],
+  "expected": {
+    "encoding": "gzip",
+    "honoured": false,
+    "requested": null,
+    "vary": null,
+    "transferredBytes": 4096,
+    "plainBytes": 16384,
+    "measured": true,
+    "savedBytes": 12288,
+    "savingPercent": 75
+  }
+}

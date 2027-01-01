@@ -1,0 +1,18 @@
+{
+  "module": "hardening",
+  "fn": "parseSetCookie",
+  "note": "full flags",
+  "args": [
+    "sid=abc; Path=/; HttpOnly; Secure; SameSite=Lax"
+  ],
+  "expected": {
+    "name": "sid",
+    "value": "abc",
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "Lax",
+    "maxAge": null,
+    "expires": null,
+    "domain": null
+  }
+}

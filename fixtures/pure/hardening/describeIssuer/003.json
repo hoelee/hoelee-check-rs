@@ -1,0 +1,13 @@
+{
+  "module": "hardening",
+  "fn": "describeIssuer",
+  "note": "live google.com",
+  "args": [
+    {
+      "C": "US",
+      "O": "Google Trust Services",
+      "CN": "WR2"
+    }
+  ],
+  "expected": "Google Trust Services (WR2)"
+}

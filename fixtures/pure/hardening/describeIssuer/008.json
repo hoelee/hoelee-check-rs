@@ -1,0 +1,11 @@
+{
+  "module": "hardening",
+  "fn": "describeIssuer",
+  "note": "CN only",
+  "args": [
+    {
+      "CN": "R3"
+    }
+  ],
+  "expected": "R3"
+}

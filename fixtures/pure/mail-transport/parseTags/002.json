@@ -1,0 +1,12 @@
+{
+  "module": "mail-transport",
+  "fn": "parseTags",
+  "note": "repeated tag",
+  "args": [
+    "v=STSv1; id=1; id=2"
+  ],
+  "expected": {
+    "v": "STSv1",
+    "id": "2"
+  }
+}

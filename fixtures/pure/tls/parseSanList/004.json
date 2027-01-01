@@ -1,0 +1,18 @@
+{
+  "module": "tls",
+  "fn": "parseSanList",
+  "note": "live hoelee.com",
+  "args": [
+    "DNS:hoelee.com, DNS:*.hoelee.com"
+  ],
+  "expected": [
+    {
+      "type": "DNS",
+      "value": "hoelee.com"
+    },
+    {
+      "type": "DNS",
+      "value": "*.hoelee.com"
+    }
+  ]
+}

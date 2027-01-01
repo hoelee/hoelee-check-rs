@@ -1,0 +1,15 @@
+{
+  "module": "mail-auth",
+  "fn": "findSpfRecords",
+  "note": "resolveTxt(hoelee.com)",
+  "args": [
+    [
+      "google-site-verification=g9jeE8cjcj8DrQBFaw2L5cLrGgP0jiISBK0oatvxBV4",
+      "v=spf1 include:zoho.com ~all",
+      "zoho-verification=zb14955158.zmverify.zoho.com"
+    ]
+  ],
+  "expected": [
+    "v=spf1 include:zoho.com ~all"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "module": "mail-auth",
+  "fn": "joinTxtChunks",
+  "note": "resolveTxt(example.com)",
+  "args": [
+    [
+      [
+        "v=spf1 -all"
+      ],
+      [
+        "_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9"
+      ]
+    ]
+  ],
+  "expected": [
+    "v=spf1 -all",
+    "_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9"
+  ]
+}

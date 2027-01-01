@@ -1,0 +1,19 @@
+{
+  "module": "hardening",
+  "fn": "normaliseCaa",
+  "note": "live google.com",
+  "args": [
+    [
+      {
+        "critical": 0,
+        "type": "CAA",
+        "issue": "pki.goog"
+      }
+    ]
+  ],
+  "expected": [
+    {
+      "issue": "pki.goog"
+    }
+  ]
+}

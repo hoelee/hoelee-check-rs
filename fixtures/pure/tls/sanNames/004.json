@@ -1,0 +1,12 @@
+{
+  "module": "tls",
+  "fn": "sanNames",
+  "note": "live hoelee.com",
+  "args": [
+    "DNS:hoelee.com, DNS:*.hoelee.com"
+  ],
+  "expected": [
+    "hoelee.com",
+    "*.hoelee.com"
+  ]
+}

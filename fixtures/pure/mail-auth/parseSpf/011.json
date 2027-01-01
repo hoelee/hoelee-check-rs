@@ -1,0 +1,51 @@
+{
+  "module": "mail-auth",
+  "fn": "parseSpf",
+  "note": "live spf2.zoho.com",
+  "args": [
+    "v=spf1 ip4:74.188.224.15/32 ip4:74.188.226.15/32 ip4:165.173.189.60/32 -all"
+  ],
+  "expected": {
+    "record": "v=spf1 ip4:74.188.224.15/32 ip4:74.188.226.15/32 ip4:165.173.189.60/32 -all",
+    "valid": true,
+    "mechanisms": [
+      {
+        "qualifier": "+",
+        "name": "ip4",
+        "value": "74.188.224.15",
+        "cidr": "32",
+        "raw": "ip4:74.188.224.15/32"
+      },
+      {
+        "qualifier": "+",
+        "name": "ip4",
+        "value": "74.188.226.15",
+        "cidr": "32",
+        "raw": "ip4:74.188.226.15/32"
+      },
+      {
+        "qualifier": "+",
+        "name": "ip4",
+        "value": "165.173.189.60",
+        "cidr": "32",
+        "raw": "ip4:165.173.189.60/32"
+      },
+      {
+        "qualifier": "-",
+        "name": "all",
+        "value": "",
+        "cidr": null,
+        "raw": "-all"
+      }
+    ],
+    "modifiers": {},
+    "lookups": 0,
+    "all": {
+      "qualifier": "-",
+      "raw": "-all"
+    },
+    "redirect": null,
+    "unknown": [],
+    "exp": null
+  }
+}

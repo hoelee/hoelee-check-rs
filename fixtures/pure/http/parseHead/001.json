@@ -1,0 +1,17 @@
+{
+  "module": "http",
+  "fn": "parseHead",
+  "note": "title + description + og:title",
+  "args": [
+    "<html><head><title>Hello there</title><meta name=\"description\" content=\"A description\"><meta property=\"og:title\" content=\"OG title\"></head><body><h1>Hi</h1></body></html>"
+  ],
+  "expected": {
+    "head": "<html><head><title>Hello there</title><meta name=\"description\" content=\"A description\"><meta property=\"og:title\" content=\"OG title\">",
+    "title": "Hello there",
+    "metas": {
+      "description": "A description",
+      "og:title": "OG title"
+    },
+    "favicon": null
+  }
+}

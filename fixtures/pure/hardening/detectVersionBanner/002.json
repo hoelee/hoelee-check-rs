@@ -1,0 +1,11 @@
+{
+  "module": "hardening",
+  "fn": "detectVersionBanner",
+  "note": "vendor without version",
+  "args": [
+    {
+      "server": "cloudflare"
+    }
+  ],
+  "expected": []
+}

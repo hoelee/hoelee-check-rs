@@ -1,0 +1,19 @@
+{
+  "module": "mail-auth",
+  "fn": "parseMx",
+  "note": "live example.com",
+  "args": [
+    [
+      {
+        "exchange": "",
+        "priority": 0,
+        "type": "MX"
+      }
+    ]
+  ],
+  "expected": {
+    "records": [],
+    "nullMx": true,
+    "count": 0
+  }
+}

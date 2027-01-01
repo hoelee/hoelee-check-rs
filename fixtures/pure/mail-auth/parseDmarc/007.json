@@ -1,0 +1,34 @@
+{
+  "module": "mail-auth",
+  "fn": "parseDmarc",
+  "note": "all the common tags",
+  "args": [
+    "v=DMARC1; p=quarantine; sp=reject; pct=75; adkim=s; aspf=r; rua=mailto:a@x.my, mailto:b@y.my; fo=1"
+  ],
+  "expected": {
+    "record": "v=DMARC1; p=quarantine; sp=reject; pct=75; adkim=s; aspf=r; rua=mailto:a@x.my, mailto:b@y.my; fo=1",
+    "valid": true,
+    "version": "DMARC1",
+    "p": "quarantine",
+    "sp": "reject",
+    "pct": 75,
+    "rua": [
+      "mailto:a@x.my",
+      "mailto:b@y.my"
+    ],
+    "ruf": [],
+    "adkim": "s",
+    "aspf": "r",
+    "fo": "1",
+    "tags": {
+      "v": "DMARC1",
+      "p": "quarantine",
+      "sp": "reject",
+      "pct": "75",
+      "adkim": "s",
+      "aspf": "r",
+      "rua": "mailto:a@x.my, mailto:b@y.my",
+      "fo": "1"
+    }
+  }
+}

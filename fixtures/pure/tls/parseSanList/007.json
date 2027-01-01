@@ -1,0 +1,14 @@
+{
+  "module": "tls",
+  "fn": "parseSanList",
+  "note": "live sifumail.com",
+  "args": [
+    "DNS:6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default"
+  ],
+  "expected": [
+    {
+      "type": "DNS",
+      "value": "6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "module": "mail-auth",
+  "fn": "findSpfRecords",
+  "note": "resolveTxt(sifumail.com)",
+  "args": [
+    [
+      "google-site-verification=CGyH8fc4eiyLVGeFi4HrYVkIHDuut3Bm6x1q66ZJJDM",
+      "v=spf1 mx include:spf.smtp2go.com -all"
+    ]
+  ],
+  "expected": [
+    "v=spf1 mx include:spf.smtp2go.com -all"
+  ]
+}

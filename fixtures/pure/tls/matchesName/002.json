@@ -1,0 +1,10 @@
+{
+  "module": "tls",
+  "fn": "matchesName",
+  "note": "case-insensitive wildcard",
+  "args": [
+    "WWW.Example.com",
+    "*.example.com"
+  ],
+  "expected": true
+}

@@ -1,0 +1,25 @@
+{
+  "module": "mail-auth",
+  "fn": "parseDmarc",
+  "note": "invalid policy",
+  "args": [
+    "v=DMARC1; p=bogus"
+  ],
+  "expected": {
+    "record": "v=DMARC1; p=bogus",
+    "valid": true,
+    "version": "DMARC1",
+    "p": null,
+    "sp": null,
+    "pct": 100,
+    "rua": [],
+    "ruf": [],
+    "adkim": null,
+    "aspf": null,
+    "fo": null,
+    "tags": {
+      "v": "DMARC1",
+      "p": "bogus"
+    }
+  }
+}

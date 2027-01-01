@@ -1,0 +1,19 @@
+{
+  "module": "mail-auth",
+  "fn": "parseSpf",
+  "note": "no v= prefix",
+  "args": [
+    "spf1 -all"
+  ],
+  "expected": {
+    "record": "spf1 -all",
+    "valid": false,
+    "mechanisms": [],
+    "modifiers": {},
+    "lookups": 0,
+    "all": null,
+    "redirect": null,
+    "unknown": [],
+    "exp": null
+  }
+}

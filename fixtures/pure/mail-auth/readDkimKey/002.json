@@ -1,0 +1,18 @@
+{
+  "module": "mail-auth",
+  "fn": "readDkimKey",
+  "note": "live default._domainkey.example.com",
+  "args": [
+    [
+      "v=DKIM1; p="
+    ]
+  ],
+  "expected": {
+    "key": false,
+    "revoked": true,
+    "tags": {
+      "v": "DKIM1",
+      "p": ""
+    }
+  }
+}
