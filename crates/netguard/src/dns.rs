@@ -55,17 +55,31 @@ impl SystemResolver {
         }
     }
 
+    /// hickory's error → the oracle's `err.code` grouping.
     fn map_error(err: &NetError) -> DnsError {
         match err {
             NetError::Dns(HickoryDnsError::NoRecordsFound(no_records)) => {
                 match no_records.response_code {
-                    // NXDOMAIN and "the name exists, this type does not" are both "empty", not
-                    // "broken" — the oracle's `EMPTY_CODES`.
-                    ResponseCode::NXDomain | ResponseCode::NoError => DnsError::NoRecords,
-                    _ => DnsError::Transient,
+                    // NXDOMAIN: the name does not exist. Node: ENOTFOUND.
+                    ResponseCode::NXDomain => DnsError::NotFound,
+                    // The name exists, this type does not. Node: ENODATA.
+                    ResponseCode::NoError => DnsError::NoRecords,
+                    ResponseCode::ServFail => DnsError::Transient("ESERVFAIL".to_owned()),
+                    ResponseCode::Refused => DnsError::Transient("EREFUSED".to_owned()),
+                    _ => DnsError::Transient("ESERVFAIL".to_owned()),
                 }
             }
-            _ => DnsError::Transient,
+            NetError::Dns(HickoryDnsError::ResponseCode(code)) => match code {
+                ResponseCode::NXDomain => DnsError::NotFound,
+                ResponseCode::ServFail => DnsError::Transient("ESERVFAIL".to_owned()),
+                ResponseCode::Refused => DnsError::Transient("EREFUSED".to_owned()),
+                _ => DnsError::Transient("ESERVFAIL".to_owned()),
+            },
+            NetError::Timeout => DnsError::Transient("ETIMEOUT".to_owned()),
+            NetError::Io(io) if io.kind() == std::io::ErrorKind::ConnectionRefused => {
+                DnsError::Transient("ECONNREFUSED".to_owned())
+            }
+            _ => DnsError::Transient("EAI_AGAIN".to_owned()),
         }
     }
 }

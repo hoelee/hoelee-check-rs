@@ -9,17 +9,24 @@ use std::future::Future;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-/// DNS failure taxonomy, grouped the way the Node checks group `err.code`
-/// (`mail-auth`'s `EMPTY_CODES` → [`DnsError::NoRecords`], `TRANSIENT_CODES` → [`DnsError::Transient`]).
+/// DNS failure taxonomy, grouped the way the Node checks group `err.code`, plus the raw code the
+/// report text needs (`unreadable (ENOTFOUND)`).
+///
+/// W3 note: the W1 shape had a bare `NoRecords` and no way to tell `ENOTFOUND` (the name does not
+/// exist) from `ENODATA` (the name exists, this record type does not) — `mail-auth` needs the
+/// difference for its `domain_not_found` verdict, so `NotFound` was split out and `Transient`
+/// carries the code it saw.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "kebab-case")]
 pub enum DnsError {
-    /// ENODATA, ENOTFOUND, NXDOMAIN, ENONAME, NOTFOUND — the name has no record of this type.
-    /// "Empty", not "broken".
+    /// ENOTFOUND / NXDOMAIN / ENONAME / NOTFOUND — the name itself does not exist.
+    NotFound,
+    /// ENODATA — the name has no record of this type. "Empty", not "broken".
     NoRecords,
     /// ESERVFAIL, ETIMEOUT, EAI_AGAIN, ECONNREFUSED, REFUSED, … — "I could not find out".
-    /// Never a finding against the visitor's domain.
-    Transient,
+    /// Never a finding against the visitor's domain. The string is the code the oracle would
+    /// have seen.
+    Transient(String),
     /// Any other code, kept verbatim for oracle parity.
     Other(String),
 }
@@ -28,12 +35,27 @@ impl DnsError {
     /// Group a raw `err.code` exactly like the Node checks do.
     pub fn from_code(code: &str) -> Self {
         match code {
-            "ENODATA" | "ENOTFOUND" | "NXDOMAIN" | "ENONAME" | "NOTFOUND" => DnsError::NoRecords,
+            "ENOTFOUND" | "NXDOMAIN" | "ENONAME" | "NOTFOUND" => DnsError::NotFound,
+            "ENODATA" => DnsError::NoRecords,
             "ESERVFAIL" | "SERVFAIL" | "ETIMEOUT" | "ETIMEDOUT" | "EAI_AGAIN" | "ECONNREFUSED"
             | "ECONNRESET" | "EREFUSED" | "REFUSED" | "TIMEOUT" | "ERESOLVE" | "EBADRESP"
-            | "EFORMERR" | "ENOTIMP" => DnsError::Transient,
+            | "EFORMERR" | "ENOTIMP" => DnsError::Transient(code.to_owned()),
             other => DnsError::Other(other.to_owned()),
         }
+    }
+
+    /// The code string this error stands for (`ENOTFOUND`, `ENODATA`, `ESERVFAIL`, …).
+    pub fn code(&self) -> &str {
+        match self {
+            DnsError::NotFound => "ENOTFOUND",
+            DnsError::NoRecords => "ENODATA",
+            DnsError::Transient(code) | DnsError::Other(code) => code,
+        }
+    }
+
+    /// "The name has no record" — the oracle's `EMPTY_CODES` set: an empty answer, not a failure.
+    pub fn is_empty_answer(&self) -> bool {
+        matches!(self, DnsError::NotFound | DnsError::NoRecords)
     }
 }
 
@@ -541,9 +563,18 @@ mod tests {
     #[test]
     fn dns_error_groups_match_the_node_sets() {
         assert_eq!(DnsError::from_code("ENODATA"), DnsError::NoRecords);
-        assert_eq!(DnsError::from_code("NXDOMAIN"), DnsError::NoRecords);
-        assert_eq!(DnsError::from_code("ETIMEOUT"), DnsError::Transient);
-        assert_eq!(DnsError::from_code("EAI_AGAIN"), DnsError::Transient);
+        assert_eq!(DnsError::from_code("ENOTFOUND"), DnsError::NotFound);
+        assert_eq!(DnsError::from_code("NXDOMAIN"), DnsError::NotFound);
+        assert_eq!(DnsError::from_code("ENOTFOUND").code(), "ENOTFOUND");
+        assert_eq!(DnsError::from_code("ENODATA").code(), "ENODATA");
+        assert_eq!(
+            DnsError::from_code("ETIMEOUT"),
+            DnsError::Transient("ETIMEOUT".into())
+        );
+        assert_eq!(
+            DnsError::from_code("EAI_AGAIN"),
+            DnsError::Transient("EAI_AGAIN".into())
+        );
         assert_eq!(DnsError::from_code("EFOO"), DnsError::Other("EFOO".into()));
     }
 
