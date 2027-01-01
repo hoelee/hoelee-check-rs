@@ -49,11 +49,11 @@ Warm = the same report immediately afterwards, served from cache.
 | sifumail.com | 3479.7 | 1813.0 | 2.2 | 1.7 |
 | expired.badssl.com | 7959.0 | 4348.9 | 2.4 | 1.7 |
 
-| Server | Peak working set |
+| Server | Peak working set (PeakWorkingSet64) |
 |---|---:|
 | Node v24.18.1 oracle | 81,768,448 B (78.0 MiB) |
 | Rust 1.101.0 release server | 17,330,176 B (16.5 MiB) |
 
-The Rust release server holds roughly **4.7× less peak memory** than the Node oracle on this run,
+The Rust release server holds roughly **4.7× less peak working set (PeakWorkingSet64)** than the Node oracle on this run,
 and cached reports answer in ~2 ms instead of ~2–26 ms. Cold latency is network-bound and noisy:
 Rust was faster on three of four domains; `hoelee.com` was slightly slower in this single run.
