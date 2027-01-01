@@ -22,8 +22,11 @@ and redirect-smuggling holes.
    IPv4 is sorted first, and `Resolved { first, rest }` is non-empty by construction (an empty answer
    set is `dns_nxdomain` before `Resolved` exists).
 3. **Only `Resolved::pin()` produces a `PinnedAddress`.** `PinnedAddress`'s fields are private and
-   it bundles `(HostName, port, Answer)`. Every dialer in the crate takes `&PinnedAddress` — the
-   public API has no function that accepts an address string.
+   it bundles `(HostName, port, Answer)`. Every dialer in the crate takes `&PinnedAddress`: the
+   public API's entry points (`parse_target`, `request_once`, `fetch_following`, `inspect_tls`)
+   take the visitor's URL string, but **no dialer in the public API accepts a raw host or IP
+   string** — resolution to a `PinnedAddress` happens in between, and there is no constructor that
+   skips it.
 4. **Redirects re-validate every hop.** `fetch_following` parses each `Location` through
    `parse_target` + `guard_hop` and resolves it again before dialling; nothing is reused from the
    previous hop except the wall-clock budget.
@@ -35,8 +38,16 @@ and redirect-smuggling holes.
 
 ## Consequences
 
-- The compiler enforces "resolve before you dial": `TcpStream::connect` appears only inside
-  `netguard` and only after a `PinnedAddress` exists.
+- Inside `netguard` the compiler enforces "resolve before you dial": `TcpStream::connect` is only
+  reachable with a `&PinnedAddress` in hand. It does **not** stop another crate in the workspace
+  (the future `check-server` also depends on tokio) from calling `TcpStream::connect` directly —
+  "nothing outside `netguard` dials" is a crate-boundary convention held by code review, not by
+  the typestate.
+- Threat model: this defends the application layer (SSRF through a visitor-supplied URL, and DNS
+  rebinding between the check and the dial). It does not replace egress filtering on the host or
+  container: a poisoned recursive resolver that returns a public address before redirecting it to
+  an internal host, or a routing table that sends a public address somewhere private, is outside
+  what `PinnedAddress` can see.
 - `parse_target` is also the single URL parser for a request: `ParsedTarget` carries `display_url`
   and origin-form `path_and_query` so `request_once` never re-parses the same input (no parser
   differential).

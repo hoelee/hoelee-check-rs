@@ -1225,6 +1225,75 @@ async fn loopback_policy_only_allows_its_own_port_and_loopback_addresses() {
 }
 
 #[test]
+fn strict_tls_error_mapping_matches_the_oracle_table() {
+    use crate::connect::map_tls_error;
+    use rustls::CertificateError as CE;
+    use rustls::Error as Tls;
+
+    let code_of = |error: Tls| map_tls_error(&error).code;
+
+    // The oracle's translateError() list is exact: expired → tls_expired, the four
+    // self-signed / unknown-issuer / wrong-name strings → tls_invalid, everything else →
+    // request_failed. NotValidYet is *not* in the oracle's tls_invalid list.
+    assert_eq!(
+        code_of(Tls::InvalidCertificate(CE::Expired)),
+        HttpError::TlsExpired
+    );
+    assert_eq!(
+        code_of(Tls::InvalidCertificate(CE::UnknownIssuer)),
+        HttpError::TlsInvalid
+    );
+    assert_eq!(
+        code_of(Tls::InvalidCertificate(CE::NotValidForName)),
+        HttpError::TlsInvalid
+    );
+    assert_eq!(
+        code_of(Tls::InvalidCertificate(CE::NotValidYet)),
+        HttpError::RequestFailed
+    );
+    assert_eq!(
+        code_of(Tls::InvalidCertificate(CE::BadEncoding)),
+        HttpError::RequestFailed
+    );
+}
+
+#[test]
+fn authorization_error_strings_match_the_analyser_regexes() {
+    use crate::tls::authorization_error;
+    use rustls::CertificateError as CE;
+    use rustls::Error as Tls;
+
+    let text = |error: Tls, self_signed: bool| authorization_error(&error, self_signed);
+    assert_eq!(
+        text(Tls::InvalidCertificate(CE::Expired), false),
+        "CERT_HAS_EXPIRED"
+    );
+    assert_eq!(
+        text(Tls::InvalidCertificate(CE::NotValidForName), false),
+        "ERR_TLS_CERT_ALTNAME_INVALID"
+    );
+    assert_eq!(
+        text(Tls::InvalidCertificate(CE::NotValidYet), false),
+        "CERT_NOT_YET_VALID"
+    );
+    assert_eq!(
+        text(Tls::InvalidCertificate(CE::UnknownIssuer), true),
+        "DEPTH_ZERO_SELF_SIGNED_CERT"
+    );
+    assert_eq!(
+        text(Tls::InvalidCertificate(CE::UnknownIssuer), false),
+        "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+    );
+    // Every string above is classified by the W3 tls analyser's regexes
+    // (/ALTNAME|HOSTNAME/i, /CERT_HAS_EXPIRED/i, /NOT_YET_VALID/i, /SELF_SIGNED|UNABLE_TO_VERIFY|DEPTH_ZERO/i).
+    assert_eq!(
+        text(Tls::InvalidCertificate(CE::BadEncoding), false),
+        "BadEncoding",
+        "codes without an OpenSSL counterpart fall through as Debug text"
+    );
+}
+
+#[test]
 fn default_constants_match_the_oracle() {
     assert_eq!(
         DEFAULT_ACCEPT,
