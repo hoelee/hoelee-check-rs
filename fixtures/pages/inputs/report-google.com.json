@@ -1,0 +1,483 @@
+{
+  "host": "google.com",
+  "checkedAt": "2027-01-01T12:00:00.000Z",
+  "results": [
+    {
+      "id": "mail-auth",
+      "state": "warn",
+      "summary": "Mail can be delivered, but a spoofed email could still get through.",
+      "evidence": [
+        {
+          "label": "SPF record",
+          "value": "v=spf1 include:_spf.google.com ~all"
+        },
+        {
+          "label": "SPF lookups",
+          "value": "1 of 10",
+          "note": "Counts include, a, mx, ptr, exists and redirect across the whole chain."
+        },
+        {
+          "label": "DMARC record",
+          "value": "v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.com"
+        },
+        {
+          "label": "DMARC policy",
+          "value": "p=reject",
+          "note": "pct=100, rua=mailto:mailauth-reports@google.com"
+        },
+        {
+          "label": "DKIM key",
+          "value": "none of 13 selectors"
+        },
+        {
+          "label": "MX records",
+          "value": "10 smtp.google.com"
+        },
+        {
+          "label": "MX address",
+          "value": "smtp.google.com → 173.194.41.26",
+          "note": "2 addresses"
+        }
+      ],
+      "findings": [
+        {
+          "level": "warn",
+          "code": "spf_all_softfail",
+          "message": "SPF ends in ~all (softfail): unauthorised mail is marked but usually still delivered.",
+          "fix": "Change ~all to -all once you are sure every legitimate sender is listed."
+        },
+        {
+          "level": "ok",
+          "code": "dmarc_reject",
+          "message": "DMARC is set to p=reject: failing mail is refused outright."
+        },
+        {
+          "level": "info",
+          "code": "dkim_no_key_found",
+          "message": "No key found among the 13 common selectors; a custom selector cannot be found from DNS alone."
+        },
+        {
+          "level": "ok",
+          "code": "mx_present",
+          "message": "1 mail server(s) listed, lowest priority tried first."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "mail-transport",
+      "state": "warn",
+      "summary": "The MTA-STS policy file says mode=enforce, so mail servers that support MTA-STS will not quietly fall back to plain text when delivering to google.com.",
+      "evidence": [
+        {
+          "label": "MTA-STS record",
+          "value": "v=STSv1; id=20210803T010101;",
+          "note": "id=20210803T010101; this record only points at the policy file"
+        },
+        {
+          "label": "MTA-STS policy",
+          "value": "mode=enforce, max_age=86400",
+          "note": "mx: smtp.google.com, aspmx.l.google.com, *.aspmx.l.google.com"
+        },
+        {
+          "label": "TLS-RPT record",
+          "value": "mailto:sts-reports@google.com"
+        },
+        {
+          "label": "BIMI record",
+          "value": "no logo address",
+          "note": "v=BIMI1; l=; a=; lps=googlewallet-noreply-bimi"
+        },
+        {
+          "label": "DMARC policy",
+          "value": "p=reject",
+          "note": "read only to judge whether BIMI counts"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "mta_sts_mode_enforce",
+          "message": "The policy file at https://mta-sts.google.com/.well-known/mta-sts.txt says mode=enforce, so senders that support MTA-STS will not fall back to an unencrypted connection to your mail hosts."
+        },
+        {
+          "level": "ok",
+          "code": "tls_rpt_published",
+          "message": "TLS failure reports are sent to mailto:sts-reports@google.com, read from the _smtp._tls record."
+        },
+        {
+          "level": "warn",
+          "code": "bimi_no_logo",
+          "message": "A default._bimi record is published but it has no l= logo address, so there is nothing for a mailbox to display: v=BIMI1; l=; a=; lps=googlewallet-noreply-bimi.",
+          "fix": "Add l=https://… pointing at an SVG Tiny PS logo."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "tls",
+      "state": "ok",
+      "summary": "The certificate for www.google.com is valid, covers the name, and expires in 51 days.",
+      "evidence": [
+        {
+          "label": "checked at",
+          "value": "https://www.google.com/"
+        },
+        {
+          "label": "typed address",
+          "value": "google.com",
+          "note": "where the check started, before any redirect"
+        },
+        {
+          "label": "chain",
+          "value": "3 certificates, site certificate first"
+        },
+        {
+          "label": "issued to",
+          "value": "www.google.com"
+        },
+        {
+          "label": "issued by",
+          "value": "WR2, Google Trust Services"
+        },
+        {
+          "label": "valid until",
+          "value": "2027-02-22T08:37:03.000Z"
+        },
+        {
+          "label": "days left",
+          "value": "51"
+        },
+        {
+          "label": "names on certificate",
+          "value": "www.google.com"
+        },
+        {
+          "label": "protocol",
+          "value": "TLSv1.3"
+        },
+        {
+          "label": "certificate at typed address",
+          "value": "issued to *.google.com, valid until 2027-02-22",
+          "note": "google.com, read before the redirect was followed"
+        },
+        {
+          "label": "redirects",
+          "value": "google.com -> www.google.com (2 requests)"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "tls_valid",
+          "message": "The certificate is valid and expires in 51 days."
+        },
+        {
+          "level": "ok",
+          "code": "tls_name_match",
+          "message": "The certificate covers www.google.com."
+        },
+        {
+          "level": "ok",
+          "code": "tls_redirect_typed_ok",
+          "message": "The address you typed (google.com) redirects to www.google.com, and its own certificate is also valid."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "http",
+      "state": "warn",
+      "summary": "HTTPS works but browsers are not told to always use it — add a Strict-Transport-Security header.",
+      "findings": [
+        {
+          "level": "warn",
+          "code": "hsts_missing",
+          "message": "HTTPS works but browsers are not told to always use it — add a Strict-Transport-Security header.",
+          "fix": "Strict-Transport-Security: max-age=31536000; includeSubDomains"
+        },
+        {
+          "level": "info",
+          "code": "csp_missing",
+          "message": "Content-Security-Policy is not set — optional hardening not present.",
+          "fix": "Start with default-src 'self' and widen only where a third-party script is genuinely needed."
+        },
+        {
+          "level": "info",
+          "code": "x_content_type_options_missing",
+          "message": "X-Content-Type-Options is not set — optional hardening not present.",
+          "fix": "X-Content-Type-Options: nosniff"
+        },
+        {
+          "level": "info",
+          "code": "referrer_policy_missing",
+          "message": "Referrer-Policy is not set — optional hardening not present.",
+          "fix": "Referrer-Policy: strict-origin-when-cross-origin"
+        },
+        {
+          "level": "info",
+          "code": "permissions_policy_missing",
+          "message": "Permissions-Policy is not set — optional hardening not present.",
+          "fix": "Permissions-Policy: camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "level": "warn",
+          "code": "og_image_missing",
+          "message": "There is no og:image, so a link to this page shows a blank card in WhatsApp, Telegram and Facebook.",
+          "fix": "Add <meta property=\"og:image\" content=\"https://…/card.png\"> — 1200×630 works everywhere."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "hop 1",
+          "value": "301 https://google.com/ → https://www.google.com/"
+        },
+        {
+          "label": "hop 2",
+          "value": "200 https://www.google.com/"
+        },
+        {
+          "label": "final address",
+          "value": "https://www.google.com/"
+        },
+        {
+          "label": "requests",
+          "value": "2 (1 redirect)"
+        },
+        {
+          "label": "preview title",
+          "value": "Google"
+        },
+        {
+          "label": "favicon",
+          "value": "none declared"
+        }
+      ],
+      "preview": {
+        "title": "Google",
+        "description": null,
+        "image": null,
+        "siteName": "www.google.com",
+        "hasImage": false,
+        "imageIsAbsolute": false,
+        "favicon": null,
+        "imageDeclared": false
+      },
+      "redirects": {
+        "count": 1,
+        "finalUrl": "https://www.google.com/",
+        "hops": [
+          {
+            "url": "https://google.com/",
+            "status": 301,
+            "location": "https://www.google.com/"
+          },
+          {
+            "url": "https://www.google.com/",
+            "status": 200,
+            "location": null
+          }
+        ]
+      },
+      "analysedAt": "2027-01-01T12:00:00.000Z",
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "host-shape",
+      "state": "ok",
+      "summary": "Typing google.com or www.google.com both land on the same page, so a shared link works however a customer types it.",
+      "evidence": [
+        {
+          "label": "https://google.com/",
+          "value": "https://www.google.com/ (301, after a redirect)"
+        },
+        {
+          "label": "https://www.google.com/",
+          "value": "https://www.google.com/ (200)"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "host_forms_converge",
+          "message": "google.com and www.google.com both end on https://www.google.com/."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "hardening",
+      "state": "ok",
+      "summary": "Checked how this page is served: the page arrives compressed; the CAA record names the CA that issued the certificate; its cookies are not session cookies; it does not advertise its software version.",
+      "evidence": [
+        {
+          "label": "address",
+          "value": "https://www.google.com/"
+        },
+        {
+          "label": "page",
+          "value": "200 https://www.google.com/ (30.1 KB received)"
+        },
+        {
+          "label": "redirects",
+          "value": "1 followed"
+        },
+        {
+          "label": "compression",
+          "value": "gzip — 30.1 KB on the wire instead of 88.3 KB (about 66% smaller)"
+        },
+        {
+          "label": "CAA",
+          "value": "google.com: issue \"pki.goog\""
+        },
+        {
+          "label": "certificate issuer",
+          "value": "Google Trust Services (WR2)"
+        },
+        {
+          "label": "cookies",
+          "value": "__Secure-STRP (HttpOnly, Secure, SameSite=strict), AEC (HttpOnly, Secure, SameSite=lax), NID (HttpOnly)"
+        },
+        {
+          "label": "version banner",
+          "value": "none"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "hardening_compression_on",
+          "message": "The page arrives gzip-compressed: 30.1 KB on the wire instead of 88.3 KB, about 66% smaller."
+        },
+        {
+          "level": "ok",
+          "code": "hardening_caa_authorises_issuer",
+          "message": "The CAA record allows pki.goog, the same authority that issued the certificate being served."
+        },
+        {
+          "level": "info",
+          "code": "hardening_cookie_optional_flag",
+          "message": "The NID cookie is set without Secure — normal for a cookie a script has to read, so nothing needs fixing.",
+          "fix": "Optional: add Secure to NID if nothing on the page reads it."
+        },
+        {
+          "level": "ok",
+          "code": "hardening_no_version_banner",
+          "message": "The server does not advertise its software version in the response headers."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    }
+  ],
+  "httpResult": {
+    "id": "http",
+    "state": "warn",
+    "summary": "HTTPS works but browsers are not told to always use it — add a Strict-Transport-Security header.",
+    "findings": [
+      {
+        "level": "warn",
+        "code": "hsts_missing",
+        "message": "HTTPS works but browsers are not told to always use it — add a Strict-Transport-Security header.",
+        "fix": "Strict-Transport-Security: max-age=31536000; includeSubDomains"
+      },
+      {
+        "level": "info",
+        "code": "csp_missing",
+        "message": "Content-Security-Policy is not set — optional hardening not present.",
+        "fix": "Start with default-src 'self' and widen only where a third-party script is genuinely needed."
+      },
+      {
+        "level": "info",
+        "code": "x_content_type_options_missing",
+        "message": "X-Content-Type-Options is not set — optional hardening not present.",
+        "fix": "X-Content-Type-Options: nosniff"
+      },
+      {
+        "level": "info",
+        "code": "referrer_policy_missing",
+        "message": "Referrer-Policy is not set — optional hardening not present.",
+        "fix": "Referrer-Policy: strict-origin-when-cross-origin"
+      },
+      {
+        "level": "info",
+        "code": "permissions_policy_missing",
+        "message": "Permissions-Policy is not set — optional hardening not present.",
+        "fix": "Permissions-Policy: camera=(), microphone=(), geolocation=()"
+      },
+      {
+        "level": "warn",
+        "code": "og_image_missing",
+        "message": "There is no og:image, so a link to this page shows a blank card in WhatsApp, Telegram and Facebook.",
+        "fix": "Add <meta property=\"og:image\" content=\"https://…/card.png\"> — 1200×630 works everywhere."
+      }
+    ],
+    "evidence": [
+      {
+        "label": "hop 1",
+        "value": "301 https://google.com/ → https://www.google.com/"
+      },
+      {
+        "label": "hop 2",
+        "value": "200 https://www.google.com/"
+      },
+      {
+        "label": "final address",
+        "value": "https://www.google.com/"
+      },
+      {
+        "label": "requests",
+        "value": "2 (1 redirect)"
+      },
+      {
+        "label": "preview title",
+        "value": "Google"
+      },
+      {
+        "label": "favicon",
+        "value": "none declared"
+      }
+    ],
+    "preview": {
+      "title": "Google",
+      "description": null,
+      "image": null,
+      "siteName": "www.google.com",
+      "hasImage": false,
+      "imageIsAbsolute": false,
+      "favicon": null,
+      "imageDeclared": false
+    },
+    "redirects": {
+      "count": 1,
+      "finalUrl": "https://www.google.com/",
+      "hops": [
+        {
+          "url": "https://google.com/",
+          "status": 301,
+          "location": "https://www.google.com/"
+        },
+        {
+          "url": "https://www.google.com/",
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    "analysedAt": "2027-01-01T12:00:00.000Z",
+    "checkedAt": "2027-01-01T12:00:00.000Z",
+    "fromCache": false,
+    "ms": 10
+  }
+}

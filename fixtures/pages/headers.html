@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-MY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redirect chain and WhatsApp link preview check for any website</title>
+<meta name="description" content="Follow the redirects a visitor follows and see the WhatsApp link preview card your page builds from its Open Graph tags. Free, no account, nothing uploaded, firewall blocks reported as skipped.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.hoelee.com/check/headers/">
+<link rel="stylesheet" href="/check/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Redirect chain and WhatsApp link preview check for any website">
+<meta property="og:description" content="Follow the redirects a visitor follows and see the WhatsApp link preview card your page builds from its Open Graph tags. Free, no account, nothing uploaded, firewall blocks reported as skipped.">
+<meta property="og:url" content="https://www.hoelee.com/check/headers/">
+<meta property="og:image" content="https://www.hoelee.com/check/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hoelee domain check: certificate, email records, WhatsApp card, www and registry in one pass">
+<meta name="twitter:card" content="summary_large_image">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/check/">Hoelee Check <span>by Hoelee Enterprise</span></a>
+  <nav><a href="/check/spf-dkim-dmarc/">Email</a><a href="/check/ssl/">Certificate</a><a href="/check/headers/" aria-current="page">Redirects &amp; headers</a><a href="/check/about/">How this works</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Redirect and link preview check — what a customer sees when you send your link</h1>
+<p class="lede">When you paste a link into a WhatsApp chat, the app fetches the page and draws a card:
+an image, a title, a short description. If those tags are missing the customer sees a bare grey URL,
+which looks like a scam. This check follows the same redirects a visitor's browser follows, then draws
+the card WhatsApp would draw.</p>
+
+<form class="check" method="get" action="/check/headers/">
+  <label class="sr" for="d" hidden>Domain name</label>
+  <input id="d" name="d" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+         placeholder="yourbusiness.com.my" value="" required>
+  <button type="submit">Check redirects and preview</button>
+</form>
+
+<h2>What the check reads</h2>
+<ul class="muted">
+  <li>Every hop in the redirect chain, with its status code — including the common fault where
+  <span class="mono">http://</span> redirects to <span class="mono">https://</span> and then straight
+  back to <span class="mono">http://</span>.</li>
+  <li>Whether the final page answers at all: a 404 or a 500 after two redirects is a broken link that
+  passes a quick glance.</li>
+  <li>The Open Graph tags that build the WhatsApp, Facebook and Telegram preview card: title,
+  description, image, and whether the image URL is absolute and reachable.</li>
+  <li>Security headers — HSTS, CSP, frame protection, referrer policy — with the honest label that a
+  missing CSP is <em>optional hardening</em>, not a hole.</li>
+</ul>
+
+<h2>What it cannot tell you</h2>
+<p>How Google ranks the page, whether the site is fast for a customer on Maxis in Ipoh, and what the
+page looks like once JavaScript runs — the check stops at the head of the HTML. A site that hides
+behind a bot wall is reported as <strong>skipped</strong>, because a 403 challenge page is not your
+website and we will not audit it as if it were.</p>
+
+<h2>Frequently asked</h2>
+<h3>Why does my preview card look different from the one in this check?</h3>
+<p>WhatsApp caches previews it has already fetched. After fixing the tags, share the URL with
+<span class="mono">?v=2</span> appended to force a fresh fetch — a trick worth knowing before you
+conclude the fix did nothing.</p>
+<h3>Is a missing Content-Security-Policy a security problem?</h3>
+<p>It is missing hardening, not a break-in. Almost every small business site runs without one. We
+list it as information, not as a failure, because a red badge on something harmless teaches people to
+ignore red badges.</p>
+<h3>My site blocks bots on purpose. Will this always say skipped?</h3>
+<p>Yes, and that is the correct answer. We do not disguise the checker as a browser to get around a
+protection you deliberately turned on.</p>
+<div class="card">
+  <h3>Want this fixed rather than explained?</h3>
+  <p class="muted">Hoelee Enterprise is a one-person studio in Perak that looks after Malaysian business
+  websites and business email. If a check above is red and you would rather someone just did it,
+  <a href="https://www.hoelee.com/">have a look at what we do</a> or write to
+  <a href="mailto:me@hoelee.com">me@hoelee.com</a>.</p>
+</div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  <p>Built and hosted by <a href="https://www.hoelee.com/">Hoelee Enterprise</a>, Perak, Malaysia.
+  No trackers, no cookies, no account. Every check reads only what the public internet can already see.</p>
+  <p><a href="/check/about/">What this service queries, and what it refuses to do</a></p>
+</div></footer>
+</body>
+</html>

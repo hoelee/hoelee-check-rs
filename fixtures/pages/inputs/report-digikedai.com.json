@@ -1,0 +1,474 @@
+{
+  "host": "digikedai.com",
+  "checkedAt": "2027-01-01T12:00:00.000Z",
+  "results": [
+    {
+      "id": "mail-auth",
+      "state": "warn",
+      "summary": "Mail can be delivered, but a spoofed email could still get through.",
+      "evidence": [
+        {
+          "label": "SPF record",
+          "value": "v=spf1 mx -all"
+        },
+        {
+          "label": "SPF lookups",
+          "value": "1 of 10",
+          "note": "Counts include, a, mx, ptr, exists and redirect across the whole chain."
+        },
+        {
+          "label": "DMARC record",
+          "value": "v=DMARC1; p=none; rua=mailto:dmarc@digikedai.com"
+        },
+        {
+          "label": "DMARC policy",
+          "value": "p=none",
+          "note": "pct=100, rua=mailto:dmarc@digikedai.com"
+        },
+        {
+          "label": "DKIM key",
+          "value": "dkim",
+          "note": "Found among the 13 common selectors."
+        },
+        {
+          "label": "MX records",
+          "value": "10 mail.hoelee.com"
+        },
+        {
+          "label": "MX address",
+          "value": "mail.hoelee.com → 41.216.187.102"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "spf_all_hardfail",
+          "message": "SPF ends in -all: servers you did not list are told to fail."
+        },
+        {
+          "level": "warn",
+          "code": "dmarc_none",
+          "message": "DMARC is set to p=none — monitoring only: spoofing is still allowed, you just get reports about it.",
+          "fix": "Once the reports look clean, change p=none to p=quarantine, then p=reject."
+        },
+        {
+          "level": "ok",
+          "code": "dkim_key_found",
+          "message": "A DKIM key is published at dkim."
+        },
+        {
+          "level": "ok",
+          "code": "mx_present",
+          "message": "1 mail server(s) listed, lowest priority tried first."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "mail-transport",
+      "state": "ok",
+      "summary": "No MTA-STS, TLS-RPT or BIMI record is published, which is normal for a small business — MTA-STS is the one worth adding first, because it stops a silent downgrade to plain text.",
+      "evidence": [
+        {
+          "label": "MTA-STS record",
+          "value": "none"
+        },
+        {
+          "label": "TLS-RPT record",
+          "value": "none"
+        },
+        {
+          "label": "BIMI record",
+          "value": "none"
+        },
+        {
+          "label": "DMARC policy",
+          "value": "p=none",
+          "note": "read only to judge whether BIMI counts"
+        }
+      ],
+      "findings": [
+        {
+          "level": "info",
+          "code": "mail_transport_none",
+          "message": "None of MTA-STS, TLS-RPT or BIMI is published. That is the normal state of a small business, and all three are optional hardening rather than a fault.",
+          "fix": "Start with MTA-STS: a TXT record at _mta-sts.digikedai.com plus a policy file at https://mta-sts.digikedai.com/.well-known/mta-sts.txt."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "tls",
+      "state": "ok",
+      "summary": "The certificate for www.digikedai.com is valid, covers the name, and expires in 48 days.",
+      "evidence": [
+        {
+          "label": "checked at",
+          "value": "https://www.digikedai.com/"
+        },
+        {
+          "label": "typed address",
+          "value": "digikedai.com",
+          "note": "where the check started, before any redirect"
+        },
+        {
+          "label": "chain",
+          "value": "3 certificates, site certificate first"
+        },
+        {
+          "label": "issued to",
+          "value": "www.digikedai.com"
+        },
+        {
+          "label": "issued by",
+          "value": "WE6, Google Trust Services"
+        },
+        {
+          "label": "valid until",
+          "value": "2027-02-18T13:18:42.000Z"
+        },
+        {
+          "label": "days left",
+          "value": "48"
+        },
+        {
+          "label": "names on certificate",
+          "value": "www.digikedai.com"
+        },
+        {
+          "label": "protocol",
+          "value": "TLSv1.3"
+        },
+        {
+          "label": "certificate at typed address",
+          "value": "issued to digikedai.com, valid until 2027-02-18",
+          "note": "digikedai.com, read before the redirect was followed"
+        },
+        {
+          "label": "redirects",
+          "value": "digikedai.com -> www.digikedai.com (2 requests)"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "tls_valid",
+          "message": "The certificate is valid and expires in 48 days."
+        },
+        {
+          "level": "ok",
+          "code": "tls_name_match",
+          "message": "The certificate covers www.digikedai.com."
+        },
+        {
+          "level": "ok",
+          "code": "tls_redirect_typed_ok",
+          "message": "The address you typed (digikedai.com) redirects to www.digikedai.com, and its own certificate is also valid."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "http",
+      "state": "warn",
+      "summary": "HTTPS works but browsers are not told to always use it — add a Strict-Transport-Security header.",
+      "findings": [
+        {
+          "level": "warn",
+          "code": "hsts_missing",
+          "message": "HTTPS works but browsers are not told to always use it — add a Strict-Transport-Security header.",
+          "fix": "Strict-Transport-Security: max-age=31536000; includeSubDomains"
+        },
+        {
+          "level": "info",
+          "code": "csp_missing",
+          "message": "Content-Security-Policy is not set — optional hardening not present.",
+          "fix": "Start with default-src 'self' and widen only where a third-party script is genuinely needed."
+        },
+        {
+          "level": "info",
+          "code": "frame_ancestors_missing",
+          "message": "X-Frame-Options / frame-ancestors is not set — optional hardening not present.",
+          "fix": "X-Frame-Options: DENY (or Content-Security-Policy: frame-ancestors 'none')"
+        },
+        {
+          "level": "info",
+          "code": "permissions_policy_missing",
+          "message": "Permissions-Policy is not set — optional hardening not present.",
+          "fix": "Permissions-Policy: camera=(), microphone=(), geolocation=()"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "hop 1",
+          "value": "301 https://digikedai.com/ → https://www.digikedai.com/"
+        },
+        {
+          "label": "hop 2",
+          "value": "200 https://www.digikedai.com/"
+        },
+        {
+          "label": "final address",
+          "value": "https://www.digikedai.com/"
+        },
+        {
+          "label": "requests",
+          "value": "2 (1 redirect)"
+        },
+        {
+          "label": "og:image check",
+          "value": "200 image/jpeg, 187 KB"
+        },
+        {
+          "label": "preview title",
+          "value": "Digital Courses, Ebooks & Comic Libraries MY · DigiKedai"
+        },
+        {
+          "label": "preview image",
+          "value": "https://www.digikedai.com/og-en.jpg"
+        },
+        {
+          "label": "favicon",
+          "value": "https://www.digikedai.com/favicon.ico"
+        }
+      ],
+      "preview": {
+        "title": "Digital Courses, Ebooks & Comic Libraries MY · DigiKedai",
+        "description": "Browse digital course bundles, ebook libraries, comics, and templates in Malaysia. One-time payment, no auto-renewal, and direct browser access.",
+        "image": "https://www.digikedai.com/og-en.jpg",
+        "siteName": "DigiKedai",
+        "hasImage": true,
+        "imageIsAbsolute": true,
+        "favicon": "https://www.digikedai.com/favicon.ico",
+        "imageDeclared": true,
+        "imageProbe": {
+          "checked": true,
+          "status": 200,
+          "type": "image/jpeg",
+          "bytes": 191508,
+          "bytesAtLeast": null,
+          "truncated": false,
+          "problem": null,
+          "reason": "the image answered 200 as image/jpeg, 187 KB"
+        }
+      },
+      "redirects": {
+        "count": 1,
+        "finalUrl": "https://www.digikedai.com/",
+        "hops": [
+          {
+            "url": "https://digikedai.com/",
+            "status": 301,
+            "location": "https://www.digikedai.com/"
+          },
+          {
+            "url": "https://www.digikedai.com/",
+            "status": 200,
+            "location": null
+          }
+        ]
+      },
+      "analysedAt": "2027-01-01T12:00:00.000Z",
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "host-shape",
+      "state": "ok",
+      "summary": "Typing digikedai.com or www.digikedai.com both land on the same page, so a shared link works however a customer types it.",
+      "evidence": [
+        {
+          "label": "https://digikedai.com/",
+          "value": "https://www.digikedai.com/ (301, after a redirect)"
+        },
+        {
+          "label": "https://www.digikedai.com/",
+          "value": "https://www.digikedai.com/ (200)"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "host_forms_converge",
+          "message": "digikedai.com and www.digikedai.com both end on https://www.digikedai.com/."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "hardening",
+      "state": "ok",
+      "summary": "Checked how this page is served: the page arrives compressed; no CAA record is published (not a fault); no cookies were set; it does not advertise its software version.",
+      "evidence": [
+        {
+          "label": "address",
+          "value": "https://www.digikedai.com/"
+        },
+        {
+          "label": "page",
+          "value": "200 https://www.digikedai.com/ (8.3 KB received)"
+        },
+        {
+          "label": "redirects",
+          "value": "1 followed"
+        },
+        {
+          "label": "compression",
+          "value": "br — 8.3 KB on the wire instead of 36.9 KB (about 78% smaller)"
+        },
+        {
+          "label": "CAA",
+          "value": "none published"
+        },
+        {
+          "label": "cookies",
+          "value": "none set on this response"
+        },
+        {
+          "label": "version banner",
+          "value": "none"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "hardening_compression_on",
+          "message": "The page arrives br-compressed: 8.3 KB on the wire instead of 36.9 KB, about 78% smaller."
+        },
+        {
+          "level": "info",
+          "code": "hardening_caa_absent",
+          "message": "No CAA record is published for this domain, which means any certificate authority may issue for it — not a fault, just no lock on the door.",
+          "fix": "Optional: add a CAA record naming the CA that issues your certificate."
+        },
+        {
+          "level": "info",
+          "code": "hardening_cookies_none",
+          "message": "This response set no cookies, so there was nothing to check here."
+        },
+        {
+          "level": "ok",
+          "code": "hardening_no_version_banner",
+          "message": "The server does not advertise its software version in the response headers."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    }
+  ],
+  "httpResult": {
+    "id": "http",
+    "state": "warn",
+    "summary": "HTTPS works but browsers are not told to always use it — add a Strict-Transport-Security header.",
+    "findings": [
+      {
+        "level": "warn",
+        "code": "hsts_missing",
+        "message": "HTTPS works but browsers are not told to always use it — add a Strict-Transport-Security header.",
+        "fix": "Strict-Transport-Security: max-age=31536000; includeSubDomains"
+      },
+      {
+        "level": "info",
+        "code": "csp_missing",
+        "message": "Content-Security-Policy is not set — optional hardening not present.",
+        "fix": "Start with default-src 'self' and widen only where a third-party script is genuinely needed."
+      },
+      {
+        "level": "info",
+        "code": "frame_ancestors_missing",
+        "message": "X-Frame-Options / frame-ancestors is not set — optional hardening not present.",
+        "fix": "X-Frame-Options: DENY (or Content-Security-Policy: frame-ancestors 'none')"
+      },
+      {
+        "level": "info",
+        "code": "permissions_policy_missing",
+        "message": "Permissions-Policy is not set — optional hardening not present.",
+        "fix": "Permissions-Policy: camera=(), microphone=(), geolocation=()"
+      }
+    ],
+    "evidence": [
+      {
+        "label": "hop 1",
+        "value": "301 https://digikedai.com/ → https://www.digikedai.com/"
+      },
+      {
+        "label": "hop 2",
+        "value": "200 https://www.digikedai.com/"
+      },
+      {
+        "label": "final address",
+        "value": "https://www.digikedai.com/"
+      },
+      {
+        "label": "requests",
+        "value": "2 (1 redirect)"
+      },
+      {
+        "label": "og:image check",
+        "value": "200 image/jpeg, 187 KB"
+      },
+      {
+        "label": "preview title",
+        "value": "Digital Courses, Ebooks & Comic Libraries MY · DigiKedai"
+      },
+      {
+        "label": "preview image",
+        "value": "https://www.digikedai.com/og-en.jpg"
+      },
+      {
+        "label": "favicon",
+        "value": "https://www.digikedai.com/favicon.ico"
+      }
+    ],
+    "preview": {
+      "title": "Digital Courses, Ebooks & Comic Libraries MY · DigiKedai",
+      "description": "Browse digital course bundles, ebook libraries, comics, and templates in Malaysia. One-time payment, no auto-renewal, and direct browser access.",
+      "image": "https://www.digikedai.com/og-en.jpg",
+      "siteName": "DigiKedai",
+      "hasImage": true,
+      "imageIsAbsolute": true,
+      "favicon": "https://www.digikedai.com/favicon.ico",
+      "imageDeclared": true,
+      "imageProbe": {
+        "checked": true,
+        "status": 200,
+        "type": "image/jpeg",
+        "bytes": 191508,
+        "bytesAtLeast": null,
+        "truncated": false,
+        "problem": null,
+        "reason": "the image answered 200 as image/jpeg, 187 KB"
+      }
+    },
+    "redirects": {
+      "count": 1,
+      "finalUrl": "https://www.digikedai.com/",
+      "hops": [
+        {
+          "url": "https://digikedai.com/",
+          "status": 301,
+          "location": "https://www.digikedai.com/"
+        },
+        {
+          "url": "https://www.digikedai.com/",
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    "analysedAt": "2027-01-01T12:00:00.000Z",
+    "checkedAt": "2027-01-01T12:00:00.000Z",
+    "fromCache": false,
+    "ms": 10
+  }
+}

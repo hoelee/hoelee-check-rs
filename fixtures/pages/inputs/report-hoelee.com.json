@@ -1,0 +1,493 @@
+{
+  "host": "hoelee.com",
+  "checkedAt": "2027-01-01T12:00:00.000Z",
+  "results": [
+    {
+      "id": "mail-auth",
+      "state": "warn",
+      "summary": "Mail can be delivered, but a spoofed email could still get through.",
+      "evidence": [
+        {
+          "label": "SPF record",
+          "value": "v=spf1 include:zoho.com ~all"
+        },
+        {
+          "label": "SPF lookups",
+          "value": "6 of 10",
+          "note": "Counts include, a, mx, ptr, exists and redirect across the whole chain."
+        },
+        {
+          "label": "DMARC record",
+          "value": "v=DMARC1;p=reject;sp=reject;pct=100;adkim=r;aspf=r;rua=mailto:admin@hoelee.com;fo=1"
+        },
+        {
+          "label": "DMARC policy",
+          "value": "p=reject",
+          "note": "pct=100, sp=reject, rua=mailto:admin@hoelee.com"
+        },
+        {
+          "label": "DKIM key",
+          "value": "none of 13 selectors"
+        },
+        {
+          "label": "MX records",
+          "value": "10 mx.zoho.com, 20 mx2.zoho.com, 50 mx3.zoho.com"
+        },
+        {
+          "label": "MX address",
+          "value": "mx.zoho.com → 136.143.191.44"
+        },
+        {
+          "label": "MX address",
+          "value": "mx2.zoho.com → 136.143.191.44"
+        },
+        {
+          "label": "MX address",
+          "value": "mx3.zoho.com → 136.143.191.44"
+        }
+      ],
+      "findings": [
+        {
+          "level": "warn",
+          "code": "spf_all_softfail",
+          "message": "SPF ends in ~all (softfail): unauthorised mail is marked but usually still delivered.",
+          "fix": "Change ~all to -all once you are sure every legitimate sender is listed."
+        },
+        {
+          "level": "ok",
+          "code": "dmarc_reject",
+          "message": "DMARC is set to p=reject: failing mail is refused outright."
+        },
+        {
+          "level": "info",
+          "code": "dkim_no_key_found",
+          "message": "No key found among the 13 common selectors; a custom selector cannot be found from DNS alone."
+        },
+        {
+          "level": "ok",
+          "code": "mx_present",
+          "message": "3 mail server(s) listed, lowest priority tried first."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "mail-transport",
+      "state": "ok",
+      "summary": "No MTA-STS, TLS-RPT or BIMI record is published, which is normal for a small business — MTA-STS is the one worth adding first, because it stops a silent downgrade to plain text.",
+      "evidence": [
+        {
+          "label": "MTA-STS record",
+          "value": "none"
+        },
+        {
+          "label": "TLS-RPT record",
+          "value": "none"
+        },
+        {
+          "label": "BIMI record",
+          "value": "none"
+        },
+        {
+          "label": "DMARC policy",
+          "value": "p=reject",
+          "note": "read only to judge whether BIMI counts"
+        }
+      ],
+      "findings": [
+        {
+          "level": "info",
+          "code": "mail_transport_none",
+          "message": "None of MTA-STS, TLS-RPT or BIMI is published. That is the normal state of a small business, and all three are optional hardening rather than a fault.",
+          "fix": "Start with MTA-STS: a TXT record at _mta-sts.hoelee.com plus a policy file at https://mta-sts.hoelee.com/.well-known/mta-sts.txt."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "tls",
+      "state": "ok",
+      "summary": "The certificate for www.hoelee.com is valid, covers the name, and expires in 44 days.",
+      "evidence": [
+        {
+          "label": "checked at",
+          "value": "https://www.hoelee.com/"
+        },
+        {
+          "label": "typed address",
+          "value": "hoelee.com",
+          "note": "where the check started, before any redirect"
+        },
+        {
+          "label": "chain",
+          "value": "5 certificates, site certificate first"
+        },
+        {
+          "label": "issued to",
+          "value": "www.hoelee.com"
+        },
+        {
+          "label": "issued by",
+          "value": "YE2, Let's Encrypt"
+        },
+        {
+          "label": "valid until",
+          "value": "2027-02-14T21:58:39.000Z"
+        },
+        {
+          "label": "days left",
+          "value": "44"
+        },
+        {
+          "label": "names on certificate",
+          "value": "www.hoelee.com"
+        },
+        {
+          "label": "protocol",
+          "value": "TLSv1.3"
+        },
+        {
+          "label": "certificate at typed address",
+          "value": "issued to hoelee.com, valid until 2027-03-31",
+          "note": "hoelee.com, read before the redirect was followed"
+        },
+        {
+          "label": "redirects",
+          "value": "hoelee.com -> www.hoelee.com (2 requests)"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "tls_valid",
+          "message": "The certificate is valid and expires in 44 days."
+        },
+        {
+          "level": "ok",
+          "code": "tls_name_match",
+          "message": "The certificate covers www.hoelee.com."
+        },
+        {
+          "level": "ok",
+          "code": "tls_redirect_typed_ok",
+          "message": "The address you typed (hoelee.com) redirects to www.hoelee.com, and its own certificate is also valid."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "http",
+      "state": "ok",
+      "summary": "The page loads over HTTPS and nothing needs fixing.",
+      "findings": [
+        {
+          "level": "info",
+          "code": "csp_missing",
+          "message": "Content-Security-Policy is not set — optional hardening not present.",
+          "fix": "Start with default-src 'self' and widen only where a third-party script is genuinely needed."
+        },
+        {
+          "level": "info",
+          "code": "x_content_type_options_missing",
+          "message": "X-Content-Type-Options is not set — optional hardening not present.",
+          "fix": "X-Content-Type-Options: nosniff"
+        },
+        {
+          "level": "info",
+          "code": "frame_ancestors_missing",
+          "message": "X-Frame-Options / frame-ancestors is not set — optional hardening not present.",
+          "fix": "X-Frame-Options: DENY (or Content-Security-Policy: frame-ancestors 'none')"
+        },
+        {
+          "level": "info",
+          "code": "referrer_policy_missing",
+          "message": "Referrer-Policy is not set — optional hardening not present.",
+          "fix": "Referrer-Policy: strict-origin-when-cross-origin"
+        },
+        {
+          "level": "info",
+          "code": "permissions_policy_missing",
+          "message": "Permissions-Policy is not set — optional hardening not present.",
+          "fix": "Permissions-Policy: camera=(), microphone=(), geolocation=()"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "hop 1",
+          "value": "301 https://hoelee.com/ → https://www.hoelee.com/"
+        },
+        {
+          "label": "hop 2",
+          "value": "200 https://www.hoelee.com/"
+        },
+        {
+          "label": "final address",
+          "value": "https://www.hoelee.com/"
+        },
+        {
+          "label": "requests",
+          "value": "2 (1 redirect)"
+        },
+        {
+          "label": "og:image check",
+          "value": "200 image/png, 136 KB"
+        },
+        {
+          "label": "preview title",
+          "value": "Mr Hoelee — Senior Full-Stack, DevOps & AI Systems Engineer"
+        },
+        {
+          "label": "preview image",
+          "value": "https://www.hoelee.com/og-default.png"
+        },
+        {
+          "label": "favicon",
+          "value": "https://www.hoelee.com/favicon.ico"
+        }
+      ],
+      "preview": {
+        "title": "Mr Hoelee — Senior Full-Stack, DevOps & AI Systems Engineer",
+        "description": "Senior Full-Stack & Systems Engineer (10+ yrs, GMT+8 Remote). Architecting Java/PHP core systems, 162-container self-hosted infrastructure, and MCP AI Agents.",
+        "image": "https://www.hoelee.com/og-default.png",
+        "siteName": "Mr Hoelee",
+        "hasImage": true,
+        "imageIsAbsolute": true,
+        "favicon": "https://www.hoelee.com/favicon.ico",
+        "imageDeclared": true,
+        "imageProbe": {
+          "checked": true,
+          "status": 200,
+          "type": "image/png",
+          "bytes": 139548,
+          "bytesAtLeast": null,
+          "truncated": false,
+          "problem": null,
+          "reason": "the image answered 200 as image/png, 136 KB"
+        }
+      },
+      "redirects": {
+        "count": 1,
+        "finalUrl": "https://www.hoelee.com/",
+        "hops": [
+          {
+            "url": "https://hoelee.com/",
+            "status": 301,
+            "location": "https://www.hoelee.com/"
+          },
+          {
+            "url": "https://www.hoelee.com/",
+            "status": 200,
+            "location": null
+          }
+        ]
+      },
+      "analysedAt": "2027-01-01T12:00:00.000Z",
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "host-shape",
+      "state": "ok",
+      "summary": "Typing hoelee.com or www.hoelee.com both land on the same page, so a shared link works however a customer types it.",
+      "evidence": [
+        {
+          "label": "https://hoelee.com/",
+          "value": "https://www.hoelee.com/ (301, after a redirect)"
+        },
+        {
+          "label": "https://www.hoelee.com/",
+          "value": "https://www.hoelee.com/ (200)"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "host_forms_converge",
+          "message": "hoelee.com and www.hoelee.com both end on https://www.hoelee.com/."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "hardening",
+      "state": "ok",
+      "summary": "Checked how this page is served: the page arrives compressed; no CAA record is published (not a fault); no cookies were set; it does not advertise its software version.",
+      "evidence": [
+        {
+          "label": "address",
+          "value": "https://www.hoelee.com/"
+        },
+        {
+          "label": "page",
+          "value": "200 https://www.hoelee.com/ (40.6 KB received)"
+        },
+        {
+          "label": "redirects",
+          "value": "1 followed"
+        },
+        {
+          "label": "compression",
+          "value": "gzip — 40.6 KB on the wire instead of 122.6 KB (about 67% smaller)"
+        },
+        {
+          "label": "CAA",
+          "value": "none published"
+        },
+        {
+          "label": "cookies",
+          "value": "none set on this response"
+        },
+        {
+          "label": "version banner",
+          "value": "none"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "hardening_compression_on",
+          "message": "The page arrives gzip-compressed: 40.6 KB on the wire instead of 122.6 KB, about 67% smaller."
+        },
+        {
+          "level": "info",
+          "code": "hardening_caa_absent",
+          "message": "No CAA record is published for this domain, which means any certificate authority may issue for it — not a fault, just no lock on the door.",
+          "fix": "Optional: add a CAA record naming the CA that issues your certificate."
+        },
+        {
+          "level": "info",
+          "code": "hardening_cookies_none",
+          "message": "This response set no cookies, so there was nothing to check here."
+        },
+        {
+          "level": "ok",
+          "code": "hardening_no_version_banner",
+          "message": "The server does not advertise its software version in the response headers."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    }
+  ],
+  "httpResult": {
+    "id": "http",
+    "state": "ok",
+    "summary": "The page loads over HTTPS and nothing needs fixing.",
+    "findings": [
+      {
+        "level": "info",
+        "code": "csp_missing",
+        "message": "Content-Security-Policy is not set — optional hardening not present.",
+        "fix": "Start with default-src 'self' and widen only where a third-party script is genuinely needed."
+      },
+      {
+        "level": "info",
+        "code": "x_content_type_options_missing",
+        "message": "X-Content-Type-Options is not set — optional hardening not present.",
+        "fix": "X-Content-Type-Options: nosniff"
+      },
+      {
+        "level": "info",
+        "code": "frame_ancestors_missing",
+        "message": "X-Frame-Options / frame-ancestors is not set — optional hardening not present.",
+        "fix": "X-Frame-Options: DENY (or Content-Security-Policy: frame-ancestors 'none')"
+      },
+      {
+        "level": "info",
+        "code": "referrer_policy_missing",
+        "message": "Referrer-Policy is not set — optional hardening not present.",
+        "fix": "Referrer-Policy: strict-origin-when-cross-origin"
+      },
+      {
+        "level": "info",
+        "code": "permissions_policy_missing",
+        "message": "Permissions-Policy is not set — optional hardening not present.",
+        "fix": "Permissions-Policy: camera=(), microphone=(), geolocation=()"
+      }
+    ],
+    "evidence": [
+      {
+        "label": "hop 1",
+        "value": "301 https://hoelee.com/ → https://www.hoelee.com/"
+      },
+      {
+        "label": "hop 2",
+        "value": "200 https://www.hoelee.com/"
+      },
+      {
+        "label": "final address",
+        "value": "https://www.hoelee.com/"
+      },
+      {
+        "label": "requests",
+        "value": "2 (1 redirect)"
+      },
+      {
+        "label": "og:image check",
+        "value": "200 image/png, 136 KB"
+      },
+      {
+        "label": "preview title",
+        "value": "Mr Hoelee — Senior Full-Stack, DevOps & AI Systems Engineer"
+      },
+      {
+        "label": "preview image",
+        "value": "https://www.hoelee.com/og-default.png"
+      },
+      {
+        "label": "favicon",
+        "value": "https://www.hoelee.com/favicon.ico"
+      }
+    ],
+    "preview": {
+      "title": "Mr Hoelee — Senior Full-Stack, DevOps & AI Systems Engineer",
+      "description": "Senior Full-Stack & Systems Engineer (10+ yrs, GMT+8 Remote). Architecting Java/PHP core systems, 162-container self-hosted infrastructure, and MCP AI Agents.",
+      "image": "https://www.hoelee.com/og-default.png",
+      "siteName": "Mr Hoelee",
+      "hasImage": true,
+      "imageIsAbsolute": true,
+      "favicon": "https://www.hoelee.com/favicon.ico",
+      "imageDeclared": true,
+      "imageProbe": {
+        "checked": true,
+        "status": 200,
+        "type": "image/png",
+        "bytes": 139548,
+        "bytesAtLeast": null,
+        "truncated": false,
+        "problem": null,
+        "reason": "the image answered 200 as image/png, 136 KB"
+      }
+    },
+    "redirects": {
+      "count": 1,
+      "finalUrl": "https://www.hoelee.com/",
+      "hops": [
+        {
+          "url": "https://hoelee.com/",
+          "status": 301,
+          "location": "https://www.hoelee.com/"
+        },
+        {
+          "url": "https://www.hoelee.com/",
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    "analysedAt": "2027-01-01T12:00:00.000Z",
+    "checkedAt": "2027-01-01T12:00:00.000Z",
+    "fromCache": false,
+    "ms": 10
+  }
+}

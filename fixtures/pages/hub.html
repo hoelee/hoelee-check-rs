@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-MY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoelee Check — free domain, certificate and email check for Malaysian businesses</title>
+<meta name="description" content="Check the certificate, the SPF/DKIM/DMARC records and the WhatsApp link preview of any Malaysian business domain. Free, no account, nothing uploaded, results you can share.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.hoelee.com/check/">
+<link rel="stylesheet" href="/check/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hoelee Check — free domain, certificate and email check for Malaysian businesses">
+<meta property="og:description" content="Check the certificate, the SPF/DKIM/DMARC records and the WhatsApp link preview of any Malaysian business domain. Free, no account, nothing uploaded, results you can share.">
+<meta property="og:url" content="https://www.hoelee.com/check/">
+<meta property="og:image" content="https://www.hoelee.com/check/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hoelee domain check: certificate, email records, WhatsApp card, www and registry in one pass">
+<meta name="twitter:card" content="summary_large_image">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/check/">Hoelee Check <span>by Hoelee Enterprise</span></a>
+  <nav><a href="/check/spf-dkim-dmarc/">Email</a><a href="/check/ssl/">Certificate</a><a href="/check/headers/">Redirects &amp; headers</a><a href="/check/about/">How this works</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Check your domain the way a customer meets it</h1>
+<p class="lede">Seven things decide whether a Malaysian business looks real online: the padlock that
+expires without warning, the email settings that let anyone spoof your address, the records that
+stop mail being downgraded on the way, the link preview your customer sees when you send them a
+WhatsApp, whether the address works both with and without www, who actually holds the domain, the
+mail and the hosting, and whether the page is served with compression, cookie flags and a version
+banner. This service reads all seven from the public internet, in a few seconds.</p>
+
+<form class="check" method="get" action="/check/">
+  <label class="sr" for="d" hidden>Domain name</label>
+  <input id="d" name="d" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+         placeholder="yourbusiness.com.my" value="" required>
+  <button type="submit">Run all seven checks</button>
+</form>
+<p class="faint">Enter the domain you send email from and put on your name card. Nothing is installed,
+nothing is uploaded, and no account is needed.</p>
+
+<h2>What a customer&rsquo;s phone settles before it trusts your link</h2>
+<div class="trust-flow">
+  <div class="node"><span class="step">01</span><h3>Registry</h3><p>The domain is registered, paid for and not on hold.</p></div>
+  <div class="node"><span class="step">02</span><h3>Redirects</h3><p>With and without www both land on the same live page.</p></div>
+  <div class="node"><span class="step">03</span><h3>HTTPS &amp; SSL</h3><p>The certificate is valid at the address a visitor actually reaches.</p></div>
+  <div class="node"><span class="step">04</span><h3>Mail &amp; preview</h3><p>Mail records hold, and the chat card shows your real image and title.</p></div>
+</div>
+<p class="faint">All four are public records and public responses. That is why this needs no login, installs
+nothing, and can be re-run by anyone you send the report to.</p>
+
+<div class="grid" style="margin-top:28px">
+  <div class="card">
+    <h3><a href="/check/ssl/">Certificate &amp; HTTPS</a></h3>
+    <p class="muted">When the padlock expires, Chrome shows a full-page warning and every customer
+    turns back. We read the live certificate off the same connection a browser would make.</p>
+  </div>
+  <div class="card">
+    <h3><a href="/check/spf-dkim-dmarc/">Email: SPF, DKIM, DMARC</a></h3>
+    <p class="muted">Without these, anyone can send mail that claims to be from your address — and
+    your own invoices start landing in spam.</p>
+  </div>
+  <div class="card">
+    <h3><a href="/check/headers/">Redirects, headers &amp; link preview</a></h3>
+    <p class="muted">We follow the redirect chain a visitor follows, then draw the card WhatsApp will
+    show when someone pastes your link into a chat.</p>
+  </div>
+  <div class="card">
+    <h3>With and without www</h3>
+    <p class="muted">Both forms of your address are requested. If they end on different pages, a link
+    you share on WhatsApp opens the wrong one for half the people who tap it.</p>
+  </div>
+  <div class="card">
+    <h3>Mail transport: MTA-STS, TLS reports, BIMI</h3>
+    <p class="muted">SPF and DMARC say who may send as you. These three say the mail cannot be
+    downgraded in transit, that you hear about failures, and that your logo can appear in the inbox.</p>
+  </div>
+  <div class="card">
+    <h3>Compression, CAA, cookies, version banners</h3>
+    <p class="muted">Four small facts about how the page is served: whether it arrives compressed,
+    which authorities may issue a certificate, whether cookies are locked down, and whether the
+    server is advertising its own version.</p>
+  </div>
+  <div class="card">
+    <h3>Who holds the keys</h3>
+    <p class="muted">Registrar and expiry date from the registry, who runs your mail, where the site
+    sits and how many nameservers hold it up — the facts a business owner is usually paying somebody
+    else to remember.</p>
+  </div>
+</div>
+
+<h2>What this is not</h2>
+<p>It is not a security audit, not a penetration test, and not a guarantee about where your email
+lands. It answers seven narrow questions with evidence you can see, and it says
+<strong>skipped</strong> — not <strong>broken</strong> — when a site's firewall refuses to talk to a
+machine. <a href="/check/about/">Exactly what it queries is written down here.</a></p>
+
+<p class="faint">More browser-based utilities that never upload your data — CSV, WhatsApp links, email
+headers: <a href="https://tools.hoelee.com/">tools.hoelee.com</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  <p>Built and hosted by <a href="https://www.hoelee.com/">Hoelee Enterprise</a>, Perak, Malaysia.
+  No trackers, no cookies, no account. Every check reads only what the public internet can already see.</p>
+  <p><a href="/check/about/">What this service queries, and what it refuses to do</a></p>
+</div></footer>
+</body>
+</html>

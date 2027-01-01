@@ -16,7 +16,7 @@
 use std::collections::{BTreeMap, HashSet};
 use std::time::{Duration, Instant};
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use url::Url;
 
 use crate::model::{CheckOutput, Evidence, Finding, Level, State};
@@ -456,7 +456,7 @@ fn clean(value: &str) -> Option<String> {
 
 // --- the WhatsApp-style card -------------------------------------------------------------------
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Preview {
     pub title: Option<String>,
@@ -571,7 +571,7 @@ fn content_type_of(headers: &Headers) -> Option<String> {
 }
 
 /// The result of one `probePreviewImage()` call (`checked`, status, type …).
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ImageProbe {
     pub checked: bool,
@@ -1179,7 +1179,7 @@ pub struct HttpAnalysis {
     pub redirects: Redirects,
 }
 
-#[derive(Debug, Clone, Serialize, PartialEq, Eq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct Redirects {
     pub count: usize,
@@ -1187,7 +1187,7 @@ pub struct Redirects {
     pub hops: Vec<RedirectHop>,
 }
 
-#[derive(Debug, Clone, Serialize, PartialEq, Eq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct RedirectHop {
     pub url: String,
     pub status: u16,
@@ -1577,9 +1577,25 @@ fn output(analysis: HttpAnalysis) -> CheckOutput {
     }
 }
 
+/// The two `http` fields the report page reads that are deliberately **not** part of the frozen
+/// `CheckResult` wire contract: `preview` (the WhatsApp card) and `redirects` (the hop list).
+/// Mirrors the oracle envelope: both keys are present on the success and `too_many_redirects`
+/// branches, and absent on the catch-all failure branch (`None` + `skip_serializing_if`).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct HttpExtras {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preview: Option<Preview>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub redirects: Option<Redirects>,
+}
+
 /// The check entry point: one redirect-following fetch, one guarded HEAD at the declared og:image,
-/// then the pure analyser.
-pub async fn check_http<C: Connector + ?Sized>(input: &str, connector: &C) -> CheckOutput {
+/// then the pure analyser. Returns the contract `CheckOutput` plus the page-only [`HttpExtras`].
+pub async fn check_http_with_extras<C: Connector + ?Sized>(
+    input: &str,
+    connector: &C,
+) -> (CheckOutput, HttpExtras) {
     match connector
         .fetch_following(input, &FollowSpec::default())
         .await
@@ -1598,39 +1614,57 @@ pub async fn check_http<C: Connector + ?Sized>(input: &str, connector: &C) -> Ch
                     .as_ref()
                     .map(|preview| preview.has_image)
                     .unwrap_or(false);
-            if !wants_probe {
-                return output(first);
-            }
-            let image_url = first
-                .preview
-                .as_ref()
-                .and_then(|preview| preview.image.clone())
-                .expect("has_image implies an image url");
-            let probe = probe_preview_image(&image_url, connector).await;
-            let second = analyse_http(
-                &result.hops,
-                Some(&result.response),
-                result.body(),
-                result.truncated(),
-                Some(&probe),
-            );
-            output(second)
+            let analysis = if !wants_probe {
+                first
+            } else {
+                let image_url = first
+                    .preview
+                    .as_ref()
+                    .and_then(|preview| preview.image.clone())
+                    .expect("has_image implies an image url");
+                let probe = probe_preview_image(&image_url, connector).await;
+                analyse_http(
+                    &result.hops,
+                    Some(&result.response),
+                    result.body(),
+                    result.truncated(),
+                    Some(&probe),
+                )
+            };
+            let extras = HttpExtras {
+                preview: analysis.preview.clone(),
+                redirects: Some(analysis.redirects.clone()),
+            };
+            (output(analysis), extras)
         }
         Err(err) => {
             // A chain that ran past the redirect cap still has hops worth showing, and is a real
             // fault.
             if err.code_str() == "too_many_redirects" && !err.hops().is_empty() {
                 let analysis = analyse_http(err.hops(), err.final_response(), "", false, None);
-                let mut output = output(analysis);
+                let mut output = output(analysis.clone());
                 output.state = State::Fail;
-                return output;
+                let extras = HttpExtras {
+                    preview: None,
+                    redirects: Some(analysis.redirects),
+                };
+                return (output, extras);
             }
-            CheckOutput {
-                state: State::NotEvaluated,
-                summary: describe_fetch_error(&err),
-                evidence: vec![Evidence::new("address", input)],
-                findings: Vec::new(),
-            }
+            (
+                CheckOutput {
+                    state: State::NotEvaluated,
+                    summary: describe_fetch_error(&err),
+                    evidence: vec![Evidence::new("address", input)],
+                    findings: Vec::new(),
+                },
+                HttpExtras::default(),
+            )
         }
     }
+}
+
+/// The check entry point used by the golden replays: [`check_http_with_extras`] minus the page-only
+/// extras.
+pub async fn check_http<C: Connector + ?Sized>(input: &str, connector: &C) -> CheckOutput {
+    check_http_with_extras(input, connector).await.0
 }

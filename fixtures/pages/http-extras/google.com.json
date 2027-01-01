@@ -1,0 +1,30 @@
+{
+  "hasPreview": true,
+  "hasRedirects": true,
+  "preview": {
+    "title": "Google",
+    "description": null,
+    "image": null,
+    "siteName": "www.google.com",
+    "hasImage": false,
+    "imageIsAbsolute": false,
+    "favicon": null,
+    "imageDeclared": false
+  },
+  "redirects": {
+    "count": 1,
+    "finalUrl": "https://www.google.com/",
+    "hops": [
+      {
+        "url": "https://google.com/",
+        "status": 301,
+        "location": "https://www.google.com/"
+      },
+      {
+        "url": "https://www.google.com/",
+        "status": 200,
+        "location": null
+      }
+    ]
+  }
+}

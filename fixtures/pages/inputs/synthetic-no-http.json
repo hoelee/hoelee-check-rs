@@ -1,0 +1,17 @@
+{
+  "host": "example.test",
+  "checkedAt": "2027-01-01T12:00:00.000Z",
+  "results": [
+    {
+      "id": "tls",
+      "state": "fail",
+      "summary": "Certificate has expired.",
+      "evidence": [],
+      "findings": [],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    }
+  ],
+  "httpResult": null
+}

@@ -1,0 +1,4 @@
+{
+  "badInput": "127.0.0.1",
+  "badMessage": "Enter a domain name, not an IP address."
+}

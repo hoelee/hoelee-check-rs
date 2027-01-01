@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-MY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>http.badssl.com — certificate, email, link preview, www and domain ownership report</title>
+<meta name="description" content="Certificate, email authentication, link preview, www consistency and domain ownership for http.badssl.com.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://www.hoelee.com/check/report/http.badssl.com">
+<link rel="stylesheet" href="/check/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="http.badssl.com — certificate, email, link preview, www and domain ownership report">
+<meta property="og:description" content="Certificate, email authentication, link preview, www consistency and domain ownership for http.badssl.com.">
+<meta property="og:url" content="https://www.hoelee.com/check/report/http.badssl.com">
+<meta property="og:image" content="https://www.hoelee.com/check/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hoelee domain check: certificate, email records, WhatsApp card, www and registry in one pass">
+<meta name="twitter:card" content="summary_large_image">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/check/">Hoelee Check <span>by Hoelee Enterprise</span></a>
+  <nav><a href="/check/spf-dkim-dmarc/">Email</a><a href="/check/ssl/">Certificate</a><a href="/check/headers/">Redirects &amp; headers</a><a href="/check/about/">How this works</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<p class="faint"><a href="/check/">Hoelee Check</a> · report for</p>
+<h1>http.badssl.com</h1>
+<div class="summary">
+  <div>
+    <p class="lede" style="margin-bottom:6px">1 thing broken, 1 worth a look.</p>
+    <div class="counts"><span class="badge ok">5 verified</span><span class="badge warn">1 to look at</span><span class="badge fail">1 broken</span><span class="badge neutral">1 skipped by firewall</span></div>
+    <p class="faint" style="margin-top:10px">Checked Fri, 01 Jan 2027 12:00:00 GMT · served from a short-lived cache.
+    Re-run for a fresh look: <a href="/check/report/http.badssl.com?fresh=1">recheck now</a></p>
+  </div>
+</div>
+
+<section class="card">
+  <div class="check-head"><h2>What your customer sees</h2><span class="badge warn">Attention</span></div>
+  <p class="muted">Paste your link into a WhatsApp chat and this is the card that appears. No image,
+  no description, or a generic title makes a real business look like a forwarded scam.</p>
+  <div class="wa">
+  <div class="wa-label">How your link looks in WhatsApp</div>
+  <div class="wa-img">No preview image found</div>
+  <div class="wa-title">http.badssl.com</div>
+  <div class="wa-desc">No description found — WhatsApp will show the bare link.</div>
+  <div class="wa-url">HTTP.BADSSL.COM</div>
+</div>
+  
+</section>
+
+
+<section class="card" id="tls"><div class="check-head"><h2>Certificate &amp; HTTPS</h2><span class="badge ok">OK</span></div>
+<p class="muted">The certificate for http.badssl.com is valid, covers the name, and expires in 59 days.</p>
+
+<ul class="findings"><li class="ok">The certificate is valid and expires in 59 days.</li><li class="ok">The certificate covers http.badssl.com.</li><li class="info">The redirect to http.badssl.com could not be followed (the connection failed), so the certificate there was not checked. The verdict above is for http.badssl.com only.</li></ul>
+<details class="raw"><summary>What the check saw</summary><table class="evidence"><tr><th scope="row">checked at</th><td><span class="mono">https://http.badssl.com</span></td></tr><tr><th scope="row">chain</th><td><span class="mono">4 certificates, site certificate first</span></td></tr><tr><th scope="row">issued to</th><td><span class="mono">*.badssl.com</span></td></tr><tr><th scope="row">issued by</th><td><span class="mono">YR2, Let&#39;s Encrypt</span></td></tr><tr><th scope="row">valid until</th><td><span class="mono">2027-03-01T20:02:52.000Z</span></td></tr><tr><th scope="row">days left</th><td><span class="mono">59</span></td></tr><tr><th scope="row">names on certificate</th><td><span class="mono">*.badssl.com, badssl.com</span></td></tr><tr><th scope="row">protocol</th><td><span class="mono">TLSv1.2</span></td></tr><tr><th scope="row">cipher</th><td><span class="mono">ECDHE-RSA-AES128-GCM-SHA256</span></td></tr><tr><th scope="row">address</th><td><span class="mono">104.154.89.105</span></td></tr><tr><th scope="row">redirects</th><td><span class="mono">none</span></td></tr></table></details></section>
+<section class="card" id="mail"><div class="check-head"><h2>Email: SPF, DKIM, DMARC</h2><span class="badge ok">OK</span></div>
+<p class="muted">This host does not send or receive email of its own. Email for badssl.com is what matters — check badssl.com.</p>
+
+<ul class="findings"><li class="info">http.badssl.com publishes no mail servers and no email records, which is normal for a subdomain that only hosts a website or an app.<span class="fix">Check badssl.com for SPF, DKIM and DMARC — that is the domain your mail is actually sent from.</span></li></ul>
+<details class="raw"><summary>What the check saw</summary><table class="evidence"><tr><th scope="row">SPF record</th><td><span class="mono">none</span></td></tr><tr><th scope="row">DMARC record</th><td><span class="mono">none</span></td></tr><tr><th scope="row">DKIM key</th><td><span class="mono">none of 13 selectors</span></td></tr><tr><th scope="row">MX records</th><td><span class="mono">none</span></td></tr></table></details></section>
+<section class="card" id="mail-transport"><div class="check-head"><h2>Mail transport: MTA-STS, TLS reports, BIMI</h2><span class="badge ok">OK</span></div>
+<p class="muted">This host does not send or receive email of its own, so MTA-STS, TLS-RPT and BIMI for badssl.com are what matter — check badssl.com.</p>
+
+<ul class="findings"><li class="info">http.badssl.com publishes no MTA-STS, TLS-RPT or BIMI record, which is normal for a subdomain that only hosts a website or an app.<span class="fix">Check badssl.com: that is the domain your mail is actually sent from.</span></li></ul>
+<details class="raw"><summary>What the check saw</summary><table class="evidence"><tr><th scope="row">MTA-STS record</th><td><span class="mono">none</span></td></tr><tr><th scope="row">TLS-RPT record</th><td><span class="mono">none</span></td></tr><tr><th scope="row">BIMI record</th><td><span class="mono">none</span></td></tr><tr><th scope="row">DMARC policy</th><td><span class="mono">none</span><div class="faint">read only to judge whether BIMI counts</div></td></tr></table></details></section>
+<section class="card" id="http"><div class="check-head"><h2>Redirects, headers &amp; preview</h2><span class="badge fail">Broken</span></div>
+<p class="muted">The chain goes back to plain http at http://http.badssl.com/ — everything after that point travels unencrypted and can be read on the network.</p>
+
+<ul class="findings"><li class="fail">The chain goes back to plain http at http://http.badssl.com/ — everything after that point travels unencrypted and can be read on the network.<span class="fix">Make the https address the last hop; never redirect an https URL back to http.</span></li><li class="info">Content-Security-Policy is not set — optional hardening not present.<span class="fix">Start with default-src &#39;self&#39; and widen only where a third-party script is genuinely needed.</span></li><li class="info">X-Content-Type-Options is not set — optional hardening not present.<span class="fix">X-Content-Type-Options: nosniff</span></li><li class="info">X-Frame-Options / frame-ancestors is not set — optional hardening not present.<span class="fix">X-Frame-Options: DENY (or Content-Security-Policy: frame-ancestors &#39;none&#39;)</span></li><li class="info">Referrer-Policy is not set — optional hardening not present.<span class="fix">Referrer-Policy: strict-origin-when-cross-origin</span></li><li class="info">Permissions-Policy is not set — optional hardening not present.<span class="fix">Permissions-Policy: camera=(), microphone=(), geolocation=()</span></li><li class="info">The Server header reports the exact version (nginx/1.10.3 (Ubuntu)). That tells an attacker which exploit to try — trim it to the product name.<span class="fix">server_tokens off (nginx) / ServerTokens Prod (Apache) / remove the header at the CDN.</span></li><li class="warn">There is no og:image, so a link to this page shows a blank card in WhatsApp, Telegram and Facebook.<span class="fix">Add &lt;meta property=&quot;og:image&quot; content=&quot;https://…/card.png&quot;&gt; — 1200×630 works everywhere.</span></li></ul>
+<details class="raw"><summary>What the check saw</summary><table class="evidence"><tr><th scope="row">hop 1</th><td><span class="mono">301 https://http.badssl.com/ → http://http.badssl.com/</span></td></tr><tr><th scope="row">hop 2</th><td><span class="mono">200 http://http.badssl.com/</span></td></tr><tr><th scope="row">final address</th><td><span class="mono">http://http.badssl.com/</span></td></tr><tr><th scope="row">requests</th><td><span class="mono">2 (1 redirect)</span></td></tr><tr><th scope="row">preview title</th><td><span class="mono">http.badssl.com</span></td></tr><tr><th scope="row">favicon</th><td><span class="mono">http://http.badssl.com/icons/favicon-red.ico</span></td></tr></table></details></section>
+<section class="card" id="host-shape"><div class="check-head"><h2>With and without www</h2><span class="badge warn">Attention</span></div>
+<p class="muted">http.badssl.com ends on http://http.badssl.com/ but badssl.com ends on https://badssl.com/, so the same site has two addresses and a shared link can land on the wrong one.</p>
+
+<ul class="findings"><li class="warn">http.badssl.com answers on http://http.badssl.com/ but not on https, so the page a customer gets is not encrypted.<span class="fix">Serve the site on https and send every http request to the https address with a permanent (301) redirect.</span></li><li class="warn">http.badssl.com ends on http://http.badssl.com/ but badssl.com ends on https://badssl.com/, so the same site has two addresses.<span class="fix">Redirect one form to the other with a permanent (301) redirect so both land on the same page.</span></li></ul>
+<details class="raw"><summary>What the check saw</summary><table class="evidence"><tr><th scope="row">https://http.badssl.com/</th><td><span class="mono">http://http.badssl.com/ (200, after a redirect)</span></td></tr><tr><th scope="row">https://badssl.com/</th><td><span class="mono">https://badssl.com/ (200)</span></td></tr></table></details></section>
+<section class="card" id="hardening"><div class="check-head"><h2>How the page is served: compression, CAA, cookies, banners</h2><span class="badge neutral">Skipped — not a fault</span></div>
+<p class="muted">The page could not be loaded, so nothing was judged about how it is served.</p>
+
+
+<details class="raw"><summary>What the check saw</summary><table class="evidence"><tr><th scope="row">address</th><td><span class="mono">https://http.badssl.com/</span></td></tr><tr><th scope="row">reason</th><td><span class="mono">request_failed</span></td></tr></table></details></section>
+
+<div class="card">
+  <h3>Want this fixed rather than explained?</h3>
+  <p class="muted">Hoelee Enterprise is a one-person studio in Perak that looks after Malaysian business
+  websites and business email. If a check above is red and you would rather someone just did it,
+  <a href="https://www.hoelee.com/">have a look at what we do</a> or write to
+  <a href="mailto:me@hoelee.com">me@hoelee.com</a>.</p>
+</div>
+
+<p class="faint">Run a <a href="/check/">new domain check</a> ·
+<a href="https://www.hoelee.com/">see the client work</a>.</p>
+
+<p class="faint">This report is not an audit and not a guarantee. It reads what the public internet
+can already see, once, from one machine in Malaysia.
+<a href="/check/about/">What that means.</a></p>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  <p>Built and hosted by <a href="https://www.hoelee.com/">Hoelee Enterprise</a>, Perak, Malaysia.
+  No trackers, no cookies, no account. Every check reads only what the public internet can already see.</p>
+  <p><a href="/check/about/">What this service queries, and what it refuses to do</a></p>
+</div></footer>
+</body>
+</html>

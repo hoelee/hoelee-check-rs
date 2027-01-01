@@ -1,0 +1,40 @@
+{
+  "hasPreview": true,
+  "hasRedirects": true,
+  "preview": {
+    "title": "Digital Courses, Ebooks & Comic Libraries MY · DigiKedai",
+    "description": "Browse digital course bundles, ebook libraries, comics, and templates in Malaysia. One-time payment, no auto-renewal, and direct browser access.",
+    "image": "https://www.digikedai.com/og-en.jpg",
+    "siteName": "DigiKedai",
+    "hasImage": true,
+    "imageIsAbsolute": true,
+    "favicon": "https://www.digikedai.com/favicon.ico",
+    "imageDeclared": true,
+    "imageProbe": {
+      "checked": true,
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 191508,
+      "bytesAtLeast": null,
+      "truncated": false,
+      "problem": null,
+      "reason": "the image answered 200 as image/jpeg, 187 KB"
+    }
+  },
+  "redirects": {
+    "count": 1,
+    "finalUrl": "https://www.digikedai.com/",
+    "hops": [
+      {
+        "url": "https://digikedai.com/",
+        "status": 301,
+        "location": "https://www.digikedai.com/"
+      },
+      {
+        "url": "https://www.digikedai.com/",
+        "status": 200,
+        "location": null
+      }
+    ]
+  }
+}

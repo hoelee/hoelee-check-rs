@@ -1,0 +1,504 @@
+{
+  "host": "microsoft.com",
+  "checkedAt": "2027-01-01T12:00:00.000Z",
+  "results": [
+    {
+      "id": "mail-auth",
+      "state": "ok",
+      "summary": "Mail can be delivered, and only your own servers can send as your domain.",
+      "evidence": [
+        {
+          "label": "SPF record",
+          "value": "v=spf1 include:_spf-a.microsoft.com include:_spf-b.microsoft.com include:_spf-ssg-a.msft.net include:_spf1-meo.microsoft.com -all"
+        },
+        {
+          "label": "SPF lookups",
+          "value": "6 of 10",
+          "note": "Counts include, a, mx, ptr, exists and redirect across the whole chain."
+        },
+        {
+          "label": "DMARC record",
+          "value": "v=DMARC1; p=reject; pct=100; rua=mailto:itex-rua@microsoft.com; ruf=mailto:itex-ruf@microsoft.com; fo=1"
+        },
+        {
+          "label": "DMARC policy",
+          "value": "p=reject",
+          "note": "pct=100, rua=mailto:itex-rua@microsoft.com"
+        },
+        {
+          "label": "DKIM key",
+          "value": "selector2",
+          "note": "Found among the 13 common selectors."
+        },
+        {
+          "label": "MX records",
+          "value": "10 microsoft-com.mail.protection.outlook.com"
+        },
+        {
+          "label": "MX address",
+          "value": "microsoft-com.mail.protection.outlook.com → 52.101.60.185",
+          "note": "4 addresses"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "spf_all_hardfail",
+          "message": "SPF ends in -all: servers you did not list are told to fail."
+        },
+        {
+          "level": "ok",
+          "code": "dmarc_reject",
+          "message": "DMARC is set to p=reject: failing mail is refused outright."
+        },
+        {
+          "level": "ok",
+          "code": "dkim_key_found",
+          "message": "A DKIM key is published at selector2."
+        },
+        {
+          "level": "ok",
+          "code": "mx_present",
+          "message": "1 mail server(s) listed, lowest priority tried first."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "mail-transport",
+      "state": "ok",
+      "summary": "The MTA-STS policy file says mode=enforce, so mail servers that support MTA-STS will not quietly fall back to plain text when delivering to microsoft.com.",
+      "evidence": [
+        {
+          "label": "MTA-STS record",
+          "value": "v=STSv1; id=20190225000000Z;",
+          "note": "id=20190225000000Z; this record only points at the policy file"
+        },
+        {
+          "label": "MTA-STS policy",
+          "value": "mode=enforce, max_age=604800",
+          "note": "mx: *.mail.protection.outlook.com"
+        },
+        {
+          "label": "TLS-RPT record",
+          "value": "https://tlsrpt.azurewebsites.net/report"
+        },
+        {
+          "label": "BIMI record",
+          "value": "none"
+        },
+        {
+          "label": "DMARC policy",
+          "value": "p=reject",
+          "note": "read only to judge whether BIMI counts"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "mta_sts_mode_enforce",
+          "message": "The policy file at https://mta-sts.microsoft.com/.well-known/mta-sts.txt says mode=enforce, so senders that support MTA-STS will not fall back to an unencrypted connection to your mail hosts."
+        },
+        {
+          "level": "ok",
+          "code": "tls_rpt_published",
+          "message": "TLS failure reports are sent to https://tlsrpt.azurewebsites.net/report, read from the _smtp._tls record."
+        },
+        {
+          "level": "info",
+          "code": "bimi_absent",
+          "message": "No BIMI record is published, so mail from your domain shows no logo in the inbox — optional, and only worth doing after DMARC is enforced.",
+          "fix": "After DMARC is at p=quarantine or p=reject, publish default._bimi.microsoft.com: v=BIMI1; l=https://<your logo>.svg"
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "tls",
+      "state": "warn",
+      "summary": "The certificate at www.microsoft.com expires within the month, so the page a visitor lands on still loads but needs fixing soon.",
+      "evidence": [
+        {
+          "label": "checked at",
+          "value": "https://www.microsoft.com/en-my"
+        },
+        {
+          "label": "typed address",
+          "value": "microsoft.com",
+          "note": "where the check started, before any redirect"
+        },
+        {
+          "label": "chain",
+          "value": "4 certificates, site certificate first"
+        },
+        {
+          "label": "issued to",
+          "value": "www.microsoft.com, Microsoft Corporation"
+        },
+        {
+          "label": "issued by",
+          "value": "Microsoft TLS G2 RSA CA OCSP 04, Microsoft Corporation"
+        },
+        {
+          "label": "valid until",
+          "value": "2027-01-17T19:55:21.000Z"
+        },
+        {
+          "label": "days left",
+          "value": "16"
+        },
+        {
+          "label": "names on certificate",
+          "value": "wwwqa.microsoft.com, www.microsoft.com, staticview.microsoft.com, i.s-microsoft.com, microsoft.com, c.s-microsoft.com, privacy.microsoft.com"
+        },
+        {
+          "label": "protocol",
+          "value": "TLSv1.3"
+        },
+        {
+          "label": "certificate at typed address",
+          "value": "issued to microsoft.com, Microsoft Corporation, valid until 2027-03-17",
+          "note": "microsoft.com, read before the redirect was followed"
+        },
+        {
+          "label": "redirects",
+          "value": "microsoft.com -> www.microsoft.com (3 requests)"
+        }
+      ],
+      "findings": [
+        {
+          "level": "warn",
+          "code": "tls_expiring",
+          "message": "The certificate expires in 16 days. Nothing is broken yet, but renewal is due within the month.",
+          "fix": "Check that auto-renewal is switched on."
+        },
+        {
+          "level": "ok",
+          "code": "tls_name_match",
+          "message": "The certificate covers www.microsoft.com."
+        },
+        {
+          "level": "ok",
+          "code": "tls_redirect_typed_ok",
+          "message": "The address you typed (microsoft.com) redirects to www.microsoft.com, and its own certificate is also valid."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "http",
+      "state": "warn",
+      "summary": "There is no og:image, so a link to this page shows a blank card in WhatsApp, Telegram and Facebook.",
+      "findings": [
+        {
+          "level": "info",
+          "code": "csp_missing",
+          "message": "Content-Security-Policy is not set — optional hardening not present.",
+          "fix": "Start with default-src 'self' and widen only where a third-party script is genuinely needed."
+        },
+        {
+          "level": "info",
+          "code": "x_content_type_options_missing",
+          "message": "X-Content-Type-Options is not set — optional hardening not present.",
+          "fix": "X-Content-Type-Options: nosniff"
+        },
+        {
+          "level": "info",
+          "code": "frame_ancestors_missing",
+          "message": "X-Frame-Options / frame-ancestors is not set — optional hardening not present.",
+          "fix": "X-Frame-Options: DENY (or Content-Security-Policy: frame-ancestors 'none')"
+        },
+        {
+          "level": "info",
+          "code": "referrer_policy_missing",
+          "message": "Referrer-Policy is not set — optional hardening not present.",
+          "fix": "Referrer-Policy: strict-origin-when-cross-origin"
+        },
+        {
+          "level": "info",
+          "code": "permissions_policy_missing",
+          "message": "Permissions-Policy is not set — optional hardening not present.",
+          "fix": "Permissions-Policy: camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "level": "warn",
+          "code": "og_image_missing",
+          "message": "There is no og:image, so a link to this page shows a blank card in WhatsApp, Telegram and Facebook.",
+          "fix": "Add <meta property=\"og:image\" content=\"https://…/card.png\"> — 1200×630 works everywhere."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "hop 1",
+          "value": "301 https://microsoft.com/ → https://www.microsoft.com/"
+        },
+        {
+          "label": "hop 2",
+          "value": "302 https://www.microsoft.com/ → https://www.microsoft.com/en-my"
+        },
+        {
+          "label": "hop 3",
+          "value": "200 https://www.microsoft.com/en-my"
+        },
+        {
+          "label": "final address",
+          "value": "https://www.microsoft.com/en-my"
+        },
+        {
+          "label": "requests",
+          "value": "3 (2 redirects)"
+        },
+        {
+          "label": "preview title",
+          "value": "Microsoft – AI, Cloud, Productivity, Computing, Gaming & Apps"
+        },
+        {
+          "label": "favicon",
+          "value": "https://www.microsoft.com/favicon.ico?v2"
+        }
+      ],
+      "preview": {
+        "title": "Microsoft – AI, Cloud, Productivity, Computing, Gaming & Apps",
+        "description": "Explore Microsoft products and services for your home or business. Shop Microsoft 365, Copilot, Teams, Xbox, Windows, Azure, Surface and more.",
+        "image": null,
+        "siteName": "www.microsoft.com",
+        "hasImage": false,
+        "imageIsAbsolute": false,
+        "favicon": "https://www.microsoft.com/favicon.ico?v2",
+        "imageDeclared": false
+      },
+      "redirects": {
+        "count": 2,
+        "finalUrl": "https://www.microsoft.com/en-my",
+        "hops": [
+          {
+            "url": "https://microsoft.com/",
+            "status": 301,
+            "location": "https://www.microsoft.com/"
+          },
+          {
+            "url": "https://www.microsoft.com/",
+            "status": 302,
+            "location": "https://www.microsoft.com/en-my"
+          },
+          {
+            "url": "https://www.microsoft.com/en-my",
+            "status": 200,
+            "location": null
+          }
+        ]
+      },
+      "analysedAt": "2027-01-01T12:00:00.000Z",
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "host-shape",
+      "state": "warn",
+      "summary": "microsoft.com ends on https://www.microsoft.com/ but www.microsoft.com ends on https://www.microsoft.com/en-my, so the same site has two addresses and a shared link can land on the wrong one.",
+      "evidence": [
+        {
+          "label": "https://microsoft.com/",
+          "value": "https://www.microsoft.com/ (301, after a redirect)"
+        },
+        {
+          "label": "https://www.microsoft.com/",
+          "value": "https://www.microsoft.com/en-my (200, after a redirect)"
+        }
+      ],
+      "findings": [
+        {
+          "level": "warn",
+          "code": "host_forms_split",
+          "message": "microsoft.com ends on https://www.microsoft.com/ but www.microsoft.com ends on https://www.microsoft.com/en-my, so the same site has two addresses.",
+          "fix": "Redirect one form to the other with a permanent (301) redirect so both land on the same page."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "hardening",
+      "state": "ok",
+      "summary": "Checked how this page is served: the page arrives uncompressed; no CAA record is published (not a fault); no cookies were set; it does not advertise its software version.",
+      "evidence": [
+        {
+          "label": "address",
+          "value": "https://www.microsoft.com/"
+        },
+        {
+          "label": "page",
+          "value": "302 https://www.microsoft.com/ (0 bytes received)"
+        },
+        {
+          "label": "redirects",
+          "value": "1 followed"
+        },
+        {
+          "label": "compression",
+          "value": "none in this response"
+        },
+        {
+          "label": "CAA",
+          "value": "none published"
+        },
+        {
+          "label": "cookies",
+          "value": "none set on this response"
+        },
+        {
+          "label": "version banner",
+          "value": "none"
+        }
+      ],
+      "findings": [
+        {
+          "level": "info",
+          "code": "hardening_compression_off",
+          "message": "The page was served uncompressed even though the request asked for it, so every visitor downloads the full HTML. Not a fault — a missed saving.",
+          "fix": "Turn on gzip or brotli for text/html at the server or CDN."
+        },
+        {
+          "level": "info",
+          "code": "hardening_caa_absent",
+          "message": "No CAA record is published for this domain, which means any certificate authority may issue for it — not a fault, just no lock on the door.",
+          "fix": "Optional: add a CAA record naming the CA that issues your certificate."
+        },
+        {
+          "level": "info",
+          "code": "hardening_cookies_none",
+          "message": "This response set no cookies, so there was nothing to check here."
+        },
+        {
+          "level": "ok",
+          "code": "hardening_no_version_banner",
+          "message": "The server does not advertise its software version in the response headers."
+        },
+        {
+          "level": "info",
+          "code": "hardening_redirect_chain",
+          "message": "The address redirects more than once, so these answers describe the first redirect rather than the final page."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    }
+  ],
+  "httpResult": {
+    "id": "http",
+    "state": "warn",
+    "summary": "There is no og:image, so a link to this page shows a blank card in WhatsApp, Telegram and Facebook.",
+    "findings": [
+      {
+        "level": "info",
+        "code": "csp_missing",
+        "message": "Content-Security-Policy is not set — optional hardening not present.",
+        "fix": "Start with default-src 'self' and widen only where a third-party script is genuinely needed."
+      },
+      {
+        "level": "info",
+        "code": "x_content_type_options_missing",
+        "message": "X-Content-Type-Options is not set — optional hardening not present.",
+        "fix": "X-Content-Type-Options: nosniff"
+      },
+      {
+        "level": "info",
+        "code": "frame_ancestors_missing",
+        "message": "X-Frame-Options / frame-ancestors is not set — optional hardening not present.",
+        "fix": "X-Frame-Options: DENY (or Content-Security-Policy: frame-ancestors 'none')"
+      },
+      {
+        "level": "info",
+        "code": "referrer_policy_missing",
+        "message": "Referrer-Policy is not set — optional hardening not present.",
+        "fix": "Referrer-Policy: strict-origin-when-cross-origin"
+      },
+      {
+        "level": "info",
+        "code": "permissions_policy_missing",
+        "message": "Permissions-Policy is not set — optional hardening not present.",
+        "fix": "Permissions-Policy: camera=(), microphone=(), geolocation=()"
+      },
+      {
+        "level": "warn",
+        "code": "og_image_missing",
+        "message": "There is no og:image, so a link to this page shows a blank card in WhatsApp, Telegram and Facebook.",
+        "fix": "Add <meta property=\"og:image\" content=\"https://…/card.png\"> — 1200×630 works everywhere."
+      }
+    ],
+    "evidence": [
+      {
+        "label": "hop 1",
+        "value": "301 https://microsoft.com/ → https://www.microsoft.com/"
+      },
+      {
+        "label": "hop 2",
+        "value": "302 https://www.microsoft.com/ → https://www.microsoft.com/en-my"
+      },
+      {
+        "label": "hop 3",
+        "value": "200 https://www.microsoft.com/en-my"
+      },
+      {
+        "label": "final address",
+        "value": "https://www.microsoft.com/en-my"
+      },
+      {
+        "label": "requests",
+        "value": "3 (2 redirects)"
+      },
+      {
+        "label": "preview title",
+        "value": "Microsoft – AI, Cloud, Productivity, Computing, Gaming & Apps"
+      },
+      {
+        "label": "favicon",
+        "value": "https://www.microsoft.com/favicon.ico?v2"
+      }
+    ],
+    "preview": {
+      "title": "Microsoft – AI, Cloud, Productivity, Computing, Gaming & Apps",
+      "description": "Explore Microsoft products and services for your home or business. Shop Microsoft 365, Copilot, Teams, Xbox, Windows, Azure, Surface and more.",
+      "image": null,
+      "siteName": "www.microsoft.com",
+      "hasImage": false,
+      "imageIsAbsolute": false,
+      "favicon": "https://www.microsoft.com/favicon.ico?v2",
+      "imageDeclared": false
+    },
+    "redirects": {
+      "count": 2,
+      "finalUrl": "https://www.microsoft.com/en-my",
+      "hops": [
+        {
+          "url": "https://microsoft.com/",
+          "status": 301,
+          "location": "https://www.microsoft.com/"
+        },
+        {
+          "url": "https://www.microsoft.com/",
+          "status": 302,
+          "location": "https://www.microsoft.com/en-my"
+        },
+        {
+          "url": "https://www.microsoft.com/en-my",
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    "analysedAt": "2027-01-01T12:00:00.000Z",
+    "checkedAt": "2027-01-01T12:00:00.000Z",
+    "fromCache": false,
+    "ms": 10
+  }
+}

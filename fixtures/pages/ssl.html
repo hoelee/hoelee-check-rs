@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-MY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSL certificate check for Malaysian websites — expiry, chain and wildcard match</title>
+<meta name="description" content="Read the live SSL certificate of any domain: days to expiry, issuer, chain and whether the name matches. Free, no account, nothing uploaded, and a firewall block is reported as skipped.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.hoelee.com/check/ssl/">
+<link rel="stylesheet" href="/check/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SSL certificate check for Malaysian websites — expiry, chain and wildcard match">
+<meta property="og:description" content="Read the live SSL certificate of any domain: days to expiry, issuer, chain and whether the name matches. Free, no account, nothing uploaded, and a firewall block is reported as skipped.">
+<meta property="og:url" content="https://www.hoelee.com/check/ssl/">
+<meta property="og:image" content="https://www.hoelee.com/check/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hoelee domain check: certificate, email records, WhatsApp card, www and registry in one pass">
+<meta name="twitter:card" content="summary_large_image">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/check/">Hoelee Check <span>by Hoelee Enterprise</span></a>
+  <nav><a href="/check/spf-dkim-dmarc/">Email</a><a href="/check/ssl/" aria-current="page">Certificate</a><a href="/check/headers/">Redirects &amp; headers</a><a href="/check/about/">How this works</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>SSL certificate check — will the padlock still be there next month?</h1>
+<p class="lede">Most Malaysian SME sites do not break because of an attack. They break because a free
+certificate expired quietly on a Sunday and cPanel AutoSSL did not renew it. This check reads the
+certificate your server is presenting right now and tells you how many days are left.</p>
+
+<form class="check" method="get" action="/check/ssl/">
+  <label class="sr" for="d" hidden>Domain name</label>
+  <input id="d" name="d" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+         placeholder="yourbusiness.com.my" value="" required>
+  <button type="submit">Check the certificate</button>
+</form>
+
+<h2>What the check reads</h2>
+<ul class="muted">
+  <li>The certificate the server actually presents on port 443 — not what a control panel claims.</li>
+  <li>Days until expiry, and the exact expiry date.</li>
+  <li>Whether the name you typed is listed in the certificate (including a wildcard match), because
+  a valid certificate for the wrong name is still a warning page.</li>
+  <li>The issuer, the chain, and the signature algorithm — SHA-1 certificates were deprecated years
+  ago and some Android devices refuse them outright.</li>
+</ul>
+
+<h2>What it cannot tell you</h2>
+<p>Whether the certificate is trusted on every old phone in Malaysia, and whether your host renews it
+automatically. It also cannot read a certificate that is only served on a port other than 443, and it
+cannot see a site behind a CDN that refuses automated visitors — in that case the result says
+<strong>skipped</strong>, and it does not pretend otherwise.</p>
+
+<h2>How to read the result</h2>
+<p class="muted"><strong>Looks right</strong> means the certificate is valid for this name with more
+than a month left. <strong>Needs attention</strong> means under 30 days — plenty of time, which is
+exactly why it is worth acting on now. <strong>Broken</strong> means expired, wrong name, or a chain
+that browsers do not accept: visitors are seeing a warning page today.</p>
+
+<h2>Frequently asked</h2>
+<h3>Is this the same as an SSL Labs grade?</h3>
+<p>No. A grade weighs cipher suites, protocol versions and dozens of other things. This answers a
+smaller question — is the certificate valid for this name, and when does it die — because that is the
+one that takes a small business offline.</p>
+<h3>Why does it say skipped?</h3>
+<p>The site's firewall or CDN refused an automated connection. Blocking bots is normal protection.
+We report it as skipped so nobody can screenshot our page and claim your site is unsafe.</p>
+<h3>How often should I check?</h3>
+<p>Once a month is enough for a certificate, or whenever a hosting bill changes. Set a reminder seven
+days before the expiry date shown.</p>
+<div class="card">
+  <h3>Want this fixed rather than explained?</h3>
+  <p class="muted">Hoelee Enterprise is a one-person studio in Perak that looks after Malaysian business
+  websites and business email. If a check above is red and you would rather someone just did it,
+  <a href="https://www.hoelee.com/">have a look at what we do</a> or write to
+  <a href="mailto:me@hoelee.com">me@hoelee.com</a>.</p>
+</div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  <p>Built and hosted by <a href="https://www.hoelee.com/">Hoelee Enterprise</a>, Perak, Malaysia.
+  No trackers, no cookies, no account. Every check reads only what the public internet can already see.</p>
+  <p><a href="/check/about/">What this service queries, and what it refuses to do</a></p>
+</div></footer>
+</body>
+</html>

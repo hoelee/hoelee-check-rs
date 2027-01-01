@@ -8,7 +8,18 @@
 //! * `cache_size = 0` — the oracle's resolver never serves a cached answer, and a long-running
 //!   server must not hand out records from a previous report;
 //! * `use_hosts_file = Never` — `resolve4` in the checks is a DNS question, not getaddrinfo;
-//! * `timeout = 2s`, `attempts = 2` — the oracle's `Resolver` options.
+//! * `timeout = 2s`, `attempts = 2` — the oracle's `Resolver` options;
+//! * `try_tcp_on_error = true` — when a UDP answer comes back truncated (bit TC set, common for
+//!   large TXT sets such as `zoho.com`), retry the same question over TCP. Node's c-ares does
+//!   this automatically.
+//!
+//! One hickory resolver is built **per system nameserver** and queried in order, like c-ares
+//! walking its server list: `hickory-resolver 0.26.4` returns `NetError::Truncated` for every
+//! truncated UDP answer as soon as the config lists more than one server (the pool's TCP retry
+//! gives up instead of moving to the next server), so a multi-server resolver breaks `zoho.com`'s
+//! nested SPF TXT chain — caught by the W5 live acceptance diff on `hoelee.com`. A definitive
+//! `NXDOMAIN`/`NoError/NoRecords` answer stops the walk; transport-shaped errors try the next
+//! server and the last error is mapped as before.
 //!
 //! The error mapping keeps the oracle's grouping ([`DnsError`]): NXDOMAIN and "no data" are
 //! [`DnsError::NoRecords`]; SERVFAIL/REFUSED and everything transport-shaped are
@@ -18,32 +29,82 @@ use std::future::Future;
 use std::time::Duration;
 
 use check_core::ports::{CaaRecord, DnsError, DnsResolver, MxRecord, TxtAnswer};
-use hickory_resolver::TokioResolver;
-use hickory_resolver::config::{ResolveHosts, ResolverOpts};
+use hickory_resolver::config::{NameServerConfig, ResolveHosts, ResolverConfig, ResolverOpts};
+use hickory_resolver::lookup::Lookup;
 use hickory_resolver::net::DnsError as HickoryDnsError;
 use hickory_resolver::net::NetError;
+use hickory_resolver::net::runtime::TokioRuntimeProvider;
 use hickory_resolver::proto::op::ResponseCode;
 use hickory_resolver::proto::rr::rdata::caa::CAA;
 use hickory_resolver::proto::rr::{RData, RecordType};
 
 /// The production DNS resolver.
 pub struct SystemResolver {
-    inner: TokioResolver,
+    inners: Vec<hickory_resolver::TokioResolver>,
 }
 
 impl SystemResolver {
-    /// A resolver reading the system's DNS servers (`resolv.conf` / the Windows adapters).
+    /// A resolver reading the system's DNS servers (`resolv.conf` / the Windows adapters), one
+    /// single-server hickory resolver per nameserver in list order.
     pub fn new() -> Result<Self, NetError> {
-        let mut builder = TokioResolver::builder_tokio()?;
-        let options: &mut ResolverOpts = builder.options_mut();
-        options.timeout = Duration::from_secs(2);
-        options.attempts = 2;
-        options.cache_size = 0;
-        options.use_hosts_file = ResolveHosts::Never;
-        options.edns0 = true;
-        Ok(Self {
-            inner: builder.build()?,
-        })
+        let (config, _) = hickory_resolver::system_conf::read_system_conf()?;
+        let domain = config.domain().cloned();
+        let search = config.search().to_vec();
+        let servers: Vec<NameServerConfig> = config.name_servers().to_vec();
+        let mut inners = Vec::with_capacity(servers.len());
+        for server in servers {
+            let single = ResolverConfig::from_parts(domain.clone(), search.clone(), vec![server]);
+            let mut builder = hickory_resolver::TokioResolver::builder_with_config(
+                single,
+                TokioRuntimeProvider::default(),
+            );
+            let options: &mut ResolverOpts = builder.options_mut();
+            options.timeout = Duration::from_secs(2);
+            options.attempts = 2;
+            options.cache_size = 0;
+            options.use_hosts_file = ResolveHosts::Never;
+            options.edns0 = true;
+            options.try_tcp_on_error = true;
+            inners.push(builder.build()?);
+        }
+        if inners.is_empty() {
+            let mut builder = hickory_resolver::TokioResolver::builder_tokio()?;
+            let options: &mut ResolverOpts = builder.options_mut();
+            options.timeout = Duration::from_secs(2);
+            options.attempts = 2;
+            options.cache_size = 0;
+            options.use_hosts_file = ResolveHosts::Never;
+            options.edns0 = true;
+            options.try_tcp_on_error = true;
+            inners.push(builder.build()?);
+        }
+        Ok(Self { inners })
+    }
+
+    /// One question against the system nameservers in order. A definitive NXDOMAIN / NODATA
+    /// answer is final; timeout, refusal, SERVFAIL and truncation move to the next server.
+    async fn lookup(&self, fqdn: &str, record_type: RecordType) -> Result<Lookup, NetError> {
+        let mut last: Option<NetError> = None;
+        for inner in &self.inners {
+            match inner.lookup(fqdn, record_type).await {
+                Ok(lookup) => return Ok(lookup),
+                Err(err) => {
+                    let definitive = matches!(
+                        &err,
+                        NetError::Dns(HickoryDnsError::NoRecordsFound(no_records))
+                            if matches!(
+                                no_records.response_code,
+                                ResponseCode::NXDomain | ResponseCode::NoError
+                            )
+                    );
+                    if definitive {
+                        return Err(err);
+                    }
+                    last = Some(err);
+                }
+            }
+        }
+        Err(last.unwrap_or(NetError::Timeout))
     }
 
     /// Ask for `name` as a fully qualified name: `_dmarc.hoelee.com.`
@@ -105,8 +166,7 @@ impl DnsResolver for SystemResolver {
         let name = Self::fqdn(name);
         async move {
             let lookup = self
-                .inner
-                .lookup(name, RecordType::TXT)
+                .lookup(&name, RecordType::TXT)
                 .await
                 .map_err(|err| Self::map_error(&err))?;
             let mut answer: TxtAnswer = Vec::new();
@@ -131,8 +191,7 @@ impl DnsResolver for SystemResolver {
         let name = Self::fqdn(name);
         async move {
             let lookup = self
-                .inner
-                .lookup(name, RecordType::MX)
+                .lookup(&name, RecordType::MX)
                 .await
                 .map_err(|err| Self::map_error(&err))?;
             let mut answer = Vec::new();
@@ -152,8 +211,7 @@ impl DnsResolver for SystemResolver {
         let name = Self::fqdn(name);
         async move {
             let lookup = self
-                .inner
-                .lookup(name, RecordType::A)
+                .lookup(&name, RecordType::A)
                 .await
                 .map_err(|err| Self::map_error(&err))?;
             let mut answer = Vec::new();
@@ -178,8 +236,7 @@ impl DnsResolver for SystemResolver {
             self.with_timeout(
                 async move {
                     let lookup = self
-                        .inner
-                        .lookup(name, RecordType::CAA)
+                        .lookup(&name, RecordType::CAA)
                         .await
                         .map_err(|err| Self::map_error(&err))?;
                     let mut answer = Vec::new();

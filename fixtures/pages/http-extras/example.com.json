@@ -1,0 +1,25 @@
+{
+  "hasPreview": true,
+  "hasRedirects": true,
+  "preview": {
+    "title": "Example Domain",
+    "description": null,
+    "image": null,
+    "siteName": "example.com",
+    "hasImage": false,
+    "imageIsAbsolute": false,
+    "favicon": "data:,",
+    "imageDeclared": false
+  },
+  "redirects": {
+    "count": 0,
+    "finalUrl": "https://example.com/",
+    "hops": [
+      {
+        "url": "https://example.com/",
+        "status": 200,
+        "location": null
+      }
+    ]
+  }
+}

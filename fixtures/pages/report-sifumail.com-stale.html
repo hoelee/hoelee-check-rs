@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-MY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sifumail.com — certificate, email, link preview, www and domain ownership report</title>
+<meta name="description" content="Certificate, email authentication, link preview, www consistency and domain ownership for sifumail.com.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://www.hoelee.com/check/report/sifumail.com">
+<link rel="stylesheet" href="/check/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="sifumail.com — certificate, email, link preview, www and domain ownership report">
+<meta property="og:description" content="Certificate, email authentication, link preview, www consistency and domain ownership for sifumail.com.">
+<meta property="og:url" content="https://www.hoelee.com/check/report/sifumail.com">
+<meta property="og:image" content="https://www.hoelee.com/check/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hoelee domain check: certificate, email records, WhatsApp card, www and registry in one pass">
+<meta name="twitter:card" content="summary_large_image">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/check/">Hoelee Check <span>by Hoelee Enterprise</span></a>
+  <nav><a href="/check/spf-dkim-dmarc/">Email</a><a href="/check/ssl/">Certificate</a><a href="/check/headers/">Redirects &amp; headers</a><a href="/check/about/">How this works</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<p class="faint"><a href="/check/">Hoelee Check</a> · report for</p>
+<h1>sifumail.com</h1>
+<div class="summary">
+  <div>
+    <p class="lede" style="margin-bottom:6px">1 thing broken.</p>
+    <div class="counts"><span class="badge ok">2 verified</span><span class="badge fail">1 broken</span><span class="badge neutral">4 skipped by firewall</span></div>
+    <p class="faint" style="margin-top:10px">Checked Fri, 01 Jan 2027 12:00:00 GMT · served from a short-lived cache.
+    Re-run for a fresh look: <a href="/check/report/sifumail.com?fresh=1">recheck now</a></p>
+  </div>
+</div>
+
+
+
+
+<section class="card" id="tls"><div class="check-head"><h2>Certificate &amp; HTTPS</h2><span class="badge fail">Broken</span></div>
+<p class="muted">The certificate is issued for 6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default, not sifumail.com — visitors see a security warning.</p>
+
+<ul class="findings"><li class="ok">The certificate is valid and expires in 354 days.</li><li class="fail">The certificate is issued for 6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default, not sifumail.com — visitors see a security warning.<span class="fix">Reissue the certificate to include this hostname. A wildcard covers one label only.</span></li><li class="fail">The site is using a self-signed certificate, so no browser can confirm it belongs to the business — visitors get a warning page.<span class="fix">Install a certificate from a public certificate authority. Free ones exist.</span></li><li class="fail">Browsers cannot verify the certificate chain: the intermediate certificate that proves the site certificate is not being sent.<span class="fix">Serve the complete chain from a public certificate authority and make sure the hostname is on the certificate.</span></li></ul>
+<details class="raw"><summary>What the check saw</summary><table class="evidence"><tr><th scope="row">checked at</th><td><span class="mono">https://sifumail.com</span></td></tr><tr><th scope="row">chain</th><td><span class="mono">1 certificate, site certificate first</span></td></tr><tr><th scope="row">issued to</th><td><span class="mono">TRAEFIK DEFAULT CERT</span></td></tr><tr><th scope="row">issued by</th><td><span class="mono">TRAEFIK DEFAULT CERT</span></td></tr><tr><th scope="row">valid until</th><td><span class="mono">2027-12-22T00:13:15.000Z</span></td></tr><tr><th scope="row">days left</th><td><span class="mono">354</span></td></tr><tr><th scope="row">names on certificate</th><td><span class="mono">6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default</span></td></tr><tr><th scope="row">protocol</th><td><span class="mono">TLSv1.3</span></td></tr><tr><th scope="row">cipher</th><td><span class="mono">TLS_AES_128_GCM_SHA256</span></td></tr><tr><th scope="row">address</th><td><span class="mono">41.216.187.102</span></td></tr><tr><th scope="row">redirects</th><td><span class="mono">none</span></td></tr></table></details></section>
+<section class="card" id="mail"><div class="check-head"><h2>Email: SPF, DKIM, DMARC</h2><span class="badge ok">OK</span></div>
+<p class="muted">Mail can be delivered, and only your own servers can send as your domain.</p>
+
+<ul class="findings"><li class="ok">SPF ends in -all: servers you did not list are told to fail.</li><li class="ok">DMARC is set to p=quarantine: failing mail is sent to spam.</li><li class="ok">A DKIM key is published at dkim.</li><li class="ok">1 mail server(s) listed, lowest priority tried first.</li></ul>
+<details class="raw"><summary>What the check saw</summary><table class="evidence"><tr><th scope="row">SPF record</th><td><span class="mono">v=spf1 mx include:spf.smtp2go.com -all</span></td></tr><tr><th scope="row">SPF lookups</th><td><span class="mono">2 of 10</span><div class="faint">Counts include, a, mx, ptr, exists and redirect across the whole chain.</div></td></tr><tr><th scope="row">DMARC record</th><td><span class="mono">v=DMARC1; p=quarantine; sp=quarantine; pct=100; adkim=r; aspf=r; fo=1; rua=mailto:dmarc@sifumail.com</span></td></tr><tr><th scope="row">DMARC policy</th><td><span class="mono">p=quarantine</span><div class="faint">pct=100, sp=quarantine, rua=mailto:dmarc@sifumail.com</div></td></tr><tr><th scope="row">DKIM key</th><td><span class="mono">dkim</span><div class="faint">Found among the 13 common selectors.</div></td></tr><tr><th scope="row">MX records</th><td><span class="mono">10 mail.hoelee.com</span></td></tr><tr><th scope="row">MX address</th><td><span class="mono">mail.hoelee.com → 41.216.187.102</span></td></tr></table></details></section>
+<section class="card" id="mail-transport"><div class="check-head"><h2>Mail transport: MTA-STS, TLS reports, BIMI</h2><span class="badge neutral">Skipped — not a fault</span></div>
+<p class="muted">Your _mta-sts record is published, but the policy file at https://mta-sts.sifumail.com/.well-known/mta-sts.txt could not be read from here (enotfound), so its mode is unchecked and this is not a verdict.</p>
+
+<ul class="findings"><li class="info">The policy file at https://mta-sts.sifumail.com/.well-known/mta-sts.txt could not be read from here (enotfound), so its mode is unknown rather than absent.</li><li class="info">No TLS-RPT record is published, so nobody tells you when TLS delivery to your domain fails — the failures are silent.<span class="fix">Publish a TXT record at _smtp._tls.sifumail.com: v=TLSRPTv1; rua=mailto:tls-reports@sifumail.com</span></li><li class="info">No BIMI record is published, so mail from your domain shows no logo in the inbox — optional, and only worth doing after DMARC is enforced.<span class="fix">After DMARC is at p=quarantine or p=reject, publish default._bimi.sifumail.com: v=BIMI1; l=https://&lt;your logo&gt;.svg</span></li></ul>
+<details class="raw"><summary>What the check saw</summary><table class="evidence"><tr><th scope="row">MTA-STS record</th><td><span class="mono">v=STSv1; id=20260809</span><div class="faint">id=20260809; this record only points at the policy file</div></td></tr><tr><th scope="row">MTA-STS policy</th><td><span class="mono">not read (enotfound)</span><div class="faint">the policy file could not be read</div></td></tr><tr><th scope="row">TLS-RPT record</th><td><span class="mono">none</span></td></tr><tr><th scope="row">BIMI record</th><td><span class="mono">none</span></td></tr><tr><th scope="row">DMARC policy</th><td><span class="mono">p=quarantine</span><div class="faint">read only to judge whether BIMI counts</div></td></tr></table></details></section>
+<section class="card" id="http"><div class="check-head"><h2>Redirects, headers &amp; preview</h2><span class="badge neutral">Skipped — not a fault</span></div>
+<p class="muted">The certificate could not be verified, so the page could not be loaded and nothing was judged about it.</p>
+
+
+<details class="raw"><summary>What the check saw</summary><table class="evidence"><tr><th scope="row">address</th><td><span class="mono">sifumail.com</span></td></tr></table></details></section>
+<section class="card" id="host-shape"><div class="check-head"><h2>With and without www</h2><span class="badge neutral">Skipped — not a fault</span></div>
+<p class="muted">sifumail.com would not complete a secure connection, so nothing was judged about its two addresses.</p>
+
+<ul class="findings"><li class="info">sifumail.com could not be judged -- its certificate could not be verified.</li></ul>
+<details class="raw"><summary>What the check saw</summary><table class="evidence"><tr><th scope="row">https://sifumail.com/</th><td><span class="mono">not judged -- its certificate could not be verified</span></td></tr><tr><th scope="row">https://www.sifumail.com/</th><td><span class="mono">https://www.sifumail.com/ (200)</span></td></tr></table></details></section>
+<section class="card" id="hardening"><div class="check-head"><h2>How the page is served: compression, CAA, cookies, banners</h2><span class="badge neutral">Skipped — not a fault</span></div>
+<p class="muted">The certificate could not be verified, so the page was not read and nothing was judged.</p>
+
+
+<details class="raw"><summary>What the check saw</summary><table class="evidence"><tr><th scope="row">address</th><td><span class="mono">https://sifumail.com/</span></td></tr><tr><th scope="row">reason</th><td><span class="mono">tls_invalid</span></td></tr></table></details></section>
+
+<div class="card">
+  <h3>Want this fixed rather than explained?</h3>
+  <p class="muted">Hoelee Enterprise is a one-person studio in Perak that looks after Malaysian business
+  websites and business email. If a check above is red and you would rather someone just did it,
+  <a href="https://www.hoelee.com/">have a look at what we do</a> or write to
+  <a href="mailto:me@hoelee.com">me@hoelee.com</a>.</p>
+</div>
+
+<p class="faint">Run a <a href="/check/">new domain check</a> ·
+<a href="https://www.hoelee.com/">see the client work</a>.</p>
+
+<p class="faint">This report is not an audit and not a guarantee. It reads what the public internet
+can already see, once, from one machine in Malaysia.
+<a href="/check/about/">What that means.</a></p>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  <p>Built and hosted by <a href="https://www.hoelee.com/">Hoelee Enterprise</a>, Perak, Malaysia.
+  No trackers, no cookies, no account. Every check reads only what the public internet can already see.</p>
+  <p><a href="/check/about/">What this service queries, and what it refuses to do</a></p>
+</div></footer>
+</body>
+</html>

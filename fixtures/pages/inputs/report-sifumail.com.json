@@ -1,0 +1,274 @@
+{
+  "host": "sifumail.com",
+  "checkedAt": "2027-01-01T12:00:00.000Z",
+  "results": [
+    {
+      "id": "mail-auth",
+      "state": "ok",
+      "summary": "Mail can be delivered, and only your own servers can send as your domain.",
+      "evidence": [
+        {
+          "label": "SPF record",
+          "value": "v=spf1 mx include:spf.smtp2go.com -all"
+        },
+        {
+          "label": "SPF lookups",
+          "value": "2 of 10",
+          "note": "Counts include, a, mx, ptr, exists and redirect across the whole chain."
+        },
+        {
+          "label": "DMARC record",
+          "value": "v=DMARC1; p=quarantine; sp=quarantine; pct=100; adkim=r; aspf=r; fo=1; rua=mailto:dmarc@sifumail.com"
+        },
+        {
+          "label": "DMARC policy",
+          "value": "p=quarantine",
+          "note": "pct=100, sp=quarantine, rua=mailto:dmarc@sifumail.com"
+        },
+        {
+          "label": "DKIM key",
+          "value": "dkim",
+          "note": "Found among the 13 common selectors."
+        },
+        {
+          "label": "MX records",
+          "value": "10 mail.hoelee.com"
+        },
+        {
+          "label": "MX address",
+          "value": "mail.hoelee.com → 41.216.187.102"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "spf_all_hardfail",
+          "message": "SPF ends in -all: servers you did not list are told to fail."
+        },
+        {
+          "level": "ok",
+          "code": "dmarc_quarantine",
+          "message": "DMARC is set to p=quarantine: failing mail is sent to spam."
+        },
+        {
+          "level": "ok",
+          "code": "dkim_key_found",
+          "message": "A DKIM key is published at dkim."
+        },
+        {
+          "level": "ok",
+          "code": "mx_present",
+          "message": "1 mail server(s) listed, lowest priority tried first."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "mail-transport",
+      "state": "not-evaluated",
+      "summary": "Your _mta-sts record is published, but the policy file at https://mta-sts.sifumail.com/.well-known/mta-sts.txt could not be read from here (enotfound), so its mode is unchecked and this is not a verdict.",
+      "evidence": [
+        {
+          "label": "MTA-STS record",
+          "value": "v=STSv1; id=20260809",
+          "note": "id=20260809; this record only points at the policy file"
+        },
+        {
+          "label": "MTA-STS policy",
+          "value": "not read (enotfound)",
+          "note": "the policy file could not be read"
+        },
+        {
+          "label": "TLS-RPT record",
+          "value": "none"
+        },
+        {
+          "label": "BIMI record",
+          "value": "none"
+        },
+        {
+          "label": "DMARC policy",
+          "value": "p=quarantine",
+          "note": "read only to judge whether BIMI counts"
+        }
+      ],
+      "findings": [
+        {
+          "level": "info",
+          "code": "mta_sts_policy_not_read",
+          "message": "The policy file at https://mta-sts.sifumail.com/.well-known/mta-sts.txt could not be read from here (enotfound), so its mode is unknown rather than absent."
+        },
+        {
+          "level": "info",
+          "code": "tls_rpt_absent",
+          "message": "No TLS-RPT record is published, so nobody tells you when TLS delivery to your domain fails — the failures are silent.",
+          "fix": "Publish a TXT record at _smtp._tls.sifumail.com: v=TLSRPTv1; rua=mailto:tls-reports@sifumail.com"
+        },
+        {
+          "level": "info",
+          "code": "bimi_absent",
+          "message": "No BIMI record is published, so mail from your domain shows no logo in the inbox — optional, and only worth doing after DMARC is enforced.",
+          "fix": "After DMARC is at p=quarantine or p=reject, publish default._bimi.sifumail.com: v=BIMI1; l=https://<your logo>.svg"
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "tls",
+      "state": "fail",
+      "summary": "The certificate is issued for 6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default, not sifumail.com — visitors see a security warning.",
+      "evidence": [
+        {
+          "label": "checked at",
+          "value": "https://sifumail.com"
+        },
+        {
+          "label": "chain",
+          "value": "1 certificate, site certificate first"
+        },
+        {
+          "label": "issued to",
+          "value": "TRAEFIK DEFAULT CERT"
+        },
+        {
+          "label": "issued by",
+          "value": "TRAEFIK DEFAULT CERT"
+        },
+        {
+          "label": "valid until",
+          "value": "2027-12-22T00:13:15.000Z"
+        },
+        {
+          "label": "days left",
+          "value": "354"
+        },
+        {
+          "label": "names on certificate",
+          "value": "6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default"
+        },
+        {
+          "label": "protocol",
+          "value": "TLSv1.3"
+        },
+        {
+          "label": "cipher",
+          "value": "TLS_AES_128_GCM_SHA256"
+        },
+        {
+          "label": "address",
+          "value": "41.216.187.102"
+        },
+        {
+          "label": "redirects",
+          "value": "none"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "tls_valid",
+          "message": "The certificate is valid and expires in 354 days."
+        },
+        {
+          "level": "fail",
+          "code": "tls_name_mismatch",
+          "message": "The certificate is issued for 6d924ab2b856481f566cdb4ac097ba62.b4e3dbf97809f7a1004e196910356561.traefik.default, not sifumail.com — visitors see a security warning.",
+          "fix": "Reissue the certificate to include this hostname. A wildcard covers one label only."
+        },
+        {
+          "level": "fail",
+          "code": "tls_self_signed_leaf",
+          "message": "The site is using a self-signed certificate, so no browser can confirm it belongs to the business — visitors get a warning page.",
+          "fix": "Install a certificate from a public certificate authority. Free ones exist."
+        },
+        {
+          "level": "fail",
+          "code": "tls_untrusted_chain",
+          "message": "Browsers cannot verify the certificate chain: the intermediate certificate that proves the site certificate is not being sent.",
+          "fix": "Serve the complete chain from a public certificate authority and make sure the hostname is on the certificate."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "http",
+      "state": "not-evaluated",
+      "summary": "The certificate could not be verified, so the page could not be loaded and nothing was judged about it.",
+      "evidence": [
+        {
+          "label": "address",
+          "value": "sifumail.com"
+        }
+      ],
+      "findings": [],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "host-shape",
+      "state": "not-evaluated",
+      "summary": "sifumail.com would not complete a secure connection, so nothing was judged about its two addresses.",
+      "evidence": [
+        {
+          "label": "https://sifumail.com/",
+          "value": "not judged -- its certificate could not be verified"
+        },
+        {
+          "label": "https://www.sifumail.com/",
+          "value": "https://www.sifumail.com/ (200)"
+        }
+      ],
+      "findings": [
+        {
+          "level": "info",
+          "code": "host_form_unjudged",
+          "message": "sifumail.com could not be judged -- its certificate could not be verified."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "hardening",
+      "state": "not-evaluated",
+      "summary": "The certificate could not be verified, so the page was not read and nothing was judged.",
+      "evidence": [
+        {
+          "label": "address",
+          "value": "https://sifumail.com/"
+        },
+        {
+          "label": "reason",
+          "value": "tls_invalid"
+        }
+      ],
+      "findings": [],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    }
+  ],
+  "httpResult": {
+    "id": "http",
+    "state": "not-evaluated",
+    "summary": "The certificate could not be verified, so the page could not be loaded and nothing was judged about it.",
+    "evidence": [
+      {
+        "label": "address",
+        "value": "sifumail.com"
+      }
+    ],
+    "findings": [],
+    "checkedAt": "2027-01-01T12:00:00.000Z",
+    "fromCache": false,
+    "ms": 10
+  }
+}

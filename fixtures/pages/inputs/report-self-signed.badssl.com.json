@@ -1,0 +1,227 @@
+{
+  "host": "self-signed.badssl.com",
+  "checkedAt": "2027-01-01T12:00:00.000Z",
+  "results": [
+    {
+      "id": "mail-auth",
+      "state": "ok",
+      "summary": "This host does not send or receive email of its own. Email for badssl.com is what matters — check badssl.com.",
+      "evidence": [
+        {
+          "label": "SPF record",
+          "value": "none"
+        },
+        {
+          "label": "DMARC record",
+          "value": "none"
+        },
+        {
+          "label": "DKIM key",
+          "value": "none of 13 selectors"
+        },
+        {
+          "label": "MX records",
+          "value": "none"
+        }
+      ],
+      "findings": [
+        {
+          "level": "info",
+          "code": "subdomain_no_mail",
+          "message": "self-signed.badssl.com publishes no mail servers and no email records, which is normal for a subdomain that only hosts a website or an app.",
+          "fix": "Check badssl.com for SPF, DKIM and DMARC — that is the domain your mail is actually sent from."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "mail-transport",
+      "state": "ok",
+      "summary": "This host does not send or receive email of its own, so MTA-STS, TLS-RPT and BIMI for badssl.com are what matter — check badssl.com.",
+      "evidence": [
+        {
+          "label": "MTA-STS record",
+          "value": "none"
+        },
+        {
+          "label": "TLS-RPT record",
+          "value": "none"
+        },
+        {
+          "label": "BIMI record",
+          "value": "none"
+        },
+        {
+          "label": "DMARC policy",
+          "value": "none",
+          "note": "read only to judge whether BIMI counts"
+        }
+      ],
+      "findings": [
+        {
+          "level": "info",
+          "code": "subdomain_no_mail",
+          "message": "self-signed.badssl.com publishes no MTA-STS, TLS-RPT or BIMI record, which is normal for a subdomain that only hosts a website or an app.",
+          "fix": "Check badssl.com: that is the domain your mail is actually sent from."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "tls",
+      "state": "fail",
+      "summary": "The site is using a self-signed certificate, so no browser can confirm it belongs to the business — visitors get a warning page.",
+      "evidence": [
+        {
+          "label": "checked at",
+          "value": "https://self-signed.badssl.com"
+        },
+        {
+          "label": "chain",
+          "value": "1 certificate, site certificate first"
+        },
+        {
+          "label": "issued to",
+          "value": "*.badssl.com, BadSSL"
+        },
+        {
+          "label": "issued by",
+          "value": "*.badssl.com, BadSSL"
+        },
+        {
+          "label": "valid until",
+          "value": "2028-12-28T21:00:24.000Z"
+        },
+        {
+          "label": "days left",
+          "value": "727"
+        },
+        {
+          "label": "names on certificate",
+          "value": "*.badssl.com, badssl.com"
+        },
+        {
+          "label": "protocol",
+          "value": "TLSv1.2"
+        },
+        {
+          "label": "cipher",
+          "value": "ECDHE-RSA-AES128-GCM-SHA256"
+        },
+        {
+          "label": "address",
+          "value": "104.154.89.105"
+        },
+        {
+          "label": "redirects",
+          "value": "none"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "tls_valid",
+          "message": "The certificate is valid and expires in 727 days."
+        },
+        {
+          "level": "ok",
+          "code": "tls_name_match",
+          "message": "The certificate covers self-signed.badssl.com."
+        },
+        {
+          "level": "fail",
+          "code": "tls_self_signed_leaf",
+          "message": "The site is using a self-signed certificate, so no browser can confirm it belongs to the business — visitors get a warning page.",
+          "fix": "Install a certificate from a public certificate authority. Free ones exist."
+        },
+        {
+          "level": "fail",
+          "code": "tls_untrusted_chain",
+          "message": "Browsers cannot verify the certificate chain: the intermediate certificate that proves the site certificate is not being sent.",
+          "fix": "Serve the complete chain from a public certificate authority and make sure the hostname is on the certificate."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "http",
+      "state": "not-evaluated",
+      "summary": "The certificate could not be verified, so the page could not be loaded and nothing was judged about it.",
+      "evidence": [
+        {
+          "label": "address",
+          "value": "self-signed.badssl.com"
+        }
+      ],
+      "findings": [],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "host-shape",
+      "state": "not-evaluated",
+      "summary": "self-signed.badssl.com would not complete a secure connection, so nothing was judged about its two addresses.",
+      "evidence": [
+        {
+          "label": "https://self-signed.badssl.com/",
+          "value": "not judged -- its certificate could not be verified"
+        },
+        {
+          "label": "https://badssl.com/",
+          "value": "https://badssl.com/ (200)"
+        }
+      ],
+      "findings": [
+        {
+          "level": "info",
+          "code": "host_form_unjudged",
+          "message": "self-signed.badssl.com could not be judged -- its certificate could not be verified."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "hardening",
+      "state": "not-evaluated",
+      "summary": "The page could not be loaded, so nothing was judged about how it is served.",
+      "evidence": [
+        {
+          "label": "address",
+          "value": "https://self-signed.badssl.com/"
+        },
+        {
+          "label": "reason",
+          "value": "request_failed"
+        }
+      ],
+      "findings": [],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    }
+  ],
+  "httpResult": {
+    "id": "http",
+    "state": "not-evaluated",
+    "summary": "The certificate could not be verified, so the page could not be loaded and nothing was judged about it.",
+    "evidence": [
+      {
+        "label": "address",
+        "value": "self-signed.badssl.com"
+      }
+    ],
+    "findings": [],
+    "checkedAt": "2027-01-01T12:00:00.000Z",
+    "fromCache": false,
+    "ms": 10
+  }
+}

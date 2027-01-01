@@ -1,0 +1,35 @@
+{
+  "hasPreview": true,
+  "hasRedirects": true,
+  "preview": {
+    "title": "Microsoft – AI, Cloud, Productivity, Computing, Gaming & Apps",
+    "description": "Explore Microsoft products and services for your home or business. Shop Microsoft 365, Copilot, Teams, Xbox, Windows, Azure, Surface and more.",
+    "image": null,
+    "siteName": "www.microsoft.com",
+    "hasImage": false,
+    "imageIsAbsolute": false,
+    "favicon": "https://www.microsoft.com/favicon.ico?v2",
+    "imageDeclared": false
+  },
+  "redirects": {
+    "count": 2,
+    "finalUrl": "https://www.microsoft.com/en-my",
+    "hops": [
+      {
+        "url": "https://microsoft.com/",
+        "status": 301,
+        "location": "https://www.microsoft.com/"
+      },
+      {
+        "url": "https://www.microsoft.com/",
+        "status": 302,
+        "location": "https://www.microsoft.com/en-my"
+      },
+      {
+        "url": "https://www.microsoft.com/en-my",
+        "status": 200,
+        "location": null
+      }
+    ]
+  }
+}

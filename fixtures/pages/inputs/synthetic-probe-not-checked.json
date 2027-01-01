@@ -1,0 +1,66 @@
+{
+  "host": "example.test",
+  "checkedAt": "2027-01-01T12:00:00.000Z",
+  "results": [
+    {
+      "id": "http",
+      "state": "warn",
+      "summary": "The card is fine.",
+      "evidence": [],
+      "findings": [],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10,
+      "preview": {
+        "title": "Example Domain",
+        "description": "A placeholder description for the card.",
+        "image": "https://example.test/card.png",
+        "siteName": "Example",
+        "hasImage": true,
+        "imageIsAbsolute": true,
+        "favicon": "https://example.test/favicon.ico",
+        "imageDeclared": true,
+        "imageProbe": {
+          "checked": false,
+          "status": null,
+          "type": null,
+          "bytes": null,
+          "bytesAtLeast": null,
+          "truncated": false,
+          "problem": null,
+          "reason": "the image address did not report its type or size, and there was no time left to ask again"
+        }
+      }
+    }
+  ],
+  "httpResult": {
+    "id": "http",
+    "state": "warn",
+    "summary": "The card is fine.",
+    "evidence": [],
+    "findings": [],
+    "checkedAt": "2027-01-01T12:00:00.000Z",
+    "fromCache": false,
+    "ms": 10,
+    "preview": {
+      "title": "Example Domain",
+      "description": "A placeholder description for the card.",
+      "image": "https://example.test/card.png",
+      "siteName": "Example",
+      "hasImage": true,
+      "imageIsAbsolute": true,
+      "favicon": "https://example.test/favicon.ico",
+      "imageDeclared": true,
+      "imageProbe": {
+        "checked": false,
+        "status": null,
+        "type": null,
+        "bytes": null,
+        "bytesAtLeast": null,
+        "truncated": false,
+        "problem": null,
+        "reason": "the image address did not report its type or size, and there was no time left to ask again"
+      }
+    }
+  }
+}

@@ -23,7 +23,7 @@ use std::path::PathBuf;
 use std::sync::Mutex;
 
 use check_core::checks::host_shape::check_host_shape;
-use check_core::checks::http::check_http;
+use check_core::checks::http::{check_http, check_http_with_extras};
 use check_core::checks::tls::check_tls;
 use check_core::ports::{
     Connector, FetchResult, FollowSpec, Hop, HttpError, HttpResponse, InspectSpec, NetGuardError,
@@ -277,5 +277,55 @@ async fn live_http_replays_the_oracle() {
             &actual, expected,
             "\n{domain} / http\n  oracle: {expected}\n  rust  : {actual}\n"
         );
+    }
+}
+
+#[tokio::test]
+async fn live_http_extras_replay_the_oracle() {
+    // W5: `preview` and `redirects` leave the check through `HttpExtras`; the oracle's own
+    // `analyseHttpWithImageProbe` output for each domain is recorded under fixtures/pages.
+    let extras_dir =
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/pages/http-extras");
+    for (domain, fixture) in live_fixtures() {
+        let connector = RecordedConnector::from_fixture(&domain, &fixture);
+        let (output, extras) = check_http_with_extras(&domain, &connector).await;
+        let actual = serde_json::to_value(&output).expect("serialise CheckOutput");
+        let expected = &fixture["results"]["http"];
+        assert_eq!(
+            &actual, expected,
+            "\n{domain} / http (with extras)\n  oracle: {expected}\n  rust  : {actual}\n"
+        );
+
+        let gold_path = extras_dir.join(format!("{domain}.json"));
+        let gold_text = fs::read_to_string(&gold_path)
+            .unwrap_or_else(|e| panic!("read {}: {e}", gold_path.display()));
+        let gold: Value = serde_json::from_str(&gold_text).expect("parse http-extras golden");
+        let extras_json = serde_json::to_value(&extras).expect("serialise HttpExtras");
+        let has_preview = gold["hasPreview"].as_bool().expect("hasPreview bool");
+        let has_redirects = gold["hasRedirects"].as_bool().expect("hasRedirects bool");
+        assert_eq!(
+            extras_json.get("preview").is_some(),
+            has_preview,
+            "{domain}: preview presence (rust {extras_json})"
+        );
+        assert_eq!(
+            extras_json.get("redirects").is_some(),
+            has_redirects,
+            "{domain}: redirects presence (rust {extras_json})"
+        );
+        if has_preview {
+            assert_eq!(
+                &extras_json["preview"], &gold["preview"],
+                "\n{domain} / http preview\n  oracle: {}\n  rust  : {}\n",
+                gold["preview"], extras_json["preview"]
+            );
+        }
+        if has_redirects {
+            assert_eq!(
+                &extras_json["redirects"], &gold["redirects"],
+                "\n{domain} / http redirects\n  oracle: {}\n  rust  : {}\n",
+                gold["redirects"], extras_json["redirects"]
+            );
+        }
     }
 }

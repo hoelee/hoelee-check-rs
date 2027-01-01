@@ -1,0 +1,30 @@
+{
+  "hasPreview": true,
+  "hasRedirects": true,
+  "preview": {
+    "title": "http.badssl.com",
+    "description": null,
+    "image": null,
+    "siteName": "http.badssl.com",
+    "hasImage": false,
+    "imageIsAbsolute": false,
+    "favicon": "http://http.badssl.com/icons/favicon-red.ico",
+    "imageDeclared": false
+  },
+  "redirects": {
+    "count": 1,
+    "finalUrl": "http://http.badssl.com/",
+    "hops": [
+      {
+        "url": "https://http.badssl.com/",
+        "status": 301,
+        "location": "http://http.badssl.com/"
+      },
+      {
+        "url": "http://http.badssl.com/",
+        "status": 200,
+        "location": null
+      }
+    ]
+  }
+}

@@ -9,11 +9,12 @@ recorded inputs and outputs are in [`fixtures/`](fixtures/), and the Rust code i
 field by field. See [`docs/adr/ADR-002-keep-node-as-oracle.md`](docs/adr/ADR-002-keep-node-as-oracle.md);
 deliberate differences live in [`DEVIATIONS.md`](DEVIATIONS.md).
 
-**Status: W4 complete** — workspace, wire contract, golden fixtures, CI, the `netguard` connector
-(W2), and all six analysers: W3's `mail-auth` (132 pure + 9 live), `tls` (53 pure + 9 live),
-`host-shape` (9 pure + 9 live); W4's `http` (3 pure + 9 live), `mail-transport` (24 pure + 9 live),
-`hardening` (34 pure + 9 live). 255/255 pure cases and 9 domains × 6 checks replay green, with the
-shared `dns[]`/`http[]`/`tls[]` pools drained. The axum server lands in W5.
+**Status: W5 complete (offline gates)** — workspace, wire contract, golden fixtures, CI, the
+`netguard` connector (W2), all six analysers (W3/W4: 255/255 pure cases, 9 domains × 6 checks
+replaying green with the shared `dns[]`/`http[]`/`tls[]` pools drained) and the axum server (W5):
+single-fallback dispatcher, TTL cache with FIFO eviction, per-IP rate limiter, 33 recorded HTML
+pages rendered byte-for-byte like the oracle (57 golden files), and the `pages`/`router` gates below. Live
+acceptance (G5) is recorded in `w5-live-acceptance.md`.
 
 ## Workspace
 
@@ -22,7 +23,7 @@ shared `dns[]`/`http[]`/`tls[]` pools drained. The axum server lands in W5.
 | `crates/netguard` | the only way out: SSRF-pinned DNS/HTTP/TLS connector | W2 (landed) |
 | `crates/check-core` | wire contract (`model`), port data models (`ports`), six pure analysers | W1 contract, W3/W4 analysers |
 | `crates/check-cli` | `hoelee-check` — CLI; `hoelee-check schema` prints the contract schema | W1 (`schema`), W3+ |
-| `crates/check-server` | `hoelee-check-server` — axum server, same routes and headers as Node | W5 |
+| `crates/check-server` | `hoelee-check-server` — axum server, same routes, headers, pages, cache and rate limits as Node | W5 (landed) |
 
 v1 ships **six** checks — `mail-auth`, `mail-transport`, `tls`, `http`, `host-shape`, `hardening`.
 `who-holds` (RDAP/WHOIS registrar prose) is deferred to Phase 2 and stays in the Node oracle's
@@ -46,15 +47,22 @@ recorded set only where a fixture already includes it (it does not; the recorder
 fixtures/
   live/<domain>.json       9 domains: every lookup/DNS answer, HTTP exchange, TLS handshake (with DER
                            chain) + the six check outputs the oracle produced at `now` = 2027-01-01T12:00Z
+  pages/                    pointer to W5's HTML golden:
+                            <name>.html (indexable pages, error pages, reports, synthetics),
+                            inputs/<name>.json (exact report inputs fed to the fake runner),
+                            http-extras/<domain>.json (oracle preview/redirects per live domain),
+                            assets/ (style.css, og.png) and meta.json (bad-input message)
   pure/<module>/<fn>/NNN.json   255 pure-function calls (args + oracle output), 31 functions
   node-source.sha256       sha256 of the oracle source at capture time (drift detection)
 ```
 
-Re-record (network needed; the oracle repo is only read):
+Re-record (the oracle repo is only read; `record-fixtures` needs the network, `record-pages` does
+not — it renders recorded data at the frozen clock):
 
 ```bash
 HOELEE_CHECK_NODE=~/src/hoelee-check node tools/record-fixtures.mjs
 node tools/record-fixtures.mjs --pure-only     # pure cases against the existing live captures
+HOELEE_CHECK_NODE=~/src/hoelee-check node tools/record-pages.mjs   # W5 HTML golden (offline)
 ```
 
 Notes baked into the fixtures:
@@ -102,13 +110,44 @@ implementations, and the tests drive recorded fakes.
 |---|---|
 | `crates/check-core/tests/pure_golden.rs` | every recorded pure call — 255 in all: 132 mail-auth, 24 mail-transport, 53 tls, 3 http, 9 host-shape, 34 hardening — matches `Value ==` |
 | `crates/check-core/tests/replay.rs` | 9 live domains: `mail-auth` over the recorded `dns[]` exchange |
-| `crates/netguard/tests/connector_replay.rs` | 9 live domains: `tls` (via `inspectTls` + `http[]`), `host-shape` and `http` (via the recorded `httpPage` + image probe); `guardHop` is the real `netguard::guard_hop` |
+| `crates/netguard/tests/connector_replay.rs` | 9 live domains: `tls` (via `inspectTls` + `http[]`), `host-shape`, `http` (via the recorded `httpPage` + image probe), and W5's `check_http_with_extras` — the preview/redirects extras must equal the oracle's recorded `http-extras/<domain>.json` |
 | `crates/netguard/tests/mail_transport_replay.rs` | 9 live domains: `mail-transport` over recorded TXT answers plus the single policy fetch in `http[]` |
 | `crates/netguard/tests/hardening_replay.rs` | 9 live domains: `hardening` over the recorded CAA walk plus its GET(s) |
 | `crates/netguard/tests/full_replay.rs` | **W4 close-out gate**: all six checks, recorder order, one shared pool per domain — asserts initial pool counts, `Value ==` per check, and that `dns[]`/`http[]`/`tls[]` end empty |
 | `crates/netguard/tests/golden_report.rs` | writes `docs/golden-report.md` only when `WRITE_GOLDEN_REPORT=1` (default `cargo test` has no side effects) |
+| `crates/check-server/tests/pages_golden.rs` | W5: 5 indexable pages, 5 error pages, 9 live reports × fresh/stale, 5 synthetic probe/missing-http reports — all byte-equal to `fixtures/pages/*.html`; oracle report inputs round-trip through `ReportEntry` |
+| `crates/check-server/tests/routes_offline.rs` | W5: 20 route tests through `tower::ServiceExt::oneshot` with a fake runner and pinned clock — exact headers per route, 404/405 ordering, static assets, `/api/health` (six ids), `?d=` 302/400/429, report cache TTL `ttlFor(worst)`, stale semantics (cached `paid` untouched, no quota spent), check-cache hits keeping `preview` + `fromCache`, timeout → `not-evaluated` and never cached, six checks in parallel, semaphore cap + `durationMs` excluding queue wait, no singleflight |
 
 `tests/golden.rs` checks that every `fixtures/live/*.json` still round-trips through `CheckResult`.
+
+## Server (W5)
+
+`crates/check-server` is a 1:1 port of the oracle's `server.mjs`, `pages.mjs`, `lib/html.mjs`,
+`lib/cache.mjs` and `lib/ratelimit.mjs`:
+
+```bash
+cargo run --locked --offline -p check-server          # http://0.0.0.0:8080/check/
+PORT=8080 HOST=127.0.0.1 APP_VERSION=1.0.0 APP_COMMIT=$(git rev-parse --short HEAD) \
+  CHECK_TIMEOUT_MS=25000 MAX_CONCURRENT_REPORTS=8 cargo run --offline -p check-server
+```
+
+- **Routing** is a single `Router::new().fallback(dispatch)` — no axum per-path routes, because the
+  oracle answers 405 (`allow: GET, HEAD`, before routing) on every non-GET/HEAD, 404 "Not here"
+  outside `/check`, and serves HEAD with a content-length but no body. Unknown paths under
+  `/check` return 404 "Page not found".
+- **Reports** live under `/check/report/<host>`: the full `PaidReport` (six checks, each cached for
+  `ttlFor(state)` — 1 h clean, 5 min otherwise — with preview/redirects carried alongside) is cached
+  for `ttlFor(worst(results))`. Cached hits render the stale page without spending rate-limit quota;
+  `?fresh=1` drops every per-check cache entry and re-runs (still subject to the limiter).
+- **Budgets** (DEVIATIONS #12): `CHECK_TIMEOUT_MS=25000` per check via `tokio::time::timeout`
+  inside the cache producer (a timeout returns `Err` → never cached, rendered as the oracle's
+  `not-evaluated` fallback), `MAX_CONCURRENT_REPORTS=8` via `Semaphore` (permits released when checks
+  finish; `durationMs` starts after the permit is acquired). No singleflight, like the oracle.
+- **Rate limiting** is `perMinute=10`, `perDay=100` per `X-Forwarded-For` first hop (else socket IP,
+  else `unknown`), relative windows, 10-minute sweep — `lib/ratelimit.mjs` line for line.
+- **Pages** are literal transcriptions of `pages.mjs`/`lib/html.mjs`; `who-holds` copy is kept
+  verbatim for the HTML golden and listed as a public-launch blocker (DEVIATIONS #10).
+- Route/header details and the W5 caveats are in [`docs/WEBUI.md`](docs/WEBUI.md).
 
 ## Dev
 

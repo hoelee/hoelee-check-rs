@@ -1,0 +1,419 @@
+{
+  "host": "http.badssl.com",
+  "checkedAt": "2027-01-01T12:00:00.000Z",
+  "results": [
+    {
+      "id": "mail-auth",
+      "state": "ok",
+      "summary": "This host does not send or receive email of its own. Email for badssl.com is what matters — check badssl.com.",
+      "evidence": [
+        {
+          "label": "SPF record",
+          "value": "none"
+        },
+        {
+          "label": "DMARC record",
+          "value": "none"
+        },
+        {
+          "label": "DKIM key",
+          "value": "none of 13 selectors"
+        },
+        {
+          "label": "MX records",
+          "value": "none"
+        }
+      ],
+      "findings": [
+        {
+          "level": "info",
+          "code": "subdomain_no_mail",
+          "message": "http.badssl.com publishes no mail servers and no email records, which is normal for a subdomain that only hosts a website or an app.",
+          "fix": "Check badssl.com for SPF, DKIM and DMARC — that is the domain your mail is actually sent from."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "mail-transport",
+      "state": "ok",
+      "summary": "This host does not send or receive email of its own, so MTA-STS, TLS-RPT and BIMI for badssl.com are what matter — check badssl.com.",
+      "evidence": [
+        {
+          "label": "MTA-STS record",
+          "value": "none"
+        },
+        {
+          "label": "TLS-RPT record",
+          "value": "none"
+        },
+        {
+          "label": "BIMI record",
+          "value": "none"
+        },
+        {
+          "label": "DMARC policy",
+          "value": "none",
+          "note": "read only to judge whether BIMI counts"
+        }
+      ],
+      "findings": [
+        {
+          "level": "info",
+          "code": "subdomain_no_mail",
+          "message": "http.badssl.com publishes no MTA-STS, TLS-RPT or BIMI record, which is normal for a subdomain that only hosts a website or an app.",
+          "fix": "Check badssl.com: that is the domain your mail is actually sent from."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "tls",
+      "state": "ok",
+      "summary": "The certificate for http.badssl.com is valid, covers the name, and expires in 59 days.",
+      "evidence": [
+        {
+          "label": "checked at",
+          "value": "https://http.badssl.com"
+        },
+        {
+          "label": "chain",
+          "value": "4 certificates, site certificate first"
+        },
+        {
+          "label": "issued to",
+          "value": "*.badssl.com"
+        },
+        {
+          "label": "issued by",
+          "value": "YR2, Let's Encrypt"
+        },
+        {
+          "label": "valid until",
+          "value": "2027-03-01T20:02:52.000Z"
+        },
+        {
+          "label": "days left",
+          "value": "59"
+        },
+        {
+          "label": "names on certificate",
+          "value": "*.badssl.com, badssl.com"
+        },
+        {
+          "label": "protocol",
+          "value": "TLSv1.2"
+        },
+        {
+          "label": "cipher",
+          "value": "ECDHE-RSA-AES128-GCM-SHA256"
+        },
+        {
+          "label": "address",
+          "value": "104.154.89.105"
+        },
+        {
+          "label": "redirects",
+          "value": "none"
+        }
+      ],
+      "findings": [
+        {
+          "level": "ok",
+          "code": "tls_valid",
+          "message": "The certificate is valid and expires in 59 days."
+        },
+        {
+          "level": "ok",
+          "code": "tls_name_match",
+          "message": "The certificate covers http.badssl.com."
+        },
+        {
+          "level": "info",
+          "code": "tls_redirect_unchecked",
+          "message": "The redirect to http.badssl.com could not be followed (the connection failed), so the certificate there was not checked. The verdict above is for http.badssl.com only."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "http",
+      "state": "fail",
+      "summary": "The chain goes back to plain http at http://http.badssl.com/ — everything after that point travels unencrypted and can be read on the network.",
+      "findings": [
+        {
+          "level": "fail",
+          "code": "http_downgrade",
+          "message": "The chain goes back to plain http at http://http.badssl.com/ — everything after that point travels unencrypted and can be read on the network.",
+          "fix": "Make the https address the last hop; never redirect an https URL back to http."
+        },
+        {
+          "level": "info",
+          "code": "csp_missing",
+          "message": "Content-Security-Policy is not set — optional hardening not present.",
+          "fix": "Start with default-src 'self' and widen only where a third-party script is genuinely needed."
+        },
+        {
+          "level": "info",
+          "code": "x_content_type_options_missing",
+          "message": "X-Content-Type-Options is not set — optional hardening not present.",
+          "fix": "X-Content-Type-Options: nosniff"
+        },
+        {
+          "level": "info",
+          "code": "frame_ancestors_missing",
+          "message": "X-Frame-Options / frame-ancestors is not set — optional hardening not present.",
+          "fix": "X-Frame-Options: DENY (or Content-Security-Policy: frame-ancestors 'none')"
+        },
+        {
+          "level": "info",
+          "code": "referrer_policy_missing",
+          "message": "Referrer-Policy is not set — optional hardening not present.",
+          "fix": "Referrer-Policy: strict-origin-when-cross-origin"
+        },
+        {
+          "level": "info",
+          "code": "permissions_policy_missing",
+          "message": "Permissions-Policy is not set — optional hardening not present.",
+          "fix": "Permissions-Policy: camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "level": "info",
+          "code": "server_version_banner",
+          "message": "The Server header reports the exact version (nginx/1.10.3 (Ubuntu)). That tells an attacker which exploit to try — trim it to the product name.",
+          "fix": "server_tokens off (nginx) / ServerTokens Prod (Apache) / remove the header at the CDN."
+        },
+        {
+          "level": "warn",
+          "code": "og_image_missing",
+          "message": "There is no og:image, so a link to this page shows a blank card in WhatsApp, Telegram and Facebook.",
+          "fix": "Add <meta property=\"og:image\" content=\"https://…/card.png\"> — 1200×630 works everywhere."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "hop 1",
+          "value": "301 https://http.badssl.com/ → http://http.badssl.com/"
+        },
+        {
+          "label": "hop 2",
+          "value": "200 http://http.badssl.com/"
+        },
+        {
+          "label": "final address",
+          "value": "http://http.badssl.com/"
+        },
+        {
+          "label": "requests",
+          "value": "2 (1 redirect)"
+        },
+        {
+          "label": "preview title",
+          "value": "http.badssl.com"
+        },
+        {
+          "label": "favicon",
+          "value": "http://http.badssl.com/icons/favicon-red.ico"
+        }
+      ],
+      "preview": {
+        "title": "http.badssl.com",
+        "description": null,
+        "image": null,
+        "siteName": "http.badssl.com",
+        "hasImage": false,
+        "imageIsAbsolute": false,
+        "favicon": "http://http.badssl.com/icons/favicon-red.ico",
+        "imageDeclared": false
+      },
+      "redirects": {
+        "count": 1,
+        "finalUrl": "http://http.badssl.com/",
+        "hops": [
+          {
+            "url": "https://http.badssl.com/",
+            "status": 301,
+            "location": "http://http.badssl.com/"
+          },
+          {
+            "url": "http://http.badssl.com/",
+            "status": 200,
+            "location": null
+          }
+        ]
+      },
+      "analysedAt": "2027-01-01T12:00:00.000Z",
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "host-shape",
+      "state": "warn",
+      "summary": "http.badssl.com ends on http://http.badssl.com/ but badssl.com ends on https://badssl.com/, so the same site has two addresses and a shared link can land on the wrong one.",
+      "evidence": [
+        {
+          "label": "https://http.badssl.com/",
+          "value": "http://http.badssl.com/ (200, after a redirect)"
+        },
+        {
+          "label": "https://badssl.com/",
+          "value": "https://badssl.com/ (200)"
+        }
+      ],
+      "findings": [
+        {
+          "level": "warn",
+          "code": "host_form_http",
+          "message": "http.badssl.com answers on http://http.badssl.com/ but not on https, so the page a customer gets is not encrypted.",
+          "fix": "Serve the site on https and send every http request to the https address with a permanent (301) redirect."
+        },
+        {
+          "level": "warn",
+          "code": "host_forms_split",
+          "message": "http.badssl.com ends on http://http.badssl.com/ but badssl.com ends on https://badssl.com/, so the same site has two addresses.",
+          "fix": "Redirect one form to the other with a permanent (301) redirect so both land on the same page."
+        }
+      ],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    },
+    {
+      "id": "hardening",
+      "state": "not-evaluated",
+      "summary": "The page could not be loaded, so nothing was judged about how it is served.",
+      "evidence": [
+        {
+          "label": "address",
+          "value": "https://http.badssl.com/"
+        },
+        {
+          "label": "reason",
+          "value": "request_failed"
+        }
+      ],
+      "findings": [],
+      "checkedAt": "2027-01-01T12:00:00.000Z",
+      "fromCache": false,
+      "ms": 10
+    }
+  ],
+  "httpResult": {
+    "id": "http",
+    "state": "fail",
+    "summary": "The chain goes back to plain http at http://http.badssl.com/ — everything after that point travels unencrypted and can be read on the network.",
+    "findings": [
+      {
+        "level": "fail",
+        "code": "http_downgrade",
+        "message": "The chain goes back to plain http at http://http.badssl.com/ — everything after that point travels unencrypted and can be read on the network.",
+        "fix": "Make the https address the last hop; never redirect an https URL back to http."
+      },
+      {
+        "level": "info",
+        "code": "csp_missing",
+        "message": "Content-Security-Policy is not set — optional hardening not present.",
+        "fix": "Start with default-src 'self' and widen only where a third-party script is genuinely needed."
+      },
+      {
+        "level": "info",
+        "code": "x_content_type_options_missing",
+        "message": "X-Content-Type-Options is not set — optional hardening not present.",
+        "fix": "X-Content-Type-Options: nosniff"
+      },
+      {
+        "level": "info",
+        "code": "frame_ancestors_missing",
+        "message": "X-Frame-Options / frame-ancestors is not set — optional hardening not present.",
+        "fix": "X-Frame-Options: DENY (or Content-Security-Policy: frame-ancestors 'none')"
+      },
+      {
+        "level": "info",
+        "code": "referrer_policy_missing",
+        "message": "Referrer-Policy is not set — optional hardening not present.",
+        "fix": "Referrer-Policy: strict-origin-when-cross-origin"
+      },
+      {
+        "level": "info",
+        "code": "permissions_policy_missing",
+        "message": "Permissions-Policy is not set — optional hardening not present.",
+        "fix": "Permissions-Policy: camera=(), microphone=(), geolocation=()"
+      },
+      {
+        "level": "info",
+        "code": "server_version_banner",
+        "message": "The Server header reports the exact version (nginx/1.10.3 (Ubuntu)). That tells an attacker which exploit to try — trim it to the product name.",
+        "fix": "server_tokens off (nginx) / ServerTokens Prod (Apache) / remove the header at the CDN."
+      },
+      {
+        "level": "warn",
+        "code": "og_image_missing",
+        "message": "There is no og:image, so a link to this page shows a blank card in WhatsApp, Telegram and Facebook.",
+        "fix": "Add <meta property=\"og:image\" content=\"https://…/card.png\"> — 1200×630 works everywhere."
+      }
+    ],
+    "evidence": [
+      {
+        "label": "hop 1",
+        "value": "301 https://http.badssl.com/ → http://http.badssl.com/"
+      },
+      {
+        "label": "hop 2",
+        "value": "200 http://http.badssl.com/"
+      },
+      {
+        "label": "final address",
+        "value": "http://http.badssl.com/"
+      },
+      {
+        "label": "requests",
+        "value": "2 (1 redirect)"
+      },
+      {
+        "label": "preview title",
+        "value": "http.badssl.com"
+      },
+      {
+        "label": "favicon",
+        "value": "http://http.badssl.com/icons/favicon-red.ico"
+      }
+    ],
+    "preview": {
+      "title": "http.badssl.com",
+      "description": null,
+      "image": null,
+      "siteName": "http.badssl.com",
+      "hasImage": false,
+      "imageIsAbsolute": false,
+      "favicon": "http://http.badssl.com/icons/favicon-red.ico",
+      "imageDeclared": false
+    },
+    "redirects": {
+      "count": 1,
+      "finalUrl": "http://http.badssl.com/",
+      "hops": [
+        {
+          "url": "https://http.badssl.com/",
+          "status": 301,
+          "location": "http://http.badssl.com/"
+        },
+        {
+          "url": "http://http.badssl.com/",
+          "status": 200,
+          "location": null
+        }
+      ]
+    },
+    "analysedAt": "2027-01-01T12:00:00.000Z",
+    "checkedAt": "2027-01-01T12:00:00.000Z",
+    "fromCache": false,
+    "ms": 10
+  }
+}

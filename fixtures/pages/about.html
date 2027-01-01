@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-MY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Hoelee Check works — what it queries, what it keeps, how to verify it</title>
+<meta name="description" content="Exactly what the domain check queries, what it refuses to do, what it keeps (nothing on disk) and how to prove the promise by watching your own server log.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.hoelee.com/check/about/">
+<link rel="stylesheet" href="/check/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How Hoelee Check works — what it queries, what it keeps, how to verify it">
+<meta property="og:description" content="Exactly what the domain check queries, what it refuses to do, what it keeps (nothing on disk) and how to prove the promise by watching your own server log.">
+<meta property="og:url" content="https://www.hoelee.com/check/about/">
+<meta property="og:image" content="https://www.hoelee.com/check/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hoelee domain check: certificate, email records, WhatsApp card, www and registry in one pass">
+<meta name="twitter:card" content="summary_large_image">
+
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/check/">Hoelee Check <span>by Hoelee Enterprise</span></a>
+  <nav><a href="/check/spf-dkim-dmarc/">Email</a><a href="/check/ssl/">Certificate</a><a href="/check/headers/">Redirects &amp; headers</a><a href="/check/about/" aria-current="page">How this works</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>What this service does, and how to prove it</h1>
+<p class="lede">A tool that asks you to trust it should let you check it. This page describes exactly
+what happens when you press the button, and gives you a way to test the central promise yourself.</p>
+
+<h2>What happens when you run a check</h2>
+<ol class="muted">
+  <li>Your domain is validated. IP addresses, private ranges, ports other than 80 and 443, and
+  anything that resolves into a private network are refused. This service runs inside a home network
+  in Perak; without those rules a public box like this would be a way into that network.</li>
+  <li>The hostname is resolved once, and the address is checked again on every redirect hop, because
+  a redirect is the obvious way to smuggle a request somewhere it should not go.</li>
+  <li>Nothing is opened that the report does not need. One run spends at most: a handful of DNS
+  lookups (including the CAA, MTA-STS, TLS-report and BIMI records); one TLS handshake; up to six
+  page requests (the page itself, capped at 2 MB and ten seconds, plus five HEAD hops following your
+  redirects); one second page fetch to read compression, cookie flags and the server banner; one
+  policy file for MTA-STS; one HEAD for the preview image your page declares; three requests to
+  compare your address with and without www; and two for the registry record behind the expiry
+  date. That is under twenty-five requests in the worst case, none of which downloads a second page
+  body beyond the two named above. The certificate is read from the socket the request already
+  opened, so checking the padlock never creates a second visit.</li>
+  <li>The result is rendered and cached for an hour; results with a warning or a firewall block are
+  cached for five minutes, so a fix you just published shows up quickly.</li>
+</ol>
+
+<h2>What is kept</h2>
+<p>No query log. No account. No cookie. No third-party script, font or image on these pages — open the
+network panel of your browser and you will see one stylesheet, served by this service.</p>
+<p>Two counters exist, in memory only, and both die when the process restarts: a per-IP request count
+(ten a minute, a hundred a day) and a cache of the public DNS and HTTP answers so that a link shared
+on WhatsApp is not re-fetched every time somebody opens it. Nothing is written to disk.</p>
+
+<h2>How to prove it</h2>
+<p>Point the checker at a host you control and watch its log. One run shows at most: one request for
+the page, up to five HEAD hops if you redirect, one HEAD for the image your page declares as
+<code>og:image</code>, three requests comparing your address with and without www, and two to the
+domain registry — all carrying the user agent
+<span class="mono">HoeleeCheck/1.0 (+https://www.hoelee.com/check/about/)</span>, and nothing else.
+If you see more, or from somewhere unexpected, that is a bug worth reporting.</p>
+
+<h2>What this service will not do</h2>
+<ul class="muted">
+  <li>It will not test whether your email lands in the inbox — that needs a real message from a real
+  server, and claiming otherwise would be dishonest.</li>
+  <li>It will not check IP blacklists. The free DNSBL feeds that make this easy forbid commercial use
+  and refuse queries from cloud resolvers, and a false positive there could cost somebody real mail.</li>
+  <li>It will not crawl your site, measure its speed from one location, or identify your tech stack
+  from a distance.</li>
+  <li>It will not pretend a firewall is a fault. When a CDN refuses an automated probe, the row says
+  <strong>skipped</strong> in grey, never red.</li>
+</ul>
+
+<h2>Who runs it</h2>
+<p>Hoelee Enterprise, a one-person studio in Perak, Malaysia, that builds websites and hosts business
+email for small Malaysian companies. This service is free because it is useful, and because a
+business that discovers a broken padlock here usually wants it fixed by somebody.</p>
+<div class="card">
+  <h3>Want this fixed rather than explained?</h3>
+  <p class="muted">Hoelee Enterprise is a one-person studio in Perak that looks after Malaysian business
+  websites and business email. If a check above is red and you would rather someone just did it,
+  <a href="https://www.hoelee.com/">have a look at what we do</a> or write to
+  <a href="mailto:me@hoelee.com">me@hoelee.com</a>.</p>
+</div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  <p>Built and hosted by <a href="https://www.hoelee.com/">Hoelee Enterprise</a>, Perak, Malaysia.
+  No trackers, no cookies, no account. Every check reads only what the public internet can already see.</p>
+  <p><a href="/check/about/">What this service queries, and what it refuses to do</a></p>
+</div></footer>
+</body>
+</html>
