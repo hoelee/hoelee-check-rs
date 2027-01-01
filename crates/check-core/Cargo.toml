@@ -12,6 +12,7 @@ description = "Contract types, port data models and pure analysers for hoelee-ch
 serde.workspace = true
 schemars.workspace = true
 thiserror.workspace = true
+url.workspace = true
 
 [dev-dependencies]
 serde_json.workspace = true

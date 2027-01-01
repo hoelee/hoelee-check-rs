@@ -10,15 +10,18 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use check_core::checks::mail_auth as ma;
-use check_core::ports::MxRecord;
+use check_core::checks::tls as tl;
+use check_core::ports::{MxRecord, TlsInfo};
 use serde_json::Value;
 
 fn fixtures_dir() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures")
 }
 
-/// All `.json` fixtures under `fixtures/pure/<module>` (recursively), sorted by path.
-fn pure_fixtures(module: &str) -> Vec<(String, Value)> {
+/// All `.json` fixtures under `fixtures/pure/<module>` (recursively), sorted by path: the relative
+/// path, the parsed value and the raw text (kept because a `Value` sorts object keys and would lose
+/// the order of distinguished-name attributes).
+fn pure_fixtures(module: &str) -> Vec<(String, Value, String)> {
     fn walk(dir: &Path, out: &mut Vec<PathBuf>) {
         for entry in fs::read_dir(dir).unwrap_or_else(|e| panic!("read_dir {}: {e}", dir.display()))
         {
@@ -46,7 +49,7 @@ fn pure_fixtures(module: &str) -> Vec<(String, Value)> {
                 .expect("path is under root")
                 .to_string_lossy()
                 .replace('\\', "/");
-            (relative, value)
+            (relative, value, text)
         })
         .collect()
 }
@@ -175,7 +178,7 @@ fn pure_mail_auth_matches_the_oracle() {
 
     let mut ran = 0usize;
     let mut skipped: Vec<String> = Vec::new();
-    for (relative, fixture) in &fixtures {
+    for (relative, fixture, _) in &fixtures {
         let module = fixture["module"].as_str().expect("module");
         assert_eq!(module, "mail-auth", "{relative}: module");
         let function = fixture["fn"].as_str().expect("fn");
@@ -202,4 +205,85 @@ fn pure_mail_auth_matches_the_oracle() {
         ran >= 132,
         "expected at least 132 mail-auth cases, ran {ran}"
     );
+}
+
+#[derive(serde::Deserialize)]
+struct SummariseOptions {
+    #[serde(default)]
+    host: Option<String>,
+    now: i64,
+}
+
+#[derive(serde::Deserialize)]
+struct SummariseCase {
+    args: (TlsInfo, SummariseOptions),
+}
+
+fn run_tls(function: &str, args: &Value, text: Option<&str>) -> Option<Value> {
+    let arg = |index: usize| args.get(index).cloned().unwrap_or(Value::Null);
+    let as_string = |index: usize| match arg(index) {
+        Value::String(value) => value,
+        Value::Null => String::new(),
+        other => other.to_string(),
+    };
+    match function {
+        "parseCertDate" => Some(match arg(0) {
+            Value::String(value) => tl::parse_cert_date(&value)
+                .map(Value::from)
+                .unwrap_or(Value::Null),
+            _ => Value::Null,
+        }),
+        "parseSanList" => Some(match arg(0) {
+            Value::String(value) => serde_json::to_value(tl::parse_san_list(&value)).unwrap(),
+            _ => Value::Array(Vec::new()),
+        }),
+        "matchesName" => Some(Value::Bool(tl::matches_name(&as_string(0), &as_string(1)))),
+        "sanNames" => Some(match arg(0) {
+            Value::String(value) => serde_json::to_value(tl::san_names(&value)).unwrap(),
+            _ => serde_json::to_value(Vec::<String>::new()).unwrap(),
+        }),
+        "isWeakSignature" => Some(Value::Bool(tl::is_weak_signature(&as_string(0)))),
+        "summariseTls" => {
+            let text = text.expect("summariseTls needs the raw fixture text");
+            let case: SummariseCase = serde_json::from_str(text)
+                .unwrap_or_else(|e| panic!("parse summariseTls case: {e}"));
+            let (info, options) = case.args;
+            let analysis = tl::summarise_tls(&info, options.host.as_deref(), options.now);
+            Some(serde_json::to_value(analysis).expect("serialise TlsAnalysis"))
+        }
+        _ => None,
+    }
+}
+
+#[test]
+fn pure_tls_matches_the_oracle() {
+    let fixtures = pure_fixtures("tls");
+    assert!(!fixtures.is_empty(), "no tls pure fixtures found");
+
+    let mut ran = 0usize;
+    let mut skipped: Vec<String> = Vec::new();
+    for (relative, fixture, text) in &fixtures {
+        let module = fixture["module"].as_str().expect("module");
+        assert_eq!(module, "tls", "{relative}: module");
+        let function = fixture["fn"].as_str().expect("fn");
+        let args = fixture.get("args").cloned().unwrap_or(Value::Null);
+        let expected = &fixture["expected"];
+        match run_tls(function, &args, Some(text)) {
+            Some(actual) => {
+                check(
+                    &format!("{relative} ({}: {})", function, fixture["note"]),
+                    expected,
+                    actual,
+                );
+                ran += 1;
+            }
+            None => skipped.push(format!("{relative}: fn {function}")),
+        }
+    }
+
+    assert!(
+        skipped.is_empty(),
+        "unhandled tls pure functions: {skipped:#?}"
+    );
+    assert!(ran >= 53, "expected at least 53 tls cases, ran {ran}");
 }

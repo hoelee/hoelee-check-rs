@@ -111,13 +111,13 @@ async fn dial(url: &str) -> Result<(), netguard::NetGuardError> {
             let subject = cert
                 .subject
                 .iter()
-                .map(|(key, value)| format!("{key}={value}"))
+                .map(|(key, value)| format!("{key}={}", value.joined()))
                 .collect::<Vec<_>>()
                 .join(", ");
             let issuer = cert
                 .issuer
                 .iter()
-                .map(|(key, value)| format!("{key}={value}"))
+                .map(|(key, value)| format!("{key}={}", value.joined()))
                 .collect::<Vec<_>>()
                 .join(", ");
             println!("  subject  {subject}");
@@ -129,7 +129,7 @@ async fn dial(url: &str) -> Result<(), netguard::NetGuardError> {
             );
             println!(
                 "  verdict  authorized={} {}{}",
-                cert.authorized,
+                cert.authorized.unwrap_or(false),
                 cert.authorization_error.as_deref().unwrap_or(""),
                 if cert.chain.len() == 1 {
                     " (1 chain cert)".to_owned()

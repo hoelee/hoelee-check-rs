@@ -337,7 +337,11 @@ async fn resolve_public_times_out_with_dns_timeout() {
 fn group(attrs: &check_core::ports::NameAttributes) -> BTreeMap<String, Vec<String>> {
     let mut out: BTreeMap<String, Vec<String>> = BTreeMap::new();
     for (name, value) in &attrs.0 {
-        out.entry(name.clone()).or_default().push(value.clone());
+        let slot = out.entry(name.clone()).or_default();
+        match value {
+            check_core::ports::NameValue::One(text) => slot.push(text.clone()),
+            check_core::ports::NameValue::Many(values) => slot.extend(values.iter().cloned()),
+        }
     }
     out
 }
@@ -431,7 +435,7 @@ fn certificate_parsing_matches_recorded_live_fixtures() {
             .expect("leaf parses");
             checked_leafs += 1;
 
-            assert_eq!(cert.authorized, authorized);
+            assert_eq!(cert.authorized, Some(authorized));
             assert_eq!(cert.authorization_error, authorization_error);
             assert_eq!(cert.protocol, protocol);
             assert_eq!(cert.signature_algorithm, None);
@@ -1127,7 +1131,7 @@ async fn inspect_tls_reports_a_self_signed_leaf_offline_verdict() {
     assert_eq!(info.address, "127.0.0.1");
     assert_eq!(info.alpn.as_deref(), Some("http/1.1"));
     let cert = info.cert.expect("certificate");
-    assert!(!cert.authorized);
+    assert_eq!(cert.authorized, Some(false));
     assert_eq!(
         cert.authorization_error.as_deref(),
         Some("DEPTH_ZERO_SELF_SIGNED_CERT")
@@ -1161,7 +1165,7 @@ async fn inspect_tls_reports_an_expired_certificate() {
         .await
         .expect("inspected");
     let cert = info.cert.expect("certificate");
-    assert!(!cert.authorized);
+    assert_eq!(cert.authorized, Some(false));
     assert_eq!(
         cert.authorization_error.as_deref(),
         Some("CERT_HAS_EXPIRED")

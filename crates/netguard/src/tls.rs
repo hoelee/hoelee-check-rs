@@ -4,7 +4,7 @@
 use std::sync::{Arc, OnceLock};
 use std::time::Duration;
 
-use check_core::ports::{ChainCertificate, HttpError, NameAttributes, PeerCertificate};
+use check_core::ports::{ChainCertificate, HttpError, NameAttributes, NameValue, PeerCertificate};
 pub use check_core::ports::{CipherInfo, TlsInfo};
 use rustls::client::WebPkiServerVerifier;
 use rustls::client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier};
@@ -67,23 +67,31 @@ const OID_SHORT_NAMES: [(&str, &str); 16] = [
 /// Duplicates stay in place (`OU` twice is two entries) — Node turns them into an array under the
 /// first occurrence's position, which iterates the same way.
 pub fn name_attributes(name: &X509Name<'_>) -> NameAttributes {
-    NameAttributes(
-        name.iter_attributes()
-            .map(|attr| {
-                let oid = attr.attr_type().to_id_string();
-                let short = OID_SHORT_NAMES
-                    .iter()
-                    .find(|(candidate, _)| *candidate == oid)
-                    .map(|(_, short)| (*short).to_string())
-                    .unwrap_or(oid);
-                let value = match attr.as_str() {
-                    Ok(text) => text.to_string(),
-                    Err(_) => String::from_utf8_lossy(attr.as_slice()).into_owned(),
-                };
-                (short, value)
-            })
-            .collect(),
-    )
+    let mut attributes: Vec<(String, NameValue)> = Vec::new();
+    for attr in name.iter_attributes() {
+        let oid = attr.attr_type().to_id_string();
+        let short = OID_SHORT_NAMES
+            .iter()
+            .find(|(candidate, _)| *candidate == oid)
+            .map(|(_, short)| (*short).to_string())
+            .unwrap_or(oid);
+        let value = match attr.as_str() {
+            Ok(text) => text.to_string(),
+            Err(_) => String::from_utf8_lossy(attr.as_slice()).into_owned(),
+        };
+        // OpenSSL allows a type to repeat; Node hands repeats over as an array, in order.
+        match attributes.iter_mut().find(|(key, _)| *key == short) {
+            Some((_, slot)) => match slot {
+                NameValue::One(first) => {
+                    let first = std::mem::take(first);
+                    *slot = NameValue::Many(vec![first, value]);
+                }
+                NameValue::Many(values) => values.push(value),
+            },
+            None => attributes.push((short, NameValue::One(value))),
+        }
+    }
+    NameAttributes(attributes)
 }
 
 /// `AA:BB:…` over the SHA-256 of the DER — Node `fingerprint256`.
@@ -220,7 +228,7 @@ pub(crate) fn peer_certificate(
         serial_number: serial_hex(cert.raw_serial()),
         fingerprint256: fingerprint256(leaf),
         signature_algorithm: None,
-        authorized,
+        authorized: Some(authorized),
         authorization_error,
         protocol,
         chain: read_certificates(chain_der),

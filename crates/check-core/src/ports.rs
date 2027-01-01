@@ -253,25 +253,67 @@ impl HttpResponse {
 /// `JSON.stringify(subject) === JSON.stringify(issuer)` — key order included — so this keeps
 /// insertion order and serialises as a JSON **object** (not an array of pairs).
 #[derive(Debug, Clone, Default, PartialEq, Eq, JsonSchema)]
-pub struct NameAttributes(pub Vec<(String, String)>);
+pub struct NameAttributes(pub Vec<(String, NameValue)>);
+
+/// A distinguished-name attribute value. OpenSSL allows a type to repeat (two `OU`s on a
+/// wildcard certificate); Node hands that over as an **array** (`"OU": ["a", "b"]`), a single
+/// value as a plain string — and `JSON.stringify(subject) === JSON.stringify(issuer)` sees the
+/// difference, so the shape is kept.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(untagged)]
+pub enum NameValue {
+    One(String),
+    Many(Vec<String>),
+}
+
+impl NameValue {
+    /// JS `String(value)`: an array joins with `,` (no space).
+    pub fn joined(&self) -> String {
+        match self {
+            NameValue::One(value) => value.clone(),
+            NameValue::Many(values) => values.join(","),
+        }
+    }
+}
+
+impl From<String> for NameValue {
+    fn from(value: String) -> Self {
+        NameValue::One(value)
+    }
+}
+
+impl From<&str> for NameValue {
+    fn from(value: &str) -> Self {
+        NameValue::One(value.to_owned())
+    }
+}
 
 impl NameAttributes {
-    /// The first value for `key` (`CN`, `O`, …), like JS `name.CN`.
+    /// The first value for `key` (`CN`, `O`, …).
     pub fn get(&self, key: &str) -> Option<&str> {
         self.0
             .iter()
             .find(|(candidate, _)| candidate == key)
-            .map(|(_, value)| value.as_str())
+            .and_then(|(_, value)| match value {
+                NameValue::One(text) => Some(text.as_str()),
+                NameValue::Many(values) => values.first().map(String::as_str),
+            })
+    }
+
+    /// `String(name[key])` — a repeated attribute joins with `,`.
+    pub fn get_joined(&self, key: &str) -> Option<String> {
+        self.0
+            .iter()
+            .find(|(candidate, _)| candidate == key)
+            .map(|(_, value)| value.joined())
     }
 
     pub fn is_empty(&self) -> bool {
         self.0.is_empty()
     }
 
-    pub fn iter(&self) -> impl Iterator<Item = (&str, &str)> {
-        self.0
-            .iter()
-            .map(|(key, value)| (key.as_str(), value.as_str()))
+    pub fn iter(&self) -> impl Iterator<Item = (&str, &NameValue)> {
+        self.0.iter().map(|(key, value)| (key.as_str(), value))
     }
 }
 
@@ -302,7 +344,7 @@ impl<'de> Deserialize<'de> for NameAttributes {
                 mut access: A,
             ) -> Result<NameAttributes, A::Error> {
                 let mut attributes = Vec::new();
-                while let Some((key, value)) = access.next_entry::<String, String>()? {
+                while let Some((key, value)) = access.next_entry::<String, NameValue>()? {
                     attributes.push((key, value));
                 }
                 Ok(NameAttributes(attributes))
@@ -320,7 +362,9 @@ impl<'de> Deserialize<'de> for NameAttributes {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ChainCertificate {
+    #[serde(default)]
     pub subject: NameAttributes,
+    #[serde(default)]
     pub issuer: NameAttributes,
     #[serde(default)]
     pub valid_from: Option<String>,
@@ -330,7 +374,9 @@ pub struct ChainCertificate {
     /// oracle's own `signatureAlgorithm` is always `null` (see ADR-003). Emitted as `null`.
     #[serde(default)]
     pub signature_algorithm: Option<String>,
+    #[serde(default)]
     pub fingerprint256: String,
+    #[serde(default)]
     pub self_signed: bool,
 }
 
@@ -343,7 +389,9 @@ pub struct ChainCertificate {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct PeerCertificate {
+    #[serde(default)]
     pub subject: NameAttributes,
+    #[serde(default)]
     pub issuer: NameAttributes,
     #[serde(default)]
     pub valid_from: Option<String>,
@@ -353,10 +401,14 @@ pub struct PeerCertificate {
     pub subject_alt_name: String,
     #[serde(default)]
     pub serial_number: String,
+    #[serde(default)]
     pub fingerprint256: String,
     #[serde(default)]
     pub signature_algorithm: Option<String>,
-    pub authorized: bool,
+    /// `Some(false)` is the oracle's `authorized: false` ("the TLS layer rejected it"); `None`
+    /// means the key was absent (a bare cert object), which the oracle treats as "not false".
+    #[serde(default)]
+    pub authorized: Option<bool>,
     #[serde(default)]
     pub authorization_error: Option<String>,
     #[serde(default)]
@@ -423,8 +475,11 @@ pub struct CipherInfo {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TlsInfo {
+    #[serde(default)]
     pub host: String,
+    #[serde(default)]
     pub port: u16,
+    #[serde(default)]
     pub address: String,
     #[serde(default)]
     pub alpn: Option<String>,
@@ -705,7 +760,7 @@ mod tests {
             serial_number: "00A1B2".into(),
             fingerprint256: "AA:BB".into(),
             signature_algorithm: None,
-            authorized: true,
+            authorized: Some(true),
             authorization_error: None,
             protocol: Some("TLSv1.3".into()),
             chain: vec![ChainCertificate {
