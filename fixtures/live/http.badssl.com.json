@@ -1,6 +1,6 @@
 {
   "domain": "http.badssl.com",
-  "capturedAt": "2027-01-01T04:39:48.478Z",
+  "capturedAt": "2027-01-01T09:32:46.069Z",
   "now": 1798804800000,
   "nowIso": "2027-01-01T12:00:00.000Z",
   "lookup": {
@@ -45,7 +45,42 @@
     },
     {
       "op": "resolveTxt",
-      "name": "default._domainkey.http.badssl.com",
+      "name": "dkim._domainkey.http.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "smtp._domainkey.http.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "k1._domainkey.http.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "mandrill._domainkey.http.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "google._domainkey.http.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "selector2._domainkey.http.badssl.com",
       "error": {
         "code": "ENODATA"
       }
@@ -53,6 +88,27 @@
     {
       "op": "resolveTxt",
       "name": "selector1._domainkey.http.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "default._domainkey.http.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "amazonses._domainkey.http.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "mail._domainkey.http.badssl.com",
       "error": {
         "code": "ENODATA"
       }
@@ -73,63 +129,7 @@
     },
     {
       "op": "resolveTxt",
-      "name": "mail._domainkey.http.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "k1._domainkey.http.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "google._domainkey.http.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
       "name": "s2._domainkey.http.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "dkim._domainkey.http.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "selector2._domainkey.http.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "mandrill._domainkey.http.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "amazonses._domainkey.http.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "smtp._domainkey.http.badssl.com",
       "error": {
         "code": "ENODATA"
       }
@@ -143,7 +143,7 @@
     },
     {
       "op": "resolveTxt",
-      "name": "_mta-sts.http.badssl.com",
+      "name": "default._bimi.http.badssl.com",
       "error": {
         "code": "ENODATA"
       }
@@ -157,7 +157,7 @@
     },
     {
       "op": "resolveTxt",
-      "name": "default._bimi.http.badssl.com",
+      "name": "_mta-sts.http.badssl.com",
       "error": {
         "code": "ENODATA"
       }
@@ -188,8 +188,8 @@
       },
       "error": {
         "name": "NetGuardError",
-        "code": "timeout",
-        "message": "The site did not answer in time."
+        "code": "request_failed",
+        "message": "read ECONNRESET"
       }
     },
     {
@@ -219,7 +219,7 @@
             "nginx/1.10.3 (Ubuntu)"
           ],
           "date": [
-            "Fri, 01 Jan 2027 04:40:01 GMT"
+            "Fri, 01 Jan 2027 09:32:56 GMT"
           ],
           "content-type": [
             "text/html"
@@ -261,10 +261,142 @@
         "method": "HEAD",
         "timeoutMs": 5000
       },
-      "error": {
-        "name": "NetGuardError",
-        "code": "request_failed",
-        "message": "read ECONNRESET"
+      "ok": {
+        "status": 200,
+        "headers": {
+          "server": [
+            "nginx/1.10.3 (Ubuntu)"
+          ],
+          "date": [
+            "Fri, 01 Jan 2027 09:32:57 GMT"
+          ],
+          "content-type": [
+            "text/html"
+          ],
+          "content-length": [
+            "11673"
+          ],
+          "last-modified": [
+            "Tue, 29 Dec 2026 21:00:40 GMT"
+          ],
+          "connection": [
+            "close"
+          ],
+          "etag": [
+            "\"6b341f78-2d99\""
+          ],
+          "cache-control": [
+            "no-store"
+          ],
+          "accept-ranges": [
+            "bytes"
+          ]
+        },
+        "body": "",
+        "bodyBytes": 0,
+        "decodedBytes": 0,
+        "contentEncoding": null,
+        "url": "https://badssl.com/",
+        "address": "104.154.89.105",
+        "family": 4,
+        "truncated": false,
+        "tls": {
+          "subject": {
+            "CN": "*.badssl.com"
+          },
+          "issuer": {
+            "C": "US",
+            "O": "Let's Encrypt",
+            "CN": "YR2"
+          },
+          "validFrom": "Dec  1 20:02:53 2026 GMT",
+          "validTo": "Mar  1 20:02:52 2027 GMT",
+          "subjectAltName": "DNS:*.badssl.com, DNS:badssl.com",
+          "serialNumber": "05EB5F277C58B60954389C081E5E57AA34FA",
+          "fingerprint256": "8D:EA:B5:2F:11:B0:C1:4F:BB:23:E1:69:1A:DB:30:D6:ED:63:C0:FE:C5:07:1C:90:3B:92:C9:9F:E4:AD:71:38",
+          "signatureAlgorithm": null,
+          "authorized": true,
+          "authorizationError": null,
+          "protocol": "TLSv1.2",
+          "chain": [
+            {
+              "subject": {
+                "CN": "*.badssl.com"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "Let's Encrypt",
+                "CN": "YR2"
+              },
+              "validFrom": "Dec  1 20:02:53 2026 GMT",
+              "validTo": "Mar  1 20:02:52 2027 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "8D:EA:B5:2F:11:B0:C1:4F:BB:23:E1:69:1A:DB:30:D6:ED:63:C0:FE:C5:07:1C:90:3B:92:C9:9F:E4:AD:71:38",
+              "selfSigned": false,
+              "validFromMs": 1796155373000,
+              "validToMs": 1803931372000
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "Let's Encrypt",
+                "CN": "YR2"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "ISRG",
+                "CN": "Root YR"
+              },
+              "validFrom": "Sep  3 00:00:00 2025 GMT",
+              "validTo": "Sep  2 23:59:59 2028 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "23:8B:85:A0:09:9C:65:B9:70:47:7D:57:24:F1:A1:D4:75:CE:50:58:CF:FE:4E:FA:87:33:89:9B:DB:86:3C:47",
+              "selfSigned": false,
+              "validFromMs": 1756857600000,
+              "validToMs": 1851551999000
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "ISRG",
+                "CN": "Root YR"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "Internet Security Research Group",
+                "CN": "ISRG Root X1"
+              },
+              "validFrom": "May 13 00:00:00 2026 GMT",
+              "validTo": "Sep  2 23:59:59 2032 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "07:26:39:D0:B1:40:D5:BF:FA:E1:6A:D9:C3:F6:CC:60:86:04:06:21:F5:1E:E6:1A:6D:46:A8:91:5C:07:CF:76",
+              "selfSigned": false,
+              "validFromMs": 1778630400000,
+              "validToMs": 1977782399000
+            },
+            {
+              "subject": {
+                "C": "US",
+                "O": "Internet Security Research Group",
+                "CN": "ISRG Root X1"
+              },
+              "issuer": {
+                "C": "US",
+                "O": "Internet Security Research Group",
+                "CN": "ISRG Root X1"
+              },
+              "validFrom": "Jun  4 11:04:38 2015 GMT",
+              "validTo": "Jun  4 11:04:38 2035 GMT",
+              "signatureAlgorithm": null,
+              "fingerprint256": "96:BC:EC:06:26:49:76:F3:74:60:77:9A:CF:28:C5:A7:CF:E8:A3:C0:AA:E1:1A:8F:FC:EE:05:C0:BD:DF:08:C6",
+              "selfSigned": true,
+              "validFromMs": 1433415878000,
+              "validToMs": 2064567878000
+            }
+          ],
+          "validFromMs": 1796155373000,
+          "validToMs": 1803931372000
+        }
       }
     },
     {
@@ -329,7 +461,9 @@
                 "validTo": "Mar  1 20:02:52 2027 GMT",
                 "signatureAlgorithm": null,
                 "fingerprint256": "8D:EA:B5:2F:11:B0:C1:4F:BB:23:E1:69:1A:DB:30:D6:ED:63:C0:FE:C5:07:1C:90:3B:92:C9:9F:E4:AD:71:38",
-                "selfSigned": false
+                "selfSigned": false,
+                "validFromMs": 1796155373000,
+                "validToMs": 1803931372000
               },
               {
                 "subject": {
@@ -346,7 +480,9 @@
                 "validTo": "Sep  2 23:59:59 2028 GMT",
                 "signatureAlgorithm": null,
                 "fingerprint256": "23:8B:85:A0:09:9C:65:B9:70:47:7D:57:24:F1:A1:D4:75:CE:50:58:CF:FE:4E:FA:87:33:89:9B:DB:86:3C:47",
-                "selfSigned": false
+                "selfSigned": false,
+                "validFromMs": 1756857600000,
+                "validToMs": 1851551999000
               },
               {
                 "subject": {
@@ -363,7 +499,9 @@
                 "validTo": "Sep  2 23:59:59 2032 GMT",
                 "signatureAlgorithm": null,
                 "fingerprint256": "07:26:39:D0:B1:40:D5:BF:FA:E1:6A:D9:C3:F6:CC:60:86:04:06:21:F5:1E:E6:1A:6D:46:A8:91:5C:07:CF:76",
-                "selfSigned": false
+                "selfSigned": false,
+                "validFromMs": 1778630400000,
+                "validToMs": 1977782399000
               },
               {
                 "subject": {
@@ -380,9 +518,13 @@
                 "validTo": "Jun  4 11:04:38 2035 GMT",
                 "signatureAlgorithm": null,
                 "fingerprint256": "96:BC:EC:06:26:49:76:F3:74:60:77:9A:CF:28:C5:A7:CF:E8:A3:C0:AA:E1:1A:8F:FC:EE:05:C0:BD:DF:08:C6",
-                "selfSigned": true
+                "selfSigned": true,
+                "validFromMs": 1433415878000,
+                "validToMs": 2064567878000
               }
-            ]
+            ],
+            "validFromMs": 1796155373000,
+            "validToMs": 1803931372000
           },
           "chain": [
             {
@@ -398,7 +540,9 @@
               "validTo": "Mar  1 20:02:52 2027 GMT",
               "signatureAlgorithm": null,
               "fingerprint256": "8D:EA:B5:2F:11:B0:C1:4F:BB:23:E1:69:1A:DB:30:D6:ED:63:C0:FE:C5:07:1C:90:3B:92:C9:9F:E4:AD:71:38",
-              "selfSigned": false
+              "selfSigned": false,
+              "validFromMs": 1796155373000,
+              "validToMs": 1803931372000
             },
             {
               "subject": {
@@ -415,7 +559,9 @@
               "validTo": "Sep  2 23:59:59 2028 GMT",
               "signatureAlgorithm": null,
               "fingerprint256": "23:8B:85:A0:09:9C:65:B9:70:47:7D:57:24:F1:A1:D4:75:CE:50:58:CF:FE:4E:FA:87:33:89:9B:DB:86:3C:47",
-              "selfSigned": false
+              "selfSigned": false,
+              "validFromMs": 1756857600000,
+              "validToMs": 1851551999000
             },
             {
               "subject": {
@@ -432,7 +578,9 @@
               "validTo": "Sep  2 23:59:59 2032 GMT",
               "signatureAlgorithm": null,
               "fingerprint256": "07:26:39:D0:B1:40:D5:BF:FA:E1:6A:D9:C3:F6:CC:60:86:04:06:21:F5:1E:E6:1A:6D:46:A8:91:5C:07:CF:76",
-              "selfSigned": false
+              "selfSigned": false,
+              "validFromMs": 1778630400000,
+              "validToMs": 1977782399000
             },
             {
               "subject": {
@@ -449,7 +597,9 @@
               "validTo": "Jun  4 11:04:38 2035 GMT",
               "signatureAlgorithm": null,
               "fingerprint256": "96:BC:EC:06:26:49:76:F3:74:60:77:9A:CF:28:C5:A7:CF:E8:A3:C0:AA:E1:1A:8F:FC:EE:05:C0:BD:DF:08:C6",
-              "selfSigned": true
+              "selfSigned": true,
+              "validFromMs": 1433415878000,
+              "validToMs": 2064567878000
             }
           ]
         },
@@ -483,7 +633,7 @@
             "nginx/1.10.3 (Ubuntu)"
           ],
           "date": [
-            "Fri, 01 Jan 2027 04:39:56 GMT"
+            "Fri, 01 Jan 2027 09:32:50 GMT"
           ],
           "content-type": [
             "text/html"
@@ -522,7 +672,7 @@
           "nginx/1.10.3 (Ubuntu)"
         ],
         "date": [
-          "Fri, 01 Jan 2027 04:39:56 GMT"
+          "Fri, 01 Jan 2027 09:32:50 GMT"
         ],
         "content-type": [
           "text/html"
@@ -674,7 +824,7 @@
         {
           "level": "info",
           "code": "tls_redirect_unchecked",
-          "message": "The redirect to http.badssl.com could not be followed (it did not answer in time), so the certificate there was not checked. The verdict above is for http.badssl.com only."
+          "message": "The redirect to http.badssl.com could not be followed (the connection failed), so the certificate there was not checked. The verdict above is for http.badssl.com only."
         }
       ]
     },
@@ -760,7 +910,7 @@
     },
     "host-shape": {
       "state": "warn",
-      "summary": "http.badssl.com only answers on http, so a customer who types it gets an unencrypted page.",
+      "summary": "http.badssl.com ends on http://http.badssl.com/ but badssl.com ends on https://badssl.com/, so the same site has two addresses and a shared link can land on the wrong one.",
       "evidence": [
         {
           "label": "https://http.badssl.com/",
@@ -768,7 +918,7 @@
         },
         {
           "label": "https://badssl.com/",
-          "value": "not judged -- the request failed"
+          "value": "https://badssl.com/ (200)"
         }
       ],
       "findings": [
@@ -779,9 +929,10 @@
           "fix": "Serve the site on https and send every http request to the https address with a permanent (301) redirect."
         },
         {
-          "level": "info",
-          "code": "host_form_unjudged",
-          "message": "badssl.com could not be judged -- the request failed."
+          "level": "warn",
+          "code": "host_forms_split",
+          "message": "http.badssl.com ends on http://http.badssl.com/ but badssl.com ends on https://badssl.com/, so the same site has two addresses.",
+          "fix": "Redirect one form to the other with a permanent (301) redirect so both land on the same page."
         }
       ]
     },

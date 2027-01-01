@@ -57,9 +57,13 @@
             "validTo": "Dec 28 21:00:24 2028 GMT",
             "signatureAlgorithm": null,
             "fingerprint256": "19:31:E6:FF:E2:7D:65:FF:67:89:E3:29:8C:8D:69:06:99:FE:49:FC:55:AA:2A:D2:57:B6:58:A1:A6:E4:8D:25",
-            "selfSigned": true
+            "selfSigned": true,
+            "validFromMs": 1798578024000,
+            "validToMs": 1861650024000
           }
-        ]
+        ],
+        "validFromMs": 1798578024000,
+        "validToMs": 1861650024000
       },
       "chain": [
         {
@@ -81,7 +85,9 @@
           "validTo": "Dec 28 21:00:24 2028 GMT",
           "signatureAlgorithm": null,
           "fingerprint256": "19:31:E6:FF:E2:7D:65:FF:67:89:E3:29:8C:8D:69:06:99:FE:49:FC:55:AA:2A:D2:57:B6:58:A1:A6:E4:8D:25",
-          "selfSigned": true
+          "selfSigned": true,
+          "validFromMs": 1798578024000,
+          "validToMs": 1861650024000
         }
       ]
     },

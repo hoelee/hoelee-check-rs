@@ -1,7 +1,7 @@
 {
   "module": "mail-auth",
   "fn": "readDkimKey",
-  "note": "live google._domainkey.example.com",
+  "note": "live default._domainkey.example.com",
   "args": [
     [
       "v=DKIM1; p="

@@ -6,7 +6,7 @@
     {
       "host": "digikedai.com",
       "port": 443,
-      "address": "104.21.6.75",
+      "address": "172.67.134.154",
       "alpn": "http/1.1",
       "cipher": {
         "name": "TLS_AES_256_GCM_SHA384",
@@ -45,7 +45,9 @@
             "validTo": "Feb 18 01:47:02 2027 GMT",
             "signatureAlgorithm": null,
             "fingerprint256": "B2:51:21:E1:70:7D:B1:33:69:8E:1F:76:14:AD:65:C2:E5:39:14:96:EB:C3:4F:9A:5A:44:06:39:5A:22:B0:6F",
-            "selfSigned": false
+            "selfSigned": false,
+            "validFromMs": 1797734903000,
+            "validToMs": 1802915222000
           },
           {
             "subject": {
@@ -62,7 +64,9 @@
             "validTo": "Oct 24 14:00:00 2029 GMT",
             "signatureAlgorithm": null,
             "fingerprint256": "92:49:89:44:0A:69:30:0E:66:25:2E:AA:E1:AC:CC:72:FB:2C:BA:FF:F3:16:07:7F:2A:FB:78:4C:5A:41:C5:24",
-            "selfSigned": false
+            "selfSigned": false,
+            "validFromMs": 1797325200000,
+            "validToMs": 1887544800000
           },
           {
             "subject": {
@@ -80,9 +84,13 @@
             "validTo": "Jan 28 00:00:42 2028 GMT",
             "signatureAlgorithm": null,
             "fingerprint256": "76:B2:7B:80:A5:80:27:DC:3C:F1:DA:68:DA:C1:70:10:ED:93:99:7D:0B:60:3E:2F:AD:BE:85:01:24:93:B5:A7",
-            "selfSigned": false
+            "selfSigned": false,
+            "validFromMs": 1700019801000,
+            "validToMs": 1832630442000
           }
-        ]
+        ],
+        "validFromMs": 1797734903000,
+        "validToMs": 1802915222000
       },
       "chain": [
         {
@@ -98,7 +106,9 @@
           "validTo": "Feb 18 01:47:02 2027 GMT",
           "signatureAlgorithm": null,
           "fingerprint256": "B2:51:21:E1:70:7D:B1:33:69:8E:1F:76:14:AD:65:C2:E5:39:14:96:EB:C3:4F:9A:5A:44:06:39:5A:22:B0:6F",
-          "selfSigned": false
+          "selfSigned": false,
+          "validFromMs": 1797734903000,
+          "validToMs": 1802915222000
         },
         {
           "subject": {
@@ -115,7 +125,9 @@
           "validTo": "Oct 24 14:00:00 2029 GMT",
           "signatureAlgorithm": null,
           "fingerprint256": "92:49:89:44:0A:69:30:0E:66:25:2E:AA:E1:AC:CC:72:FB:2C:BA:FF:F3:16:07:7F:2A:FB:78:4C:5A:41:C5:24",
-          "selfSigned": false
+          "selfSigned": false,
+          "validFromMs": 1797325200000,
+          "validToMs": 1887544800000
         },
         {
           "subject": {
@@ -133,7 +145,9 @@
           "validTo": "Jan 28 00:00:42 2028 GMT",
           "signatureAlgorithm": null,
           "fingerprint256": "76:B2:7B:80:A5:80:27:DC:3C:F1:DA:68:DA:C1:70:10:ED:93:99:7D:0B:60:3E:2F:AD:BE:85:01:24:93:B5:A7",
-          "selfSigned": false
+          "selfSigned": false,
+          "validFromMs": 1700019801000,
+          "validToMs": 1832630442000
         }
       ]
     },
@@ -192,7 +206,7 @@
       },
       {
         "label": "address",
-        "value": "104.21.6.75"
+        "value": "172.67.134.154"
       }
     ],
     "daysToExpiry": 47,

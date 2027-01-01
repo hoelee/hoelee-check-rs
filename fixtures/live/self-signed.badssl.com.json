@@ -1,6 +1,6 @@
 {
   "domain": "self-signed.badssl.com",
-  "capturedAt": "2027-01-01T04:39:31.510Z",
+  "capturedAt": "2027-01-01T09:33:21.317Z",
   "now": 1798804800000,
   "nowIso": "2027-01-01T12:00:00.000Z",
   "lookup": {
@@ -23,14 +23,14 @@
   },
   "dns": [
     {
-      "op": "resolveTxt",
+      "op": "resolveMx",
       "name": "self-signed.badssl.com",
       "error": {
         "code": "ENODATA"
       }
     },
     {
-      "op": "resolveMx",
+      "op": "resolveTxt",
       "name": "self-signed.badssl.com",
       "error": {
         "code": "ENODATA"
@@ -59,34 +59,6 @@
     },
     {
       "op": "resolveTxt",
-      "name": "mandrill._domainkey.self-signed.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "k2._domainkey.self-signed.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "k1._domainkey.self-signed.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "default._domainkey.self-signed.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
       "name": "google._domainkey.self-signed.badssl.com",
       "error": {
         "code": "ENODATA"
@@ -95,6 +67,13 @@
     {
       "op": "resolveTxt",
       "name": "s1._domainkey.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "amazonses._domainkey.self-signed.badssl.com",
       "error": {
         "code": "ENODATA"
       }
@@ -115,7 +94,7 @@
     },
     {
       "op": "resolveTxt",
-      "name": "amazonses._domainkey.self-signed.badssl.com",
+      "name": "mandrill._domainkey.self-signed.badssl.com",
       "error": {
         "code": "ENODATA"
       }
@@ -130,6 +109,27 @@
     {
       "op": "resolveTxt",
       "name": "s2._domainkey.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "k1._domainkey.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "k2._domainkey.self-signed.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "default._domainkey.self-signed.badssl.com",
       "error": {
         "code": "ENODATA"
       }
@@ -219,7 +219,7 @@
             "nginx/1.10.3 (Ubuntu)"
           ],
           "date": [
-            "Fri, 01 Jan 2027 04:39:38 GMT"
+            "Fri, 01 Jan 2027 09:33:26 GMT"
           ],
           "content-type": [
             "text/html"
@@ -259,7 +259,7 @@
             "nginx/1.10.3 (Ubuntu)"
           ],
           "date": [
-            "Fri, 01 Jan 2027 04:39:40 GMT"
+            "Fri, 01 Jan 2027 09:33:27 GMT"
           ],
           "content-type": [
             "text/html"
@@ -292,9 +292,23 @@
         "family": 4,
         "truncated": false,
         "tls": {
-          "alpn": null,
-          "cipher": null,
-          "cert": null,
+          "subject": {
+            "CN": "*.badssl.com"
+          },
+          "issuer": {
+            "C": "US",
+            "O": "Let's Encrypt",
+            "CN": "YR2"
+          },
+          "validFrom": "Dec  1 20:02:53 2026 GMT",
+          "validTo": "Mar  1 20:02:52 2027 GMT",
+          "subjectAltName": "DNS:*.badssl.com, DNS:badssl.com",
+          "serialNumber": "05EB5F277C58B60954389C081E5E57AA34FA",
+          "fingerprint256": "8D:EA:B5:2F:11:B0:C1:4F:BB:23:E1:69:1A:DB:30:D6:ED:63:C0:FE:C5:07:1C:90:3B:92:C9:9F:E4:AD:71:38",
+          "signatureAlgorithm": null,
+          "authorized": true,
+          "authorizationError": null,
+          "protocol": "TLSv1.2",
           "chain": [
             {
               "subject": {
@@ -309,7 +323,9 @@
               "validTo": "Mar  1 20:02:52 2027 GMT",
               "signatureAlgorithm": null,
               "fingerprint256": "8D:EA:B5:2F:11:B0:C1:4F:BB:23:E1:69:1A:DB:30:D6:ED:63:C0:FE:C5:07:1C:90:3B:92:C9:9F:E4:AD:71:38",
-              "selfSigned": false
+              "selfSigned": false,
+              "validFromMs": 1796155373000,
+              "validToMs": 1803931372000
             },
             {
               "subject": {
@@ -326,7 +342,9 @@
               "validTo": "Sep  2 23:59:59 2028 GMT",
               "signatureAlgorithm": null,
               "fingerprint256": "23:8B:85:A0:09:9C:65:B9:70:47:7D:57:24:F1:A1:D4:75:CE:50:58:CF:FE:4E:FA:87:33:89:9B:DB:86:3C:47",
-              "selfSigned": false
+              "selfSigned": false,
+              "validFromMs": 1756857600000,
+              "validToMs": 1851551999000
             },
             {
               "subject": {
@@ -343,7 +361,9 @@
               "validTo": "Sep  2 23:59:59 2032 GMT",
               "signatureAlgorithm": null,
               "fingerprint256": "07:26:39:D0:B1:40:D5:BF:FA:E1:6A:D9:C3:F6:CC:60:86:04:06:21:F5:1E:E6:1A:6D:46:A8:91:5C:07:CF:76",
-              "selfSigned": false
+              "selfSigned": false,
+              "validFromMs": 1778630400000,
+              "validToMs": 1977782399000
             },
             {
               "subject": {
@@ -360,9 +380,13 @@
               "validTo": "Jun  4 11:04:38 2035 GMT",
               "signatureAlgorithm": null,
               "fingerprint256": "96:BC:EC:06:26:49:76:F3:74:60:77:9A:CF:28:C5:A7:CF:E8:A3:C0:AA:E1:1A:8F:FC:EE:05:C0:BD:DF:08:C6",
-              "selfSigned": true
+              "selfSigned": true,
+              "validFromMs": 1433415878000,
+              "validToMs": 2064567878000
             }
-          ]
+          ],
+          "validFromMs": 1796155373000,
+          "validToMs": 1803931372000
         }
       }
     },
@@ -377,8 +401,8 @@
       },
       "error": {
         "name": "NetGuardError",
-        "code": "timeout",
-        "message": "The site did not answer in time."
+        "code": "request_failed",
+        "message": "read ECONNRESET"
       }
     }
   ],
@@ -440,9 +464,13 @@
                 "validTo": "Dec 28 21:00:24 2028 GMT",
                 "signatureAlgorithm": null,
                 "fingerprint256": "19:31:E6:FF:E2:7D:65:FF:67:89:E3:29:8C:8D:69:06:99:FE:49:FC:55:AA:2A:D2:57:B6:58:A1:A6:E4:8D:25",
-                "selfSigned": true
+                "selfSigned": true,
+                "validFromMs": 1798578024000,
+                "validToMs": 1861650024000
               }
-            ]
+            ],
+            "validFromMs": 1798578024000,
+            "validToMs": 1861650024000
           },
           "chain": [
             {
@@ -464,7 +492,9 @@
               "validTo": "Dec 28 21:00:24 2028 GMT",
               "signatureAlgorithm": null,
               "fingerprint256": "19:31:E6:FF:E2:7D:65:FF:67:89:E3:29:8C:8D:69:06:99:FE:49:FC:55:AA:2A:D2:57:B6:58:A1:A6:E4:8D:25",
-              "selfSigned": true
+              "selfSigned": true,
+              "validFromMs": 1798578024000,
+              "validToMs": 1861650024000
             }
           ]
         },
@@ -651,7 +681,7 @@
     },
     "hardening": {
       "state": "not-evaluated",
-      "summary": "The site did not answer in time, so nothing was judged about how it serves pages.",
+      "summary": "The page could not be loaded, so nothing was judged about how it is served.",
       "evidence": [
         {
           "label": "address",
@@ -659,7 +689,7 @@
         },
         {
           "label": "reason",
-          "value": "timeout"
+          "value": "request_failed"
         }
       ],
       "findings": []

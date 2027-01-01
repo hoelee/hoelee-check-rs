@@ -6,7 +6,7 @@
     {
       "host": "google.com",
       "port": 443,
-      "address": "173.194.41.102",
+      "address": "173.194.41.101",
       "alpn": "http/1.1",
       "cipher": {
         "name": "TLS_AES_256_GCM_SHA384",
@@ -45,7 +45,9 @@
             "validTo": "Feb 22 08:34:08 2027 GMT",
             "signatureAlgorithm": null,
             "fingerprint256": "C2:D6:D8:83:12:A0:ED:3F:96:8A:B2:D6:3C:E1:3E:E0:5A:3B:5B:CE:AB:9C:8C:29:91:6A:B3:87:0D:14:AB:5D",
-            "selfSigned": false
+            "selfSigned": false,
+            "validFromMs": 1796027649000,
+            "validToMs": 1803285248000
           },
           {
             "subject": {
@@ -62,7 +64,9 @@
             "validTo": "Feb 20 14:00:00 2029 GMT",
             "signatureAlgorithm": null,
             "fingerprint256": "E6:FE:22:BF:45:E4:F0:D3:B8:5C:59:E0:2C:0F:49:54:18:E1:EB:8D:32:10:F7:88:D4:8C:D5:E1:CB:54:7C:D4",
-            "selfSigned": false
+            "selfSigned": false,
+            "validFromMs": 1702458000000,
+            "validToMs": 1866290400000
           },
           {
             "subject": {
@@ -80,9 +84,13 @@
             "validTo": "Jan 28 00:00:42 2028 GMT",
             "signatureAlgorithm": null,
             "fingerprint256": "3E:E0:27:8D:F7:1F:A3:C1:25:C4:CD:48:7F:01:D7:74:69:4E:6F:C5:7E:0C:D9:4C:24:EF:D7:69:13:39:18:E5",
-            "selfSigned": false
+            "selfSigned": false,
+            "validFromMs": 1592524842000,
+            "validToMs": 1832630442000
           }
-        ]
+        ],
+        "validFromMs": 1796027649000,
+        "validToMs": 1803285248000
       },
       "chain": [
         {
@@ -98,7 +106,9 @@
           "validTo": "Feb 22 08:34:08 2027 GMT",
           "signatureAlgorithm": null,
           "fingerprint256": "C2:D6:D8:83:12:A0:ED:3F:96:8A:B2:D6:3C:E1:3E:E0:5A:3B:5B:CE:AB:9C:8C:29:91:6A:B3:87:0D:14:AB:5D",
-          "selfSigned": false
+          "selfSigned": false,
+          "validFromMs": 1796027649000,
+          "validToMs": 1803285248000
         },
         {
           "subject": {
@@ -115,7 +125,9 @@
           "validTo": "Feb 20 14:00:00 2029 GMT",
           "signatureAlgorithm": null,
           "fingerprint256": "E6:FE:22:BF:45:E4:F0:D3:B8:5C:59:E0:2C:0F:49:54:18:E1:EB:8D:32:10:F7:88:D4:8C:D5:E1:CB:54:7C:D4",
-          "selfSigned": false
+          "selfSigned": false,
+          "validFromMs": 1702458000000,
+          "validToMs": 1866290400000
         },
         {
           "subject": {
@@ -133,7 +145,9 @@
           "validTo": "Jan 28 00:00:42 2028 GMT",
           "signatureAlgorithm": null,
           "fingerprint256": "3E:E0:27:8D:F7:1F:A3:C1:25:C4:CD:48:7F:01:D7:74:69:4E:6F:C5:7E:0C:D9:4C:24:EF:D7:69:13:39:18:E5",
-          "selfSigned": false
+          "selfSigned": false,
+          "validFromMs": 1592524842000,
+          "validToMs": 1832630442000
         }
       ]
     },
@@ -192,7 +206,7 @@
       },
       {
         "label": "address",
-        "value": "173.194.41.102"
+        "value": "173.194.41.101"
       }
     ],
     "daysToExpiry": 51,

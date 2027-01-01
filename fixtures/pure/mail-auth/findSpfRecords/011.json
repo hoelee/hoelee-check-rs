@@ -1,10 +1,10 @@
 {
   "module": "mail-auth",
   "fn": "findSpfRecords",
-  "note": "resolveTxt(_mta-sts.google.com)",
+  "note": "resolveTxt(_smtp._tls.google.com)",
   "args": [
     [
-      "v=STSv1; id=20210803T010101;"
+      "v=TLSRPTv1;rua=mailto:sts-reports@google.com"
     ]
   ],
   "expected": []

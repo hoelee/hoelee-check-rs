@@ -13,7 +13,8 @@
             "O": "Example CA",
             "CN": "Example R1"
           },
-          "signatureAlgorithm": "sha256WithRSAEncryption"
+          "signatureAlgorithm": "sha256WithRSAEncryption",
+          "validToMs": 1798804799000
         },
         "chain": [
           {
@@ -23,7 +24,8 @@
               "O": "Example CA",
               "CN": "Example R1"
             },
-            "signatureAlgorithm": "sha256WithRSAEncryption"
+            "signatureAlgorithm": "sha256WithRSAEncryption",
+            "validToMs": 1798804799000
           }
         ]
       },

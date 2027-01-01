@@ -4,7 +4,7 @@
   "note": "live set-cookie microsoft.com",
   "args": [
     [
-      "CAS_PROGRAM=REDACTED; expires=Fri, 01-Jan-2027 04:39:10 GMT; path=/; secure; SameSite=None"
+      "CAS_PROGRAM=REDACTED; expires=Fri, 01-Jan-2027 09:32:20 GMT; path=/; secure; SameSite=None"
     ]
   ],
   "expected": {

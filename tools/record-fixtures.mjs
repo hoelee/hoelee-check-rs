@@ -115,23 +115,49 @@ function errorPayload(err) {
   };
 }
 
-/** readCertificate() shape, minus anything non-deterministic. */
-function sanitizeCert(cert) {
-  if (!cert) return null;
-  return JSON.parse(JSON.stringify(cert));
+/** Adds `validFromMs` / `validToMs` (Date.parse of OpenSSL's "Dec 20 02:48:23 2026 GMT" string)
+ *  next to the string form, on the certificate itself and on every `chain[i]`. Only adds a key when
+ *  the matching string is present. */
+function addCertMs(cert) {
+  if (!cert || typeof cert !== 'object') return cert;
+  const out = { ...cert };
+  if (out.validFromMs === undefined && typeof out.validFrom === 'string') {
+    const ms = Date.parse(out.validFrom);
+    out.validFromMs = Number.isFinite(ms) ? ms : null;
+  }
+  if (out.validToMs === undefined && typeof out.validTo === 'string') {
+    const ms = Date.parse(out.validTo);
+    out.validToMs = Number.isFinite(ms) ? ms : null;
+  }
+  if (Array.isArray(out.chain)) out.chain = out.chain.map(addCertMs);
+  return out;
 }
 
+/** readCertificate() shape, minus anything non-deterministic; carries validFromMs/validToMs. */
+function sanitizeCert(cert) {
+  if (!cert) return null;
+  return addCertMs(JSON.parse(JSON.stringify(cert)));
+}
+
+/** Two shapes ride on `res` / `inspectTls()`; distinguish them by `hasOwnProperty('cert')`, not
+ *  truthiness — an inspect result can legitimately carry `cert: null`. */
 function sanitizeTlsInfo(info) {
   if (!info) return null;
-  return {
-    host: info.host,
-    port: info.port,
-    address: info.address,
-    alpn: info.alpn ?? null,
-    cipher: info.cipher ?? null,
-    cert: sanitizeCert(info.cert),
-    chain: info.chain ?? (info.cert && info.cert.chain) ?? []
-  };
+  if (Object.prototype.hasOwnProperty.call(info, 'cert')) {
+    // inspectTls() output: { host, port, address, alpn, cipher, cert, chain }
+    const chain = info.chain ?? (info.cert && info.cert.chain) ?? [];
+    return {
+      host: info.host,
+      port: info.port,
+      address: info.address,
+      alpn: info.alpn ?? null,
+      cipher: info.cipher ?? null,
+      cert: sanitizeCert(info.cert),
+      chain: Array.isArray(chain) ? chain.map(addCertMs) : []
+    };
+  }
+  // readCertificate() output on a response (flat leaf fields + chain) — copy whole, never reshape.
+  return sanitizeCert(info);
 }
 
 /** requestOnce() result as stored in fixtures (no timing, headers arrayed, cookies redacted). */
@@ -578,23 +604,16 @@ const SYNTHETIC = [
 
 /** Boundary cases for `Math.floor((validToMs - now) / DAY_MS)` in summariseTls(). */
 function tlsExpirySynthetic(now) {
-  const info = (validTo) => ({
-    host: 'example.com',
-    cert: {
-      validTo,
-      subjectAltName: 'DNS:example.com',
-      issuer: { O: 'Example CA', CN: 'Example R1' },
-      signatureAlgorithm: 'sha256WithRSAEncryption'
-    },
-    chain: [
-      {
-        validTo,
-        subjectAltName: 'DNS:example.com',
-        issuer: { O: 'Example CA', CN: 'Example R1' },
-        signatureAlgorithm: 'sha256WithRSAEncryption'
-      }
-    ]
+  const leaf = (validTo) => addCertMs({
+    validTo,
+    subjectAltName: 'DNS:example.com',
+    issuer: { O: 'Example CA', CN: 'Example R1' },
+    signatureAlgorithm: 'sha256WithRSAEncryption'
   });
+  const info = (validTo) => {
+    const cert = leaf(validTo);
+    return { host: 'example.com', cert, chain: [{ ...cert }] };
+  };
   const at = (validTo) => [[info(validTo), { host: 'example.com', now }]];
   return [
     ['tls', 'summariseTls', at('Jan  1 11:59:59 2027 GMT'), 'floor not trunc: one second past expiry is -1 day, not 0'],

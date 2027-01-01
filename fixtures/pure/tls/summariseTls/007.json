@@ -53,7 +53,9 @@
             "validTo": "Mar 17 09:37:14 2027 GMT",
             "signatureAlgorithm": null,
             "fingerprint256": "D9:F6:F3:86:AC:F7:C9:35:93:B5:1B:98:F2:B7:05:31:66:D7:BF:48:E9:11:64:50:2B:17:97:02:36:D5:39:51",
-            "selfSigned": false
+            "selfSigned": false,
+            "validFromMs": 1796639834000,
+            "validToMs": 1805276234000
           },
           {
             "subject": {
@@ -70,7 +72,9 @@
             "validTo": "Jun  3 20:03:03 2029 GMT",
             "signatureAlgorithm": null,
             "fingerprint256": "6E:BF:F9:27:29:7A:5B:3A:AF:5E:AE:67:22:52:C3:6A:51:58:47:3F:A5:BB:F0:E2:95:08:D5:52:83:58:F8:3B",
-            "selfSigned": false
+            "selfSigned": false,
+            "validFromMs": 1754078583000,
+            "validToMs": 1875211383000
           },
           {
             "subject": {
@@ -88,7 +92,9 @@
             "validTo": "Jun 19 23:59:59 2029 GMT",
             "signatureAlgorithm": null,
             "fingerprint256": "DD:CD:1E:8A:20:63:8D:4A:AF:F7:20:1B:B1:D5:64:52:AC:D2:C7:59:F1:68:6B:DC:38:F7:3D:D1:57:32:BD:C2",
-            "selfSigned": false
+            "selfSigned": false,
+            "validFromMs": 1747785600000,
+            "validToMs": 1876607999000
           },
           {
             "subject": {
@@ -107,9 +113,13 @@
             "validTo": "Jan 15 12:00:00 2038 GMT",
             "signatureAlgorithm": null,
             "fingerprint256": "CB:3C:CB:B7:60:31:E5:E0:13:8F:8D:D3:9A:23:F9:DE:47:FF:C3:5E:43:C1:14:4C:EA:27:D4:6A:5A:B1:CB:5F",
-            "selfSigned": true
+            "selfSigned": true,
+            "validFromMs": 1375358400000,
+            "validToMs": 2147169600000
           }
-        ]
+        ],
+        "validFromMs": 1796639834000,
+        "validToMs": 1805276234000
       },
       "chain": [
         {
@@ -129,7 +139,9 @@
           "validTo": "Mar 17 09:37:14 2027 GMT",
           "signatureAlgorithm": null,
           "fingerprint256": "D9:F6:F3:86:AC:F7:C9:35:93:B5:1B:98:F2:B7:05:31:66:D7:BF:48:E9:11:64:50:2B:17:97:02:36:D5:39:51",
-          "selfSigned": false
+          "selfSigned": false,
+          "validFromMs": 1796639834000,
+          "validToMs": 1805276234000
         },
         {
           "subject": {
@@ -146,7 +158,9 @@
           "validTo": "Jun  3 20:03:03 2029 GMT",
           "signatureAlgorithm": null,
           "fingerprint256": "6E:BF:F9:27:29:7A:5B:3A:AF:5E:AE:67:22:52:C3:6A:51:58:47:3F:A5:BB:F0:E2:95:08:D5:52:83:58:F8:3B",
-          "selfSigned": false
+          "selfSigned": false,
+          "validFromMs": 1754078583000,
+          "validToMs": 1875211383000
         },
         {
           "subject": {
@@ -164,7 +178,9 @@
           "validTo": "Jun 19 23:59:59 2029 GMT",
           "signatureAlgorithm": null,
           "fingerprint256": "DD:CD:1E:8A:20:63:8D:4A:AF:F7:20:1B:B1:D5:64:52:AC:D2:C7:59:F1:68:6B:DC:38:F7:3D:D1:57:32:BD:C2",
-          "selfSigned": false
+          "selfSigned": false,
+          "validFromMs": 1747785600000,
+          "validToMs": 1876607999000
         },
         {
           "subject": {
@@ -183,7 +199,9 @@
           "validTo": "Jan 15 12:00:00 2038 GMT",
           "signatureAlgorithm": null,
           "fingerprint256": "CB:3C:CB:B7:60:31:E5:E0:13:8F:8D:D3:9A:23:F9:DE:47:FF:C3:5E:43:C1:14:4C:EA:27:D4:6A:5A:B1:CB:5F",
-          "selfSigned": true
+          "selfSigned": true,
+          "validFromMs": 1375358400000,
+          "validToMs": 2147169600000
         }
       ]
     },

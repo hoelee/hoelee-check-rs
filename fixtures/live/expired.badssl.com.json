@@ -1,6 +1,6 @@
 {
   "domain": "expired.badssl.com",
-  "capturedAt": "2027-01-01T04:46:04.734Z",
+  "capturedAt": "2027-01-01T09:32:13.330Z",
   "now": 1798804800000,
   "nowIso": "2027-01-01T12:00:00.000Z",
   "lookup": {
@@ -45,7 +45,56 @@
     },
     {
       "op": "resolveTxt",
+      "name": "selector2._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "k2._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "s1._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "k1._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "mail._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "s2._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
       "name": "default._domainkey.expired.badssl.com",
+      "error": {
+        "code": "ENODATA"
+      }
+    },
+    {
+      "op": "resolveTxt",
+      "name": "mandrill._domainkey.expired.badssl.com",
       "error": {
         "code": "ENODATA"
       }
@@ -66,49 +115,7 @@
     },
     {
       "op": "resolveTxt",
-      "name": "selector2._domainkey.expired.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "s1._domainkey.expired.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "s2._domainkey.expired.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "k1._domainkey.expired.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "k2._domainkey.expired.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "mandrill._domainkey.expired.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
-      "name": "mail._domainkey.expired.badssl.com",
+      "name": "amazonses._domainkey.expired.badssl.com",
       "error": {
         "code": "ENODATA"
       }
@@ -122,13 +129,6 @@
     },
     {
       "op": "resolveTxt",
-      "name": "amazonses._domainkey.expired.badssl.com",
-      "error": {
-        "code": "ENODATA"
-      }
-    },
-    {
-      "op": "resolveTxt",
       "name": "smtp._domainkey.expired.badssl.com",
       "error": {
         "code": "ENODATA"
@@ -136,7 +136,7 @@
     },
     {
       "op": "resolveTxt",
-      "name": "_mta-sts.expired.badssl.com",
+      "name": "_dmarc.expired.badssl.com",
       "error": {
         "code": "ENODATA"
       }
@@ -157,7 +157,7 @@
     },
     {
       "op": "resolveTxt",
-      "name": "_dmarc.expired.badssl.com",
+      "name": "_mta-sts.expired.badssl.com",
       "error": {
         "code": "ENODATA"
       }
@@ -189,7 +189,7 @@
       "error": {
         "name": "NetGuardError",
         "code": "timeout",
-        "message": "The site did not answer in time."
+        "message": "That took too long."
       }
     },
     {
@@ -201,8 +201,8 @@
       },
       "error": {
         "name": "NetGuardError",
-        "code": "request_failed",
-        "message": "read ECONNRESET"
+        "code": "tls_expired",
+        "message": "The certificate on that site has expired."
       }
     },
     {
@@ -219,7 +219,7 @@
             "nginx/1.10.3 (Ubuntu)"
           ],
           "date": [
-            "Fri, 01 Jan 2027 04:46:13 GMT"
+            "Fri, 01 Jan 2027 09:32:23 GMT"
           ],
           "content-type": [
             "text/html"
@@ -254,8 +254,8 @@
       },
       "error": {
         "name": "NetGuardError",
-        "code": "request_failed",
-        "message": "read ECONNRESET"
+        "code": "timeout",
+        "message": "The site did not answer in time."
       }
     },
     {
@@ -269,8 +269,8 @@
       },
       "error": {
         "name": "NetGuardError",
-        "code": "timeout",
-        "message": "The site did not answer in time."
+        "code": "tls_expired",
+        "message": "The certificate on that site has expired."
       }
     }
   ],
@@ -332,7 +332,9 @@
                 "validTo": "Apr 12 23:59:59 2015 GMT",
                 "signatureAlgorithm": null,
                 "fingerprint256": "BA:10:5C:E0:2B:AC:76:88:8E:CE:E4:7C:D4:EB:79:41:65:3E:9A:C9:93:B6:1B:2E:B3:DC:C8:20:14:D2:1B:4F",
-                "selfSigned": false
+                "selfSigned": false,
+                "validFromMs": 1428537600000,
+                "validToMs": 1428883199000
               },
               {
                 "subject": {
@@ -353,7 +355,9 @@
                 "validTo": "Feb 11 23:59:59 2029 GMT",
                 "signatureAlgorithm": null,
                 "fingerprint256": "02:AB:57:E4:E6:7A:0C:B4:8D:D2:FF:34:83:0E:8A:C4:0F:44:76:FB:08:CA:6B:E3:F5:CD:84:6F:64:68:40:F0",
-                "selfSigned": false
+                "selfSigned": false,
+                "validFromMs": 1392163200000,
+                "validToMs": 1865548799000
               },
               {
                 "subject": {
@@ -373,9 +377,13 @@
                 "validTo": "May 30 10:48:38 2020 GMT",
                 "signatureAlgorithm": null,
                 "fingerprint256": "4F:32:D5:DC:00:F7:15:25:0A:BC:C4:86:51:1E:37:F5:01:A8:99:DE:B3:BF:7E:A8:AD:BB:D3:AE:F1:C4:12:DA",
-                "selfSigned": false
+                "selfSigned": false,
+                "validFromMs": 959683718000,
+                "validToMs": 1590835718000
               }
-            ]
+            ],
+            "validFromMs": 1428537600000,
+            "validToMs": 1428883199000
           },
           "chain": [
             {
@@ -397,7 +405,9 @@
               "validTo": "Apr 12 23:59:59 2015 GMT",
               "signatureAlgorithm": null,
               "fingerprint256": "BA:10:5C:E0:2B:AC:76:88:8E:CE:E4:7C:D4:EB:79:41:65:3E:9A:C9:93:B6:1B:2E:B3:DC:C8:20:14:D2:1B:4F",
-              "selfSigned": false
+              "selfSigned": false,
+              "validFromMs": 1428537600000,
+              "validToMs": 1428883199000
             },
             {
               "subject": {
@@ -418,7 +428,9 @@
               "validTo": "Feb 11 23:59:59 2029 GMT",
               "signatureAlgorithm": null,
               "fingerprint256": "02:AB:57:E4:E6:7A:0C:B4:8D:D2:FF:34:83:0E:8A:C4:0F:44:76:FB:08:CA:6B:E3:F5:CD:84:6F:64:68:40:F0",
-              "selfSigned": false
+              "selfSigned": false,
+              "validFromMs": 1392163200000,
+              "validToMs": 1865548799000
             },
             {
               "subject": {
@@ -438,7 +450,9 @@
               "validTo": "May 30 10:48:38 2020 GMT",
               "signatureAlgorithm": null,
               "fingerprint256": "4F:32:D5:DC:00:F7:15:25:0A:BC:C4:86:51:1E:37:F5:01:A8:99:DE:B3:BF:7E:A8:AD:BB:D3:AE:F1:C4:12:DA",
-              "selfSigned": false
+              "selfSigned": false,
+              "validFromMs": 959683718000,
+              "validToMs": 1590835718000
             }
           ]
         },
@@ -453,8 +467,8 @@
   "httpPage": {
     "error": {
       "name": "NetGuardError",
-      "code": "tls_expired",
-      "message": "The certificate on that site has expired."
+      "code": "request_failed",
+      "message": "read ECONNRESET"
     }
   },
   "results": {
@@ -590,7 +604,7 @@
     },
     "http": {
       "state": "not-evaluated",
-      "summary": "The certificate could not be verified, so the page could not be loaded and nothing was judged about it.",
+      "summary": "The page could not be loaded: read ECONNRESET",
       "evidence": [
         {
           "label": "address",
@@ -601,33 +615,33 @@
     },
     "host-shape": {
       "state": "not-evaluated",
-      "summary": "expired.badssl.com could not be reached, so nothing was judged about its two addresses.",
+      "summary": "expired.badssl.com would not complete a secure connection, so nothing was judged about its two addresses.",
       "evidence": [
         {
           "label": "https://expired.badssl.com/",
-          "value": "not judged -- the request failed"
+          "value": "not judged -- its certificate has expired"
         },
         {
           "label": "https://badssl.com/",
-          "value": "not judged -- the request failed"
+          "value": "not judged -- it did not answer in time"
         }
       ],
       "findings": [
         {
           "level": "info",
           "code": "host_form_unjudged",
-          "message": "expired.badssl.com could not be judged -- the request failed."
+          "message": "expired.badssl.com could not be judged -- its certificate has expired."
         },
         {
           "level": "info",
           "code": "host_form_unjudged",
-          "message": "badssl.com could not be judged -- the request failed."
+          "message": "badssl.com could not be judged -- it did not answer in time."
         }
       ]
     },
     "hardening": {
       "state": "not-evaluated",
-      "summary": "The site did not answer in time, so nothing was judged about how it serves pages.",
+      "summary": "The certificate has expired, so the page was not read and nothing was judged.",
       "evidence": [
         {
           "label": "address",
@@ -635,7 +649,7 @@
         },
         {
           "label": "reason",
-          "value": "timeout"
+          "value": "tls_expired"
         }
       ],
       "findings": []
