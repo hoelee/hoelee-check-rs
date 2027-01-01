@@ -340,6 +340,25 @@ impl NameAttributes {
         }
     }
 
+    /// `typeof name[key] === 'string'` — only a single, non-repeated value. A key that appears
+    /// more than once is an array on the Node side, so it is not a string and returns `None`.
+    pub fn get_string(&self, key: &str) -> Option<&str> {
+        let mut found: Option<&str> = None;
+        for (candidate, value) in &self.0 {
+            if candidate != key {
+                continue;
+            }
+            if found.is_some() {
+                return None;
+            }
+            match value {
+                NameValue::One(text) => found = Some(text.as_str()),
+                NameValue::Many(_) => return None,
+            }
+        }
+        found
+    }
+
     pub fn is_empty(&self) -> bool {
         self.0.is_empty()
     }

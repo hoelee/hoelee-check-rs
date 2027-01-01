@@ -9,6 +9,7 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
+use check_core::checks::hardening as hd;
 use check_core::checks::host_shape as hs;
 use check_core::checks::http as ht;
 use check_core::checks::mail_auth as ma;
@@ -462,4 +463,122 @@ fn pure_mail_transport_matches_the_oracle() {
         ran >= 24,
         "expected at least 24 mail-transport cases, ran {ran}"
     );
+}
+
+fn caa_inputs(args: &Value) -> Vec<hd::CaaInput> {
+    args.get(0)
+        .and_then(Value::as_array)
+        .map(|records| {
+            records
+                .iter()
+                .map(|record| {
+                    serde_json::from_value::<hd::CaaInput>(record.clone()).expect("caa input")
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+fn headers_of(args: &Value) -> std::collections::BTreeMap<String, Vec<String>> {
+    let mut out = std::collections::BTreeMap::new();
+    if let Some(object) = args.get(0).and_then(Value::as_object) {
+        for (key, value) in object {
+            let values = match value {
+                Value::String(text) => vec![text.clone()],
+                Value::Array(items) => items
+                    .iter()
+                    .map(|item| item.as_str().unwrap_or("").to_owned())
+                    .collect(),
+                _ => Vec::new(),
+            };
+            out.insert(key.clone(), values);
+        }
+    }
+    out
+}
+
+fn run_hardening(function: &str, args: &Value) -> Option<Value> {
+    match function {
+        "analyseCompression" => {
+            let facts: hd::CompressionFacts =
+                serde_json::from_value(args.get(0).cloned().unwrap_or(Value::Null))
+                    .expect("compression facts");
+            Some(serde_json::to_value(hd::analyse_compression(&facts)).unwrap())
+        }
+        "analyseCookies" => {
+            let raw: Vec<String> = args
+                .get(0)
+                .and_then(Value::as_array)
+                .map(|items| {
+                    items
+                        .iter()
+                        .map(|item| item.as_str().unwrap_or("").to_owned())
+                        .collect()
+                })
+                .unwrap_or_default();
+            Some(serde_json::to_value(hd::analyse_cookies(&raw)).unwrap())
+        }
+        "caaIssueValues" => {
+            let records = hd::normalise_caa(&caa_inputs(args));
+            Some(serde_json::to_value(hd::caa_issue_values(&records)).unwrap())
+        }
+        "caaNames" => {
+            let host = args.get(0).and_then(Value::as_str).unwrap_or("");
+            Some(serde_json::to_value(hd::caa_names(host)).unwrap())
+        }
+        "describeIssuer" => {
+            let issuer: Option<check_core::ports::NameAttributes> = match args.get(0) {
+                None | Some(Value::Null) => None,
+                Some(value) => {
+                    Some(serde_json::from_value(value.clone()).expect("issuer name attributes"))
+                }
+            };
+            Some(serde_json::to_value(hd::describe_issuer(issuer.as_ref())).unwrap())
+        }
+        "detectVersionBanner" => {
+            let headers = headers_of(args);
+            Some(serde_json::to_value(hd::detect_version_banner(&headers)).unwrap())
+        }
+        "formatBytes" => {
+            let value = args.get(0).and_then(Value::as_f64).unwrap_or(f64::NAN);
+            Some(Value::String(hd::format_bytes(value)))
+        }
+        "normaliseCaa" => {
+            let records = hd::normalise_caa(&caa_inputs(args));
+            Some(serde_json::to_value(records).unwrap())
+        }
+        "parseSetCookie" => {
+            let raw = args.get(0).and_then(Value::as_str).unwrap_or("");
+            Some(serde_json::to_value(hd::parse_set_cookie(raw)).unwrap())
+        }
+        _ => None,
+    }
+}
+
+#[test]
+fn pure_hardening_matches_the_oracle() {
+    let fixtures = pure_fixtures("hardening");
+    assert!(!fixtures.is_empty(), "no hardening pure fixtures found");
+    let mut ran = 0usize;
+    let mut skipped: Vec<String> = Vec::new();
+    for (relative, fixture, _) in &fixtures {
+        let function = fixture["fn"].as_str().expect("fn");
+        let args = fixture.get("args").cloned().unwrap_or(Value::Null);
+        match run_hardening(function, &args) {
+            Some(actual) => {
+                check(
+                    &format!("{relative} ({function}: {})", fixture["note"]),
+                    &fixture["expected"],
+                    actual,
+                );
+                ran += 1;
+            }
+            None => skipped.push(format!("{relative}: fn {function}")),
+        }
+    }
+    assert!(
+        skipped.is_empty(),
+        "unhandled hardening pure functions: {skipped:#?}"
+    );
+    assert!(ran >= 34, "expected at least 34 hardening cases, ran {ran}");
 }

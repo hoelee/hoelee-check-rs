@@ -172,18 +172,27 @@ impl DnsResolver for SystemResolver {
     ) -> impl Future<Output = Result<Vec<CaaRecord>, DnsError>> + Send {
         let name = Self::fqdn(name);
         async move {
-            let lookup = self
-                .inner
-                .lookup(name, RecordType::CAA)
-                .await
-                .map_err(|err| Self::map_error(&err))?;
-            let mut answer = Vec::new();
-            for record in lookup.answers() {
-                if let RData::CAA(caa) = &record.data {
-                    answer.push(caa_record(caa));
-                }
-            }
-            Ok(answer)
+            // The oracle wraps the CAA walk in `withTimeout(resolver.resolveCaa(name), 3000)`
+            // (W4 decision Q2(a)): a hung DNS server turns into the `dns_timeout` reason code
+            // instead of stalling the whole check.
+            self.with_timeout(
+                async move {
+                    let lookup = self
+                        .inner
+                        .lookup(name, RecordType::CAA)
+                        .await
+                        .map_err(|err| Self::map_error(&err))?;
+                    let mut answer = Vec::new();
+                    for record in lookup.answers() {
+                        if let RData::CAA(caa) = &record.data {
+                            answer.push(caa_record(caa));
+                        }
+                    }
+                    Ok(answer)
+                },
+                3_000,
+            )
+            .await
         }
     }
 
