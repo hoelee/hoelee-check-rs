@@ -10,6 +10,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use check_core::checks::host_shape as hs;
+use check_core::checks::http as ht;
 use check_core::checks::mail_auth as ma;
 use check_core::checks::tls as tl;
 use check_core::ports::{MxRecord, TlsInfo};
@@ -333,4 +334,53 @@ fn pure_host_shape_matches_the_oracle() {
         "unhandled host-shape pure functions: {skipped:#?}"
     );
     assert!(ran >= 9, "expected at least 9 host-shape cases, ran {ran}");
+}
+
+fn run_http(function: &str, args: &Value) -> Option<Value> {
+    match function {
+        "parseHead" => {
+            let body = args.get(0).and_then(Value::as_str).unwrap_or("");
+            let limit = args
+                .get(1)
+                .and_then(|options| options.get("limit"))
+                .and_then(Value::as_u64)
+                .map(|limit| limit as usize)
+                .unwrap_or(200_000);
+            Some(serde_json::to_value(ht::parse_head(body, limit)).unwrap())
+        }
+        _ => None,
+    }
+}
+
+#[test]
+fn pure_http_matches_the_oracle() {
+    let fixtures = pure_fixtures("http");
+    assert!(!fixtures.is_empty(), "no http pure fixtures found");
+
+    let mut ran = 0usize;
+    let mut skipped: Vec<String> = Vec::new();
+    for (relative, fixture, _) in &fixtures {
+        let module = fixture["module"].as_str().expect("module");
+        assert_eq!(module, "http", "{relative}: module");
+        let function = fixture["fn"].as_str().expect("fn");
+        let args = fixture.get("args").cloned().unwrap_or(Value::Null);
+        let expected = &fixture["expected"];
+        match run_http(function, &args) {
+            Some(actual) => {
+                check(
+                    &format!("{relative} ({}: {})", function, fixture["note"]),
+                    expected,
+                    actual,
+                );
+                ran += 1;
+            }
+            None => skipped.push(format!("{relative}: fn {function}")),
+        }
+    }
+
+    assert!(
+        skipped.is_empty(),
+        "unhandled http pure functions: {skipped:#?}"
+    );
+    assert!(ran >= 3, "expected at least 3 http cases, ran {ran}");
 }

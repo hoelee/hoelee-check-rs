@@ -23,9 +23,10 @@ use std::path::PathBuf;
 use std::sync::Mutex;
 
 use check_core::checks::host_shape::check_host_shape;
+use check_core::checks::http::check_http;
 use check_core::checks::tls::check_tls;
 use check_core::ports::{
-    Connector, FetchResult, FollowSpec, HttpError, HttpResponse, InspectSpec, NetGuardError,
+    Connector, FetchResult, FollowSpec, Hop, HttpError, HttpResponse, InspectSpec, NetGuardError,
     RequestSpec, TlsInfo,
 };
 use netguard::guard_hop;
@@ -36,6 +37,63 @@ type Queue<T> = VecDeque<Result<T, NetGuardError>>;
 struct RecordedConnector {
     requests: Mutex<HashMap<(String, String), Queue<HttpResponse>>>,
     inspects: Mutex<HashMap<String, Queue<TlsInfo>>>,
+    /// `fetchFollowing()` cannot be recorded call-by-call (the recorder calls it directly), so the
+    /// fixture stores its result whole in `httpPage` — keyed here by the domain the check is run on.
+    follow: Mutex<HashMap<String, Result<FetchResult, NetGuardError>>>,
+}
+
+/// Rebuild the `fetchFollowing()` result the oracle saw from `fixture.httpPage`.
+fn recorded_follow(domain: &str, fixture: &Value) -> Result<FetchResult, NetGuardError> {
+    let page = &fixture["httpPage"];
+    // On success the hops live inside `ok`; on a `too_many_redirects` error they sit beside it.
+    let hops_source = page
+        .get("ok")
+        .map(|ok| &ok["hops"])
+        .unwrap_or_else(|| &page["hops"]);
+    let hops: Vec<Hop> = hops_source
+        .as_array()
+        .map(|hops| {
+            hops.iter()
+                .map(|hop| Hop {
+                    url: hop["url"].as_str().expect("hop url").to_owned(),
+                    status: hop["status"].as_u64().expect("hop status") as u16,
+                    location: hop
+                        .get("location")
+                        .and_then(Value::as_str)
+                        .map(str::to_owned),
+                    total_ms: 0,
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+
+    let ok = page.get("ok");
+    let error = page.get("error");
+    if let Some(error) = error {
+        let code = error["code"].as_str().unwrap_or("request_failed");
+        let message = error["message"].as_str().unwrap_or("").to_owned();
+        let err = NetGuardError::new(HttpError::from_code(code), message);
+        if code == "too_many_redirects" && !hops.is_empty() {
+            let final_response = page
+                .get("final")
+                .filter(|value| value.is_object())
+                .map(|value| {
+                    serde_json::from_value::<HttpResponse>(value.clone())
+                        .unwrap_or_else(|e| panic!("{domain}: httpPage.final: {e}"))
+                });
+            return Err(err.with_partial(hops, final_response));
+        }
+        return Err(err);
+    }
+
+    let ok = ok.unwrap_or_else(|| panic!("{domain}: httpPage has neither ok nor error"));
+    let mut final_value = ok["final"].clone();
+    if let Some(object) = final_value.as_object_mut() {
+        object.insert("body".to_owned(), ok["body"].clone());
+    }
+    let response = serde_json::from_value::<HttpResponse>(final_value)
+        .unwrap_or_else(|e| panic!("{domain}: httpPage.ok.final: {e}"));
+    Ok(FetchResult { response, hops })
 }
 
 fn canonical_options(spec: &RequestSpec<'_>) -> String {
@@ -44,7 +102,7 @@ fn canonical_options(spec: &RequestSpec<'_>) -> String {
 }
 
 impl RecordedConnector {
-    fn from_fixture(fixture: &Value) -> Self {
+    fn from_fixture(domain: &str, fixture: &Value) -> Self {
         let mut requests: HashMap<(String, String), Queue<HttpResponse>> = HashMap::new();
         for entry in fixture["http"].as_array().expect("http array") {
             let url = entry["url"].as_str().expect("url").to_owned();
@@ -80,9 +138,15 @@ impl RecordedConnector {
             inspects.entry(host).or_default().push_back(result);
         }
 
+        let mut follow: HashMap<String, Result<FetchResult, NetGuardError>> = HashMap::new();
+        if fixture.get("httpPage").is_some_and(Value::is_object) {
+            follow.insert(domain.to_owned(), recorded_follow(domain, fixture));
+        }
+
         RecordedConnector {
             requests: Mutex::new(requests),
             inspects: Mutex::new(inspects),
+            follow: Mutex::new(follow),
         }
     }
 
@@ -125,10 +189,14 @@ impl Connector for RecordedConnector {
 
     async fn fetch_following(
         &self,
-        _url: &str,
+        url: &str,
         _spec: &FollowSpec<'_>,
     ) -> Result<FetchResult, NetGuardError> {
-        panic!("the tls and host-shape checks do not use fetch_following")
+        let mut follow = self.follow.lock().expect("follow lock");
+        match follow.remove(url) {
+            Some(result) => result,
+            None => panic!("the oracle never fetchFollowing'd {url}"),
+        }
     }
 
     async fn inspect_tls(&self, host: &str, _spec: &InspectSpec) -> Result<TlsInfo, NetGuardError> {
@@ -172,7 +240,7 @@ fn live_fixtures() -> Vec<(String, Value)> {
 async fn live_tls_replays_the_oracle() {
     for (domain, fixture) in live_fixtures() {
         let now = fixture["now"].as_i64().expect("fixture now");
-        let connector = RecordedConnector::from_fixture(&fixture);
+        let connector = RecordedConnector::from_fixture(&domain, &fixture);
         let output = check_tls(&domain, &connector, now).await;
         let actual = serde_json::to_value(&output).expect("serialise CheckOutput");
         let expected = &fixture["results"]["tls"];
@@ -187,13 +255,27 @@ async fn live_tls_replays_the_oracle() {
 #[tokio::test]
 async fn live_host_shape_replays_the_oracle() {
     for (domain, fixture) in live_fixtures() {
-        let connector = RecordedConnector::from_fixture(&fixture);
+        let connector = RecordedConnector::from_fixture(&domain, &fixture);
         let output = check_host_shape(&domain, &connector).await;
         let actual = serde_json::to_value(&output).expect("serialise CheckOutput");
         let expected = &fixture["results"]["host-shape"];
         assert_eq!(
             &actual, expected,
             "\n{domain} / host-shape\n  oracle: {expected}\n  rust  : {actual}\n"
+        );
+    }
+}
+
+#[tokio::test]
+async fn live_http_replays_the_oracle() {
+    for (domain, fixture) in live_fixtures() {
+        let connector = RecordedConnector::from_fixture(&domain, &fixture);
+        let output = check_http(&domain, &connector).await;
+        let actual = serde_json::to_value(&output).expect("serialise CheckOutput");
+        let expected = &fixture["results"]["http"];
+        assert_eq!(
+            &actual, expected,
+            "\n{domain} / http\n  oracle: {expected}\n  rust  : {actual}\n"
         );
     }
 }
